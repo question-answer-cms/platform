@@ -113,7 +113,7 @@ python3 tools/validate_architecture.py
 Report vulnerabilities privately through [SECURITY.md](SECURITY.md) — never in a public issue, pull request, or task board comment.
 
 - **Controls & negative-test gates:** [docs/SECURITY_REQUIREMENTS.md](docs/SECURITY_REQUIREMENTS.md) (`SEC-A`–`SEC-J`)
-- **Trust boundaries & abuse cases:** [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) (`B1`–`B10`, 16 abuse cases)
+- **Trust boundaries & abuse cases:** [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) (`B1`–`B10`, 21 abuse cases)
 - **Deployment baseline:** [docs/HARDENING.md](docs/HARDENING.md) (§1–§12)
 
 ## License

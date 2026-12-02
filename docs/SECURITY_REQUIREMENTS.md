@@ -73,7 +73,7 @@ Gates: **Merge** — required before code lands on `main`. **Release** — requi
 | ID | Requirement | Evidence | Gate |
 | --- | --- | --- | --- |
 | SEC-G-01 | Update metadata and artifacts are signed; keys are pinned, rotation is documented, and an unknown key fails closed. | Signature failure tests. | Milestone v0.5 |
-| SEC-G-02 | Replay and downgrade are refused; version monotonicity is enforced. | Old-version-replay test. | Milestone v0.5 |
+| SEC-G-02 | Replay and downgrade are refused; version monotonicity is enforced; signed metadata carries an expiry and expired metadata fails closed (freeze attack). | Old-version-replay test and expired-metadata test. | Milestone v0.5 |
 | SEC-G-03 | Archive entries cannot traverse outside the target root: `..`, absolute paths, symlinks and hard links are refused. | Traversal fixture suite. | Milestone v0.5 |
 | SEC-G-04 | Updates apply atomically to a staged copy with a maintenance lock, journal, health check and bounded resumable execution. | Interrupted-update recovery test. | Milestone v0.5 |
 | SEC-G-05 | Installation requires privileged authorization and integrity verification before writing. | Unprivileged-install refusal test. | Milestone v0.5 |
