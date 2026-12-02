@@ -5,7 +5,7 @@
   - Deliver integration and cross-database tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `tests/`, `docs/`, `.github/`
   - **References:** `docs/TESTING.md`, `docs/PERFORMANCE.md`, `docs/HARDENING.md`
-  - **Needs:** T092, T099, T118, T124, T133, T140, T146, T152, T084, T038, T045, T071, T059.
+  - **Builds on:** 004/T092, 007/T099, 005/T118, 005/T124, 006/T133, 006/T140, 007/T146, 007/T152, 004/T084, 004/T038, 002/T045, 003/T071, 003/T059.
 - [ ] T154 [REL] Security and accessibility audit (`REL-002`)
   - Deliver security and accessibility audit within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `tests/`, `docs/`, `.github/`
@@ -30,9 +30,11 @@
   - CI renders every default message under pseudo-localization at 40% width expansion; default-locale completeness is enforced at 100%; RTL snapshots and hreflang reciprocity run automatically.
   - **Allowed paths:** `.github/`, `resources/lang/`, `tools/`, `tests/`
   - **References:** `docs/I18N.md`, `docs/adr/0001-localization.md`
-  - **Needs:** T100, T153.
+  - **Needs:** T153.
+  - **Builds on:** 004/T100.
 - [ ] T159 [SEO] SEO regression and structured-data validation suite (`SEO-009`)
   - CI validates sitemaps against the XSD and feeds against RFC 4287; JSON-LD shape and visible-content checks run per page type; OG and Markdown snapshots are asserted; leakage tests prove drafts and private content never reach an artifact.
   - **Allowed paths:** `tests/`, `tools/`, `.github/`
   - **References:** `docs/SEO.md`, `docs/adr/0002-seo-and-agent-representations.md`
-  - **Needs:** T104, T106, T107, T108, T153.
+  - **Needs:** T153.
+  - **Builds on:** 004/T104, 004/T106, 004/T107, 004/T108.

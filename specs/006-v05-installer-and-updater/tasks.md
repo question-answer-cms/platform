@@ -5,7 +5,7 @@
   - Deliver hosting feasibility and private paths within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/HARDENING.md`
-  - **Needs:** T005, T030, T051.
+  - **Builds on:** 001/T005, 002/T030, 003/T051.
 - [ ] T129 [INS] Browser setup and ownership proof (`INS-002`)
   - Deliver browser setup and ownership proof within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
@@ -35,7 +35,8 @@
   - Deliver signed metadata and trusted keys within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Updater/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/SECURITY_REQUIREMENTS.md`
-  - **Needs:** T132, T053.
+  - **Needs:** T132.
+  - **Builds on:** 003/T053.
 - [ ] T135 [UPD] Archive validation and staging (`UPD-002`)
   - Deliver archive validation and staging within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Updater/`, `tests/`
@@ -60,7 +61,8 @@
   - Deliver admin ui and manual fallback within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Updater/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/SECURITY_REQUIREMENTS.md`
-  - **Needs:** T138, T093.
+  - **Needs:** T138.
+  - **Builds on:** 004/T093.
 - [ ] T140 [UPD] Interrupted update and rotation tests (`UPD-007`)
   - Deliver interrupted update and rotation tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Updater/`, `tests/`

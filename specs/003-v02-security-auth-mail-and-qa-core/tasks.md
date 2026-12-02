@@ -5,7 +5,7 @@
   - Deliver authentication and password hashing within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/Security/`, `app/Modules/Users/`, `tests/`
   - **References:** `docs/AUTH.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0005-authentication-mfa-passkeys.md`
-  - **Needs:** T021, T031, T008.
+  - **Builds on:** 002/T021, 002/T031, 001/T008.
 - [ ] T052 [SEC] Secure sessions (`SEC-002`)
   - Deliver secure sessions within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/Security/`, `app/Modules/Users/`, `tests/`
@@ -50,7 +50,8 @@
   - Deliver content node model and invariants within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Questions/`, `app/Modules/Answers/`, `app/Modules/Clarifications/`, `app/Modules/Comments/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
-  - **Needs:** T031, T053, T022, T025, T043.
+  - **Needs:** T053.
+  - **Builds on:** 002/T031, 002/T022, 002/T025, 002/T043.
 - [ ] T061 [QA] Question CRUD (`QA-002`)
   - Deliver question crud within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Questions/`, `app/Modules/Answers/`, `app/Modules/Clarifications/`, `app/Modules/Comments/`, `tests/`
@@ -120,17 +121,19 @@
   - One cached projection per resource and locale serves HTML Markdown JSON-LD feeds and sitemaps; a publish changes the revision hash and invalidates exactly the affected keys; query count per page is asserted.
   - **Allowed paths:** `app/Core/`, `app/Modules/`, `tests/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
-  - **Needs:** T060, T026, T040.
+  - **Needs:** T060.
+  - **Builds on:** 002/T026, 002/T040.
 - [ ] T075 [PERF] Query budget and N+1 detection (`PERF-007`)
   - Every page declares a query budget; tests fail on N+1 or budget overrun; cached paths issue zero queries.
   - **Allowed paths:** `tests/`, `app/Core/`, `app/Modules/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
-  - **Needs:** T033, T060.
+  - **Needs:** T060.
+  - **Builds on:** 002/T033.
 - [ ] T076 [SEC] SecretBox AEAD encryption and key rotation (`SEC-010`)
   - Implement SecretBox via sodium_crypto_aead_xchacha20poly1305_ietf with versioned key envelopes, mandatory AAD binding and key rotation; add fail-closed negative tests for tampered ciphertext, unknown key ID and mismatched AAD (SEC-D-05).
   - **Allowed paths:** `app/Contracts/Security/`, `app/Core/Security/`, `tests/`
   - **References:** `docs/AUTH.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0005-authentication-mfa-passkeys.md`
-  - **Needs:** T017, T008.
+  - **Builds on:** 002/T017, 001/T008.
 - [ ] T077 [SEC] Passkeys and WebAuthn FIDO2 authentication (`SEC-011`)
   - Implement PasskeyVerifier for discoverable passkeys and 2FA security keys (ES256, EdDSA, RS256) with single-use session challenges, exact origin/RP ID checks, UV enforcement and sign_count clone detection; add fail-closed negative tests (SEC-A-07).
   - **Allowed paths:** `app/Contracts/Security/`, `app/Core/Security/`, `app/Modules/Users/`, `tests/`
@@ -140,12 +143,13 @@
   - Implement QueuedMailer, LogTransport and NullTransport over CORE-013 jobs with priority queues, exponential backoff retries, per-recipient/per-IP rate caps and recipient-locale multipart templates; add negative tests for CRLF header injection and rate-limit bursts (SEC-C-09).
   - **Allowed paths:** `app/Contracts/Mail/`, `app/Core/Mail/`, `tests/`
   - **References:** `docs/MAIL.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0006-mail-and-smtp.md`
-  - **Needs:** T028, T023, T047, T008.
+  - **Builds on:** 002/T028, 002/T023, 002/T047, 001/T008.
 - [ ] T079 [MAIL] Authenticated TLS SMTP transport with SSRF protection (`MAIL-002`)
   - Implement SmtpTransport supporting implicit TLS (465) and mandatory STARTTLS (587) with strict certificate/hostname verification, SecretBox-encrypted credentials, SSRF host validation and log redaction; add negative tests for TLS downgrade, invalid cert and metadata/private host rejection (SEC-C-09).
   - **Allowed paths:** `app/Core/Mail/`, `tests/`
   - **References:** `docs/MAIL.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0006-mail-and-smtp.md`
-  - **Needs:** T078, T076, T035.
+  - **Needs:** T078, T076.
+  - **Builds on:** 002/T035.
 - [ ] T080 [MAIL] Account verification, password reset and security alert emails (`MAIL-003`)
   - Deliver email verification, password reset, email-change confirmation and MFA/passkey security alerts using >=256-bit single-use hashed tokens, uniform anti-enumeration responses, session revocation on reset and recipient-locale mail templates (SEC-A-08).
   - **Allowed paths:** `app/Modules/Users/`, `resources/`, `tests/`

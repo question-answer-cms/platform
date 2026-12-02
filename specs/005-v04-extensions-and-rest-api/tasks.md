@@ -5,7 +5,7 @@
   - Deliver manifest and discovery within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Extensions/`, `extensions/`, `tests/`
   - **References:** `docs/EXTENSIONS.md`, `docs/FRAMEWORK_PERFORMANCE.md`
-  - **Needs:** T026, T053, T011.
+  - **Builds on:** 002/T026, 003/T053, 001/T011.
 - [ ] T113 [EXT] Lifecycle and dependencies (`EXT-002`)
   - Deliver lifecycle and dependencies within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Extensions/`, `extensions/`, `tests/`
@@ -40,7 +40,7 @@
   - Deliver openapi and versioned routes within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Api/`, `docs/api/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`
-  - **Needs:** T062, T055, T021.
+  - **Builds on:** 003/T062, 003/T055, 002/T021.
 - [ ] T120 [API] Scopes and error responses (`API-002`)
   - Deliver scopes and error responses within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Api/`, `docs/api/`, `tests/`
@@ -66,18 +66,21 @@
   - **Allowed paths:** `app/Modules/Api/`, `docs/api/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Needs:** T123.
-- [ ] T125 [I18N] Locale negotiation for REST and MCP (`I18N-009`)
+- [ ] T125 [I18N] Locale negotiation for REST (`I18N-009`)
   - Read endpoints accept an explicit locale and otherwise negotiate the header; responses disclose resolved locale and fallback with Content-Language; write endpoints reject a missing locale as a validation error.
-  - **Allowed paths:** `app/Modules/Api/`, `app/Modules/Mcp/`, `docs/`, `tests/`
+  - **Allowed paths:** `app/Modules/Api/`, `docs/`, `tests/`
   - **References:** `docs/I18N.md`, `docs/adr/0001-localization.md`
-  - **Needs:** T119, T147, T046.
+  - **Needs:** T119.
+  - **Builds on:** 002/T046.
 - [ ] T126 [I18N] Language pack extension type (`I18N-010`)
   - Language packs install through the existing lifecycle as data only with no entrypoint; manifests declare locale and domains; conflicting keys resolve by declared precedence and uninstall leaves no orphan keys.
   - **Allowed paths:** `app/Modules/Extensions/`, `extensions/`, `tests/`
   - **References:** `docs/I18N.md`, `docs/adr/0001-localization.md`
-  - **Needs:** T112, T047.
+  - **Needs:** T112.
+  - **Builds on:** 002/T047.
 - [ ] T127 [PERF] Extension cost model and compiled artifacts (`PERF-008`)
   - Extension routes services hooks and templates compile into the deploy artifacts; listeners are lazy; the extension cost budget gate fails CI when an extension exceeds query or render budgets.
   - **Allowed paths:** `app/Modules/Extensions/`, `tests/`, `docs/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
-  - **Needs:** T113, T026.
+  - **Needs:** T113.
+  - **Builds on:** 002/T026.

@@ -5,7 +5,7 @@
   - Deliver provider interface and settings within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Ai/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
-  - **Needs:** T120, T070.
+  - **Builds on:** 005/T120, 003/T070.
 - [ ] T142 [AI] Cost limits and privacy (`AI-002`)
   - Deliver cost limits and privacy within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Ai/`, `tests/`
@@ -35,7 +35,7 @@
   - Deliver protocol adr and transport within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
-  - **Needs:** T120, T070.
+  - **Builds on:** 005/T120, 003/T070.
 - [ ] T148 [MCP] Read-only registry and tools (`MCP-002`)
   - Deliver read-only registry and tools within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
@@ -61,3 +61,9 @@
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T151.
+- [ ] T099 [ADMIN] Extension API AI MCP settings integration (`ADMIN-007`)
+  - Deliver extension api ai mcp settings integration within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Allowed paths:** `app/Modules/Administration/`, `resources/`, `tests/`
+  - **References:** `docs/DESIGN_SYSTEM.md`, `docs/HARDENING.md`
+  - **Needs:** T146, T152.
+  - **Builds on:** 004/T098, 005/T118, 005/T124.

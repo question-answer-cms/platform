@@ -5,8 +5,8 @@ Deliver shared-hosting browser setup with ownership proof, private path checks, 
 ## Milestone metadata
 
 - **Milestone code:** `v0.5`
-- **Tasks:** `T128`–`T140` (13 draft tasks in [tasks.md](tasks.md))
-- **Format:** GitHub Spec Kit (ready for Colnera Feature 065 automatic import)
+- **Tasks:** 13 draft tasks in [tasks.md](tasks.md)
+- **Format:** GitHub Spec Kit, read by Colnera's plan import. `**Needs:**` names tasks in this milestone and becomes board dependencies; `**Builds on:**` names tasks of earlier milestones, which are finished before this milestone opens.
 
 ## Key references
 

@@ -650,7 +650,7 @@
   {
     "id": "LOG-005",
     "title": "Admin diagnostics export",
-    "milestone": "v0.1",
+    "milestone": "v0.3",
     "workstream": "observability",
     "priority": "P0",
     "depends_on": [
@@ -659,6 +659,7 @@
     ],
     "allowed_paths": [
       "app/Core/Logging/",
+      "app/Modules/Admin/",
       "tests/"
     ],
     "acceptance": "Deliver admin diagnostics export within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
@@ -765,8 +766,7 @@
     "workstream": "performance",
     "priority": "P0",
     "depends_on": [
-      "CACHE-005",
-      "SEC-003"
+      "CACHE-005"
     ],
     "allowed_paths": [
       "app/Core/Cache/",
@@ -1569,7 +1569,7 @@
   {
     "id": "ADMIN-007",
     "title": "Extension API AI MCP settings integration",
-    "milestone": "v0.3",
+    "milestone": "v0.6",
     "workstream": "admin",
     "priority": "P0",
     "depends_on": [
@@ -2614,18 +2614,16 @@
   },
   {
     "id": "I18N-009",
-    "title": "Locale negotiation for REST and MCP",
+    "title": "Locale negotiation for REST",
     "milestone": "v0.4",
     "workstream": "localization",
     "priority": "P0",
     "depends_on": [
       "API-001",
-      "MCP-001",
       "I18N-002"
     ],
     "allowed_paths": [
       "app/Modules/Api/",
-      "app/Modules/Mcp/",
       "docs/",
       "tests/"
     ],

@@ -5,8 +5,8 @@ Deliver the declarative extension lifecycle, signed package integrity, safe mode
 ## Milestone metadata
 
 - **Milestone code:** `v0.4`
-- **Tasks:** `T112`–`T127` (16 draft tasks in [tasks.md](tasks.md))
-- **Format:** GitHub Spec Kit (ready for Colnera Feature 065 automatic import)
+- **Tasks:** 16 draft tasks in [tasks.md](tasks.md)
+- **Format:** GitHub Spec Kit, read by Colnera's plan import. `**Needs:**` names tasks in this milestone and becomes board dependencies; `**Builds on:**` names tasks of earlier milestones, which are finished before this milestone opens.
 
 ## Key references
 

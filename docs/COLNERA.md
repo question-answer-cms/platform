@@ -14,27 +14,29 @@ QuestionAnswer is structured as a **Colnera-coordinated repository**: tasks, dep
   - `list_pull_requests` — inspect open and reviewed PRs
 - **Local agent instructions:** [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) are read locally by each contributor's coding agent on their own machine (Colnera does not read them). They document architecture boundaries, security rules, and exact local test commands.
 
-## GitHub Spec Kit layout (`specs/`) for Colnera Feature 065
+## GitHub Spec Kit layout (`specs/`)
 
-This repository organizes its roadmap into **GitHub Spec Kit** folders under [`specs/`](../specs/) so Colnera Feature 065 can import every milestone and unticked task automatically as draft tasks:
+The roadmap lives in **GitHub Spec Kit** folders under [`specs/`](../specs/). When the repository is linked to a Colnera project, Colnera's plan import reads them on the link and again on every push to `main`:
 
-- Each `specs/NNN-name/` directory maps to one **Colnera milestone**.
-- Each unticked `- [ ] TXXX ...` item in `specs/NNN-name/tasks.md` imports as a **draft task** (`[P]` marks parallelizable work; ticked `- [x]` items are skipped).
-- Indented bullets under each task become the task **description, acceptance criteria, allowed paths, and doc references**.
-- Indented `- **Needs:** TXXX.` lines become **task dependencies**.
+- Each `specs/NNN-name/` folder with at least one unticked task becomes one **Colnera milestone**, named after the folder.
+- Each unticked `- [ ] T### ...` line becomes a **draft task**. Its first line is the title; the labels in brackets (`[P]`, `[CORE]`) are dropped from it. Ticked `- [x]` lines import nothing.
+- The indented bullets become the task's **description**: `**Done when:**` (the acceptance criteria), `**Allowed paths:**`, `**References:**`, and the dependency lines below.
+- `**Needs:** T017, T018.` names tasks **in the same folder**. Colnera turns these into board dependencies, so a task waits until the tasks it needs are done.
+- `**Builds on:** 001/T004, 002/T021.` names tasks **in earlier folders**. Colnera links dependencies only inside a folder, so these stay as text in the description; the milestone order enforces them. A maintainer opens a milestone's drafts once the earlier milestones are done.
+- Drafts are not open for claiming until a maintainer opens them. Editing a draft in Colnera stops later pushes from overwriting it; Colnera shows the repository's newer text for the maintainer to take or ignore.
 
-| Folder (Colnera Milestone) | Scope | Task Range |
-| --- | --- | --- |
-| [`specs/001-m0-governance-and-contracts/`](../specs/001-m0-governance-and-contracts/tasks.md) | Charter, governance, architecture, ADRs `0001`–`0006`, public contracts | `T001`–`T015` |
-| [`specs/002-v01-core-framework-data-and-cache/`](../specs/002-v01-core-framework-data-and-cache/tasks.md) | Compiled core framework, PDO/migrations, logging, cache, i18n core, benchmarks | `T016`–`T050` |
-| [`specs/003-v02-security-auth-mail-and-qa-core/`](../specs/003-v02-security-auth-mail-and-qa-core/tasks.md) | Auth, 2FA/TOTP, WebAuthn passkeys, `SecretBox`, SMTP mail, Q&A domain & projections | `T051`–`T081` |
-| [`specs/004-v03-public-ui-admin-search-and-seo/`](../specs/004-v03-public-ui-admin-search-and-seo/tasks.md) | Search, accessible SSR UI, Admin panel, SEO/sitemaps/feeds/Markdown/`llms.txt` | `T082`–`T111` |
-| [`specs/005-v04-extensions-and-rest-api/`](../specs/005-v04-extensions-and-rest-api/tasks.md) | Extension SDK/lifecycle, language packs, extension cost gate, REST `/api/v1` | `T112`–`T127` |
-| [`specs/006-v05-installer-and-updater/`](../specs/006-v05-installer-and-updater/tasks.md) | Shared-hosting browser installer, release ZIP, signed atomic updater & recovery | `T128`–`T140` |
-| [`specs/007-v06-optional-ai-and-mcp/`](../specs/007-v06-optional-ai-and-mcp/tasks.md) | Optional AI drafts/citations, read-only & scoped-write MCP server | `T141`–`T152` |
-| [`specs/008-v10-release-readiness-and-audit/`](../specs/008-v10-release-readiness-and-audit/tasks.md) | Cross-DB integration, security/accessibility/SEO/i18n/Lighthouse audits, signed release | `T153`–`T159` |
+| Folder (Colnera milestone) | Scope |
+| --- | --- |
+| [`specs/001-m0-governance-and-contracts/`](../specs/001-m0-governance-and-contracts/tasks.md) | Charter, governance, architecture, ADRs `0001`–`0007`, public contracts |
+| [`specs/002-v01-core-framework-data-and-cache/`](../specs/002-v01-core-framework-data-and-cache/tasks.md) | Compiled core framework, PDO/migrations, logging, cache, i18n core, benchmarks |
+| [`specs/003-v02-security-auth-mail-and-qa-core/`](../specs/003-v02-security-auth-mail-and-qa-core/tasks.md) | Auth, 2FA/TOTP, WebAuthn passkeys, `SecretBox`, SSRF-safe egress, SMTP mail, Q&A domain and projections |
+| [`specs/004-v03-public-ui-admin-search-and-seo/`](../specs/004-v03-public-ui-admin-search-and-seo/tasks.md) | Search, accessible SSR UI, Admin panel and diagnostics, SEO/sitemaps/feeds/Markdown/`llms.txt` |
+| [`specs/005-v04-extensions-and-rest-api/`](../specs/005-v04-extensions-and-rest-api/tasks.md) | Extension SDK/lifecycle, language packs, extension cost gate, REST `/api/v1` |
+| [`specs/006-v05-installer-and-updater/`](../specs/006-v05-installer-and-updater/tasks.md) | Shared-hosting browser installer, release ZIP, signed atomic updater and recovery |
+| [`specs/007-v06-optional-ai-and-mcp/`](../specs/007-v06-optional-ai-and-mcp/tasks.md) | Optional AI drafts/citations, read-only and scoped-write MCP server, their admin settings |
+| [`specs/008-v10-release-readiness-and-audit/`](../specs/008-v10-release-readiness-and-audit/tasks.md) | Cross-DB integration, security/accessibility/SEO/i18n/Lighthouse audits, signed release |
 
-`tools/validate_specs.py` runs in GitHub Actions on every PR to guarantee that all `specs/NNN-name/tasks.md` files parse cleanly, have unique task IDs, and form an acyclic dependency graph. It also cross-checks the export against `backlog/tasks.json`: every spec task must name exactly one backlog id, and the two id sets must match, so a task cannot exist in the export without existing in the ledger. The ledger is authoritative and `specs/` is its checked projection — see [ADR 0007](adr/0007-colnera-and-spec-kit-tooling.md).
+`tools/validate_specs.py` runs in GitHub Actions on every pull request. It checks that every `tasks.md` parses, that task IDs are unique, that `**Needs:**` only names tasks of the same folder and `**Builds on:**` only names tasks of earlier folders, and that the graph has no cycle. It also cross-checks the export against `backlog/tasks.json`: every spec task names exactly one backlog id, the id sets match, and each task's dependencies and milestone agree with the ledger. The ledger is authoritative and `specs/` is its checked projection — see [ADR 0007](adr/0007-colnera-and-spec-kit-tooling.md).
 
 ## Setting up a Colnera project for this repo
 

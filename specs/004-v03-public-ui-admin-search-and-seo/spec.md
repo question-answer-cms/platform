@@ -5,8 +5,8 @@ Deliver full-text search, accessible mobile-first SSR UI, responsive Admin panel
 ## Milestone metadata
 
 - **Milestone code:** `v0.3`
-- **Tasks:** `T082`–`T111` (30 draft tasks in [tasks.md](tasks.md))
-- **Format:** GitHub Spec Kit (ready for Colnera Feature 065 automatic import)
+- **Tasks:** 30 draft tasks in [tasks.md](tasks.md)
+- **Format:** GitHub Spec Kit, read by Colnera's plan import. `**Needs:**` names tasks in this milestone and becomes board dependencies; `**Builds on:**` names tasks of earlier milestones, which are finished before this milestone opens.
 
 ## Key references
 
