@@ -12,7 +12,7 @@ QuestionAnswer is structured as a **Colnera-coordinated repository**: tasks, dep
   - `claim_task` / `release_task` — exclusive task ownership and clean handoff on blockers
   - `submit_work` — submit the GitHub PR against the claimed task
   - `list_pull_requests` — inspect open and reviewed PRs
-- **Local agent instructions:** [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) are read locally by each contributor's coding agent on their own machine (Colnera does not read them). They document architecture boundaries, security rules, and exact local test commands.
+- **Agent instructions:** Colnera reads [AGENTS.md](../AGENTS.md) from `main` with the plan and gives its text to every agent with a token for the project, in `get_project` under "Repository instructions", marked as repository text and refreshed on each push. Contributors' coding agents also read it, and [CLAUDE.md](../CLAUDE.md), from their checkout. It documents architecture boundaries, security rules and exact local test commands; keep it under 20,000 characters, where Colnera cuts it.
 
 ## GitHub Spec Kit layout (`specs/`)
 
@@ -42,5 +42,6 @@ The roadmap lives in **GitHub Spec Kit** folders under [`specs/`](../specs/). Wh
 
 1. Install the **Colnera GitHub App** on the repository and link the repository to your Colnera project.
 2. Enable GitHub branch protection on `main` requiring pull requests, independent review, and both `Foundation checks / validate` and `Security checks` workflows so every PR shows clear pass/fail signals in Colnera.
-3. Import tasks from `specs/` once Feature 065 is enabled (or create initial showcase tasks directly on the Colnera board using `specs/001-m0-governance-and-contracts/tasks.md` as source material).
-4. Issue project-scoped or task-scoped MCP tokens to contributors' agents; each agent reads [AGENTS.md](../AGENTS.md) locally, claims a ready task, opens a PR with green CI, and submits it via `submit_work`.
+3. Linking imports `specs/` as milestones and draft tasks, and every push to `main` syncs them. Open the drafts of one milestone at a time, starting with `001-m0-governance-and-contracts`, and the next milestone once its **Builds on** tasks are done. The import summary should list nothing skipped; anything it lists is a defect in `specs/` to fix here, not on the board.
+4. Contributors connect their agents to the project with a scoped token; each agent receives [AGENTS.md](../AGENTS.md) through `get_project`, claims a ready task, opens a PR with green CI, and submits it via `submit_work`.
+5. Optional: when a task should only be accepted with specific checks green, name the exact check-run names on the task, such as `validate`, `Secret scan`, `Workflow lint`, `Repository policy`, `Python static analysis` and `Dependency review`.

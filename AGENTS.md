@@ -1,12 +1,12 @@
 # Agent instructions
 
-This file is read locally by contributor coding agents (Colnera does not read it). Follow it alongside the task description and acceptance criteria returned by Colnera's `get_task`.
+Contributor coding agents read this file from their checkout, and Colnera gives its text from `main` to every agent with a token for the project (`get_project`, under "Repository instructions", marked as repository text). Follow it alongside the task description and acceptance criteria returned by Colnera's `get_task`. Keep it under 20,000 characters: Colnera cuts longer instructions.
 
 ## 1. Read before coding
 
 Before modifying any file, read:
 - [README.md](README.md), [PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md), [ARCHITECTURE.md](docs/ARCHITECTURE.md), [FRAMEWORK_ARCHITECTURE.md](docs/FRAMEWORK_ARCHITECTURE.md)
-- Relevant ADRs under [docs/adr/](docs/adr/) (`0001` localization, `0002` SEO/agent representations, `0003` performance, `0004` core framework, `0005` auth/2FA/passkeys, `0006` mail/SMTP)
+- Relevant ADRs under [docs/adr/](docs/adr/) (`0001` localization, `0002` SEO/agent representations, `0003` performance, `0004` core framework, `0005` auth/2FA/passkeys, `0006` mail/SMTP, `0007` Colnera and Spec Kit tooling)
 - Your assigned Colnera task (`get_task`), including its description, acceptance criteria, dependencies, prior review feedback, and related discussions
 
 ## 2. Colnera MCP workflow
@@ -14,7 +14,7 @@ Before modifying any file, read:
 Tasks live on the Colnera project board and are coordinated through Colnera's MCP server using a project-scoped or task-scoped token:
 
 1. Orient: call `get_project`, `list_briefs`, and `list_tasks` (or `list_pull_requests` to check in-flight work).
-2. Inspect: call `get_task` to read the full specification, acceptance criteria, dependencies (`Needs`), earlier submissions/review feedback, and discussions. Do not start a task whose dependencies are incomplete.
+2. Inspect: call `get_task` to read the full specification: **Done when** (acceptance criteria), **Allowed paths**, **References**, **Needs** (tasks in the same milestone, linked on the board) and **Builds on** (tasks in earlier milestones), plus earlier submissions, review feedback and discussions. Do not start a task whose Needs or Builds on tasks are not done.
 3. Claim: call `claim_task` before writing code. Work on one claimed task at a time in an isolated branch `task/<id>-<slug>` created from `main`.
 4. Implement: stay strictly within the task's scope and allowed paths. Write positive and negative tests, update relevant docs/ADRs, and run every local check below.
 5. Submit: push your branch, open a GitHub pull request with the PR template evidence filled out, wait for GitHub Actions CI checks to pass, then call `submit_work` with the PR URL and summary.

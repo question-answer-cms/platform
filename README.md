@@ -5,7 +5,7 @@
 QuestionAnswer is a planned self-hosted Q&A CMS with a lightweight compiled PHP 8.5 framework, nested questions, answers and clarifications, mobile-first progressive enhancement, extensions, REST and MCP — engineered to run reliably on ordinary shared hosting.
 
 > [!NOTE]
-> **Status: pre-alpha architecture and contracts foundation.** No CMS runtime is implemented yet; do not deploy this repository as a CMS. Today it contains the governance and security baseline, 6 architectural specifications and proposed ADRs, all 17 `app/Contracts/` packages (`61` PHP 8.5 interfaces & immutable DTOs), the full `Core`/`Modules`/`config`/`resources/lang/en` scaffold, 8 Colnera-ready GitHub Spec Kit milestones (`159` tasks), and automated CI/security/boundary checks.
+> **Status: pre-alpha architecture and contracts foundation.** No CMS runtime is implemented yet; do not deploy this repository as a CMS. Today it contains the governance and security baseline, 6 architectural specifications and proposed ADRs, all 17 `app/Contracts/` packages (`61` PHP 8.5 interfaces & immutable DTOs), the full `Core`/`Modules`/`config`/`resources/lang/en` scaffold, 8 Colnera-ready GitHub Spec Kit milestones (`162` tasks), and automated CI/security/boundary checks.
 
 ---
 
@@ -53,9 +53,9 @@ resources/
   lang/en/                     # Default English ICU catalogues (default, admin, validation, mail, installer, mcp)
   views/ assets/               # Planned SSR templates and native CSS/JS/SVG assets
 public/                        # Web root (public/assets/ only; private files stay outside)
-specs/                         # 8 GitHub Spec Kit milestones (T001–T159) for Colnera Feature 065
-docs/                          # Architecture, security, performance, i18n, SEO, auth, mail & ADRs 0001–0006
-backlog/                       # Legacy structured JSON/CSV backlog & dependency export (153 tasks)
+specs/                         # 8 GitHub Spec Kit milestones (162 tasks) that Colnera imports as its board
+docs/                          # Architecture, security, performance, i18n, SEO, auth, mail, ADRs 0001–0007, reviews/
+backlog/                       # Authoritative task ledger (JSON, CSV and dependency export) that specs/ projects
 tests/                         # Unit, Contract, Architecture, Integration, Security, Performance, E2E
 tools/                         # Validators (validate_architecture.py, validate_specs.py, validate_backlog.py)
 .github/workflows/             # Foundation checks (ci.yml) and Security checks (security.yml)
@@ -65,27 +65,47 @@ tools/                         # Validators (validate_architecture.py, validate_
 
 ## Contributing with Colnera & AI agents
 
-QuestionAnswer is structured as a **Colnera-coordinated showcase repository** (see [docs/COLNERA.md](docs/COLNERA.md)):
+QuestionAnswer is planned and built on [Colnera](docs/COLNERA.md): every task below is a card on the project's Colnera board, and people and their AI agents claim, build and submit them as GitHub pull requests.
 
-- **Tasks & reviews live in Colnera:** Colnera's GitHub App reads pull requests, CI check statuses, and basic repository metadata. Contributors submit work as pull requests; reviewers see live GitHub Actions pass/fail checks before accepting work and issuing rewards (simulated on demo environments).
-- **MCP agent coordination:** Each contributor's AI agent connects to Colnera's MCP server with a project- or task-scoped token using `get_project`, `list_briefs`, `list_tasks`, `get_task`, `claim_task`, `release_task`, `submit_work`, and `list_pull_requests`.
-- **Local agent instructions:** Coding agents read [AGENTS.md](AGENTS.md) (and [CLAUDE.md](CLAUDE.md)) directly on the contributor's machine for repository conventions, security rules, and local test commands.
-- **Maintainer setup:** Install the Colnera GitHub App, link the repo to your Colnera project, and protect `main` with required status checks. See [docs/GITHUB_SETUP.md](docs/GITHUB_SETUP.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+### From task to merged pull request
 
-### GitHub Spec Kit milestones (`specs/`) — ready for Colnera Feature 065
+1. **Find a ready task.** On the Colnera board, or through Colnera's MCP server with `list_tasks` and `get_task`. A task is ready when everything under its `**Needs:**` line is done; `**Builds on:**` names work from earlier milestones, which is finished before a milestone opens.
+2. **Claim it** in Colnera (`claim_task`), so nobody else starts it. Hold one task at a time.
+3. **Branch** from `main` as `task/<id>-<slug>`, stay inside the task's **Allowed paths**, and build it test-first against its **Done when** criteria.
+4. **Run the local checks** below and open a pull request with the template filled in: the task ID, the commands you ran and their real output.
+5. **Submit** the pull request on the task in Colnera (`submit_work`). An independent reviewer checks the criteria and the CI results, then accepts it or asks for changes in the same pull request. Nobody merges their own work.
+6. **Stuck?** Release the task (`release_task`) with a note on where it stands, so someone else can continue.
 
-Each `specs/NNN-name/` directory maps to a Colnera milestone and each unticked `- [ ] TXXX` item in `tasks.md` imports as a draft task with indented description bullets and `**Needs:**` dependencies:
+Your agent gets this repository's [AGENTS.md](AGENTS.md) from Colnera (`get_project`, under "Repository instructions") and reads it again from your checkout; [CLAUDE.md](CLAUDE.md) points Claude Code at the same file. Maintainers set up the link as described in [docs/GITHUB_SETUP.md](docs/GITHUB_SETUP.md) and [docs/COLNERA.md](docs/COLNERA.md).
 
-| Milestone Folder | Scope | Tasks |
+### Good first tasks
+
+Each is small, self-contained and marked **Good first task** in its description:
+
+| Task | What | Ready after |
 | --- | --- | --- |
-| [001-m0-governance-and-contracts](specs/001-m0-governance-and-contracts/tasks.md) | Charter, governance, ADRs `0001`–`0006`, public contracts | `T001`–`T015` (15) |
-| [002-v01-core-framework-data-and-cache](specs/002-v01-core-framework-data-and-cache/tasks.md) | Compiled core framework, PDO/migrations, logging, cache, core i18n, benchmarks | `T016`–`T050` (35) |
-| [003-v02-security-auth-mail-and-qa-core](specs/003-v02-security-auth-mail-and-qa-core/tasks.md) | Auth, 2FA/TOTP, WebAuthn passkeys, `SecretBox`, TLS SMTP mail, Q&A core & projections | `T051`–`T081` (31) |
-| [004-v03-public-ui-admin-search-and-seo](specs/004-v03-public-ui-admin-search-and-seo/tasks.md) | Search, accessible SSR UI, Admin panel, SEO/sitemaps/feeds/Markdown/`llms.txt` | `T082`–`T111` (30) |
-| [005-v04-extensions-and-rest-api](specs/005-v04-extensions-and-rest-api/tasks.md) | Extension SDK/lifecycle, language packs, cost gate, REST `/api/v1` | `T112`–`T127` (16) |
-| [006-v05-installer-and-updater](specs/006-v05-installer-and-updater/tasks.md) | Shared-hosting browser installer, release ZIP, signed atomic updater | `T128`–`T140` (13) |
-| [007-v06-optional-ai-and-mcp](specs/007-v06-optional-ai-and-mcp/tasks.md) | Optional AI drafts/citations, read-only & scoped-write MCP server | `T141`–`T152` (12) |
-| [008-v10-release-readiness-and-audit](specs/008-v10-release-readiness-and-audit/tasks.md) | Cross-DB integration, security/a11y/SEO/i18n/Lighthouse audits, signed release | `T153`–`T159` (7) |
+| `T162` (`GOV-012`) | Generate `specs/*/tasks.md` from the ledger, in standard-library Python | nothing — ready now |
+| `T161` (`TEST-001`) | Add PHPUnit, PHPStan and a CI test job | `T006` testing gates |
+| `T022` (`CORE-007`) | Input validation rules with plain unit tests | `T016` bootstrap |
+| `T033` (`DB-005`) | Query profiler decorator over the `Connection` contract | `T029` PDO connection |
+| `T046` (`I18N-002`) | Locale negotiation as a pure function with listed negative cases | `T013`, `T017`, `T018` |
+
+The M0 tasks (`T001`–`T015`) are decision records: a contributor drafts the change, and a maintainer's approval in review is what completes them.
+
+### GitHub Spec Kit milestones (`specs/`)
+
+Each `specs/NNN-name/` folder becomes a Colnera milestone and each unticked `- [ ] T###` line a draft task. The indented bullets are its description: **Done when** (acceptance criteria), **Allowed paths**, **References**, **Needs** (same-milestone dependencies, which Colnera links on the board) and **Builds on** (earlier milestones). See [docs/COLNERA.md](docs/COLNERA.md#github-spec-kit-layout-specs).
+
+| Milestone folder | Scope | Tasks |
+| --- | --- | --- |
+| [001-m0-governance-and-contracts](specs/001-m0-governance-and-contracts/tasks.md) | Charter, governance, ADRs `0001`–`0007`, public contracts, spec export tooling | 16 |
+| [002-v01-core-framework-data-and-cache](specs/002-v01-core-framework-data-and-cache/tasks.md) | Test toolchain, compiled core framework, PDO/migrations, logging, cache, core i18n, benchmarks | 35 |
+| [003-v02-security-auth-mail-and-qa-core](specs/003-v02-security-auth-mail-and-qa-core/tasks.md) | Auth, 2FA/TOTP, WebAuthn passkeys, `SecretBox`, SSRF-safe egress, TLS SMTP mail, Q&A core and projections | 32 |
+| [004-v03-public-ui-admin-search-and-seo](specs/004-v03-public-ui-admin-search-and-seo/tasks.md) | Search, accessible SSR UI, Admin panel and diagnostics, SEO/sitemaps/feeds/Markdown/`llms.txt` | 30 |
+| [005-v04-extensions-and-rest-api](specs/005-v04-extensions-and-rest-api/tasks.md) | Extension SDK/lifecycle, language packs, cost gate, REST `/api/v1` | 16 |
+| [006-v05-installer-and-updater](specs/006-v05-installer-and-updater/tasks.md) | Shared-hosting browser installer, release ZIP, signed atomic updater | 13 |
+| [007-v06-optional-ai-and-mcp](specs/007-v06-optional-ai-and-mcp/tasks.md) | Optional AI drafts/citations, read-only and scoped-write MCP server, their admin settings | 13 |
+| [008-v10-release-readiness-and-audit](specs/008-v10-release-readiness-and-audit/tasks.md) | Cross-DB integration, security/a11y/SEO/i18n/Lighthouse audits, alpha/beta, signed release | 7 |
 
 ---
 

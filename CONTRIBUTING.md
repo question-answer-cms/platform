@@ -4,7 +4,7 @@ Read [PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md), [ARCHITECTURE.md](docs/ARCHI
 
 ## Workflow
 
-1. **Claim a ready task in Colnera:** Inspect the project board (or via Colnera MCP: `get_project`, `list_tasks`, `get_task`, `claim_task`) and confirm every dependency (`Needs`) is complete.
+1. **Claim a ready task in Colnera:** Inspect the project board (or via Colnera MCP: `get_project`, `list_tasks`, `get_task`, `claim_task`) and confirm every task under its `Needs` and `Builds on` lines is complete. New here? Start with a task marked **Good first task** (listed in the [README](README.md#good-first-tasks)).
 2. **Branch cleanly:** Create `task/<id>-<slug>` from `main`. Stay strictly within the task's scope and allowed paths.
 3. **Implement and verify locally:** Write positive and negative tests, update relevant docs/ADRs, and run local checks (`php -l`, `composer validate --strict`, `python3 tools/validate_backlog.py`, `python3 tools/validate_specs.py`, and test suites as they land).
 4. **Submit via PR:** Open a GitHub pull request with real test commands/outputs and impact notes, wait for GitHub Actions CI checks to pass, then submit the PR in Colnera (`submit_work`). Reviewers verify CI status and acceptance criteria before approving.
