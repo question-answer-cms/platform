@@ -10,6 +10,17 @@ namespace QuestionAnswer\Contracts\Content;
  *
  * Cache key MUST incorporate resourceType, resourceId, locale, revisionHash and visibility.
  *
+ * A question's projection carries its whole visible thread (answers,
+ * clarifications, replies, accepted answer), so for a thread root the
+ * revisionHash is the thread version: it changes when any visible node under
+ * the root changes, not only when the question itself is edited. High-churn
+ * counters such as vote scores are not part of it; they are read from a short
+ * TTL fragment so voting does not invalidate the page and every artifact.
+ *
+ * Building this key needs the current revisionHash. Readers resolve it from a
+ * small pointer entry (type, id, locale, visibility -> revisionHash) that is
+ * invalidated by tag, so a warm read issues no query.
+ *
  * See docs/FRAMEWORK_PERFORMANCE.md (section 6) and ADR 0003.
  */
 final readonly class ReadProjection

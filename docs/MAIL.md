@@ -83,7 +83,7 @@ The Admin Mail panel provides:
 Interfaces under `app/Contracts/Mail/` (zero internal framework dependencies):
 
 - `EmailMessage` — immutable, validated mail message value object (rejects header injection at construction).
-- `MailTransport` — low-level transport boundary (`send(EmailMessage $message): MailReceipt`), implemented by `SmtpTransport`, `LogTransport`, `NullTransport` and extension API providers.
+- `MailTransport` — low-level transport boundary (`send(EmailMessage $message): string`, returning the transport message ID), implemented by `SmtpTransport`, `LogTransport`, `NullTransport` and extension API providers.
 - `Mailer` — application-facing contract (`queue(...)` default, plus `sendNow(...)` for explicit admin test-send only).
 
 ## Security and testing gates

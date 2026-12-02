@@ -16,6 +16,14 @@ namespace QuestionAnswer\Contracts\Mail;
  * "mail" domain in the recipient's locale, and redact sensitive tokens from
  * delivery logs and dead-letter records.
  *
+ * A queued message can hold a single-use link (password reset, email change).
+ * The job row therefore stores the serialized message encrypted with
+ * SecretBox, bound to the job ID as associated data, and the payload is
+ * deleted on delivery, permanent failure or expiry; a database dump never
+ * shows a usable reset link. High-priority messages are attempted right after
+ * the response is flushed when the host supports it, so a password reset does
+ * not wait for the next cron run or the next visitor.
+ *
  * See docs/MAIL.md, docs/SECURITY_REQUIREMENTS.md (SEC-C-09) and ADR 0006.
  */
 interface Mailer
