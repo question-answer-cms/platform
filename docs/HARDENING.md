@@ -5,7 +5,7 @@ Operator checklist for a real deployment. The project ships secure defaults, but
 ## 1. Layout and permissions
 
 - Document root is `public/` only. `app/`, `config/`, `database/`, `resources/`, `storage/`, `tests/`, `tools/` and `vendor/` sit outside it or are denied by server configuration.
-- Directories `0750`, files `0640`, owned by the web user or a dedicated application user. Nothing world-writable; no `0777` anywhere.
+- Directories `0750`, files `0640`, owned by the web user or a dedicated application user. Nothing world-writable; no `0777` anywhere. Group-readable modes are safe only when the group is not shared with other accounts; where PHP runs as your own account user (suEXEC, per-user PHP-FPM or LSAPI), use `0700`/`0600` for `config/`, `storage/` and `.env`.
 - `.env` is `0600` and outside the document root. Never commit one; `.gitignore` already refuses it.
 - `storage/` is writable by the application user only and is never served directly; downloads go through a controller that sets `Content-Disposition` and `X-Content-Type-Options: nosniff`.
 - No `.git/`, editor backup, `.env`, `composer.lock` or dump file is reachable over HTTP. Confirm with an unauthenticated request for each path in §11.
@@ -35,7 +35,7 @@ max_execution_time = 30
 max_input_time = 30
 ```
 
-`allow_url_fopen = Off` and the `disable_functions` list break some host tooling; when a host forces them on, compensate with the application-level SSRF controls (SEC-C-05) and record the exception. `open_basedir` must include the instance root and the session/temp directories, nothing else. Keep OPcache on with `opcache.validate_timestamps=1` in production only if the deploy process does not clear it.
+`allow_url_fopen = Off` and the `disable_functions` list break some host tooling; when a host forces them on, compensate with the application-level SSRF controls (SEC-C-05) and record the exception. `open_basedir` must include the instance root and the session/temp directories, nothing else. Keep OPcache on. `opcache.validate_timestamps=0` is safe for QuestionAnswer itself, because every deploy, update and extension change writes compiled files to new paths; keep it at `1` if anything else on the account edits PHP files in place.
 
 ## 3. HTTP response baseline
 

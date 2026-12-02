@@ -17,7 +17,7 @@ Constraints: PHP 8.5 strict types on ordinary shared hosting, no mandatory Node/
 
 **D3 — Pre-boot L1 page cache fast path.** `public/index.php` checks L1 public page cache for anonymous `GET`/`HEAD` requests before container boot, emitting cached bytes with security headers and `ETag`/`304` handling. Authenticated or personalized traffic never enters shared caches.
 
-**D4 — Explicit compiled middleware pipeline.** Each route group (`web`, `public-artifact`, `api`, `mcp`, `admin`, `installer`) runs a deterministic, compiled middleware stack with fixed security ordering: correlation/timing → error handling & redaction → security headers → request limits → path normalization → locale allow-list → static routing → rate limiting → authentication → CSRF → cache control → controller dispatch.
+**D4 — Explicit compiled middleware pipeline.** Each route group (`web`, `public-artifact`, `api`, `mcp`, `admin`, `installer`) runs a deterministic, compiled middleware stack with fixed security ordering: correlation/timing → error handling & redaction → security headers → request limits → path normalization → locale allow-list → static routing → authentication → rate limiting → CSRF → cache control → controller dispatch. Authentication runs before rate limiting so limits can key on the token or account as well as the IP.
 
 **D5 — Multi-surface application spine.** Web HTML, `.md` Markdown, feeds, sitemaps, REST `/api/v1`, MCP and CLI are thin adapters over shared Application Services. Authorization always runs at the object level inside the application layer; API/MCP token scopes only constrain permissions and never grant access on their own (`SEC-B-02`).
 
@@ -50,7 +50,7 @@ Constraints: PHP 8.5 strict types on ordinary shared hosting, no mandatory Node/
 
 - Release ZIPs ship pre-built `storage/compiled/` artifacts and a classmap-authoritative autoloader, requiring zero Composer or CLI access on the target host.
 - `storage/compiled/` and `storage/cache/` stay outside `public/` with restrictive permissions (`0750`/`0640`).
-- Atomic staging-directory swaps prevent partial writes on slow shared filesystems.
+- Each build goes to a new `storage/compiled/<build-id>/` directory published by an atomic `rename()` of one pointer file, so partial writes are never visible and OPcache never needs a reset, which shared hosts often forbid (`opcache.restrict_api`).
 - Cron is optional; opportunistic job execution keeps periodic tasks bounded within standard PHP `max_execution_time` limits.
 
 ## Compatibility and migration
@@ -72,7 +72,8 @@ To be resolved when accepting this ADR under `GOV-004` and `GOV-011`:
 3. **Document blocks:** Validated JSON block storage (+ plain-text search column) vs. strict CommonMark parsed to cached blocks on write.
 4. **Dev compilation:** Always run compiled artifacts (auto-recompiled in dev) vs. dynamic uncompiled container in dev.
 5. **Runtime dependencies:** PSR interface packages + PHP 8.5 built-ins only vs. allowing specific audited libraries (e.g., CommonMark or HTML sanitizer).
+6. **Content module granularity:** four content modules (`Questions`, `Answers`, `Clarifications`, `Comments`) that may not import each other vs. one content (thread) module with sub-namespaces. Engineering recommendation from the 2026-12-02 review: one module, because the four share one node table, one thread invariant and cross-type transactions.
 
 ## Approval
 
-Proposed for `GOV-004` (architecture and module boundaries) and `GOV-011` (public framework contracts). Requires independent maintainer approval, recorded by changing `Status:` to `accepted` with approver and date, and resolution of the five open decisions above before `CORE-001` begins. D1, D2 and D5 are the most expensive decisions to reverse and are the primary review focus.
+Proposed for `GOV-004` (architecture and module boundaries) and `GOV-011` (public framework contracts). Requires independent maintainer approval, recorded by changing `Status:` to `accepted` with approver and date, and resolution of the six open decisions above before `CORE-001` begins. D1, D2 and D5 are the most expensive decisions to reverse and are the primary review focus.

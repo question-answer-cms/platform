@@ -50,7 +50,7 @@ Runs during CI release packaging, browser installation, core updates and extensi
 - `storage/compiled/modules.php` — active core modules, extension slots and admin navigation entries.
 - `storage/compiled/templates/*.php` — pre-compiled, context-escaped PHP templates.
 
-Artifacts are written to a staging directory and swapped atomically so concurrent requests never observe a torn build. Release ZIPs include baseline compiled artifacts and a `--classmap-authoritative` autoloader so shared hosts without Composer or CLI work out of the box.
+Each build is written to a new directory, `storage/compiled/<build-id>/`, and then published by replacing one pointer file, `storage/compiled/current.php`, with `rename()`. A request reads the pointer once and loads only files from that build, so a concurrent request never mixes two builds. Renaming a non-empty directory over another is not atomic (and fails on POSIX), which is why the pointer, not the directory, is swapped. Because every build has new paths, OPcache never serves a stale compiled file, even with `opcache.validate_timestamps=0` and without `opcache_reset()`, which many shared hosts restrict through `opcache.restrict_api`. Older builds are deleted after a grace period longer than the longest request. Release ZIPs include baseline compiled artifacts and a `--classmap-authoritative` autoloader so shared hosts without Composer or CLI work out of the box.
 
 ### 2. Request phase (hot path)
 
@@ -73,8 +73,8 @@ Each route group (`web`, `public-artifact`, `api`, `mcp`, `admin`, `installer`) 
 | 5 | `PathNormalizationMiddleware` | Single-hop `301` slash/case normalization; rejects traversal and control bytes | `SEO-002`, `SEC-C-06` |
 | 6 | `LocaleMiddleware` | Validates locale against allow-list (`404` on unknown prefix), binds locale context | `I18N-002`, `SEC-C-07` |
 | 7 | `RoutingMiddleware` | Matches compiled route table; resolves `405` + `Allow` or `404` in one pass | `CORE-005`, `PERF-002` |
-| 8 | `RateLimitMiddleware` | Enforces per-IP and per-actor limits on auth, API and artifact routes | `SEC-A-04`, `SEC-005` |
-| 9 | `AuthenticationMiddleware` | Resolves `Actor` (session cookie for web/admin, scoped token for API/MCP, anonymous otherwise) | `SEC-A-02`, `SEC-E-04` |
+| 8 | `AuthenticationMiddleware` | Resolves `Actor` (session cookie for web/admin, scoped token for API/MCP, anonymous otherwise) | `SEC-A-02`, `SEC-E-04` |
+| 9 | `RateLimitMiddleware` | Enforces limits keyed by token or account when the actor is known and by IP always, on auth, API and artifact routes | `SEC-A-04`, `SEC-005` |
 | 10 | `CsrfMiddleware` | Validates CSRF token on state-changing session/cookie-backed requests | `SEC-A-06` |
 | 11 | `CacheControlMiddleware` | Enforces `no-store` + `Vary: Cookie` on authenticated output; handles `ETag`/`304` and public L1 storage | `PERF-009`, `SEC-D-04` |
 | 12 | `ControllerDispatch` | Invokes controller with typed route parameters and `RequestContext` | `CORE-004`, `CORE-007` |
@@ -196,3 +196,4 @@ Recorded in [ADR 0004](adr/0004-framework-architecture.md) for maintainer sign-o
 3. **Document block storage:** Validated JSON block schema plus plain-text search column versus strict CommonMark parsed to cached blocks on write.
 4. **Development compilation mode:** Always execute compiled artifacts (with auto-recompile in dev) versus an uncompiled dynamic container in dev.
 5. **Runtime dependency floor:** PSR interface packages + PHP 8.5 built-ins only (`PDO`, `sodium`, `password_hash`, `intl`, `XMLWriter`) versus specific audited runtime libraries (e.g., CommonMark or HTML sanitizer).
+6. **Content module granularity:** `Questions`, `Answers`, `Clarifications` and `Comments` as four modules that may not import each other, versus one content (thread) module with those as sub-namespaces. All four share one node table, one thread invariant (parent types, `root_id`, depth) and transactions that span them (accepting an answer, answer counters), and every `QA-*` task currently lists all four as allowed paths.

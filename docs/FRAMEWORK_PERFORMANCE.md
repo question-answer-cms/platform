@@ -81,6 +81,8 @@ return [
 
 - PDO with prepared statements; no ORM in the hot path. Entities are not hydrated for read-only pages: queries return **projections** — arrays or readonly DTOs with exactly the fields the page needs.
 - One query per collection plus batched lookups for relations; the query count per page is asserted in tests.
+- **Nested threads.** A question page loads its whole thread (answers, clarifications, replies, comments) with one query on the indexed `root_id`, ordered for display, then builds the tree in PHP; authors and the actor's own votes come from one batched query each. No recursive query per level and no query per node. The maximum depth is a stored invariant, not only a display rule, so a thread can never grow unbounded recursion.
+- **Thread version and counters.** The question's projection key uses a thread version that changes when any visible node under the root changes. Vote scores and view counts change far more often than content, so they live in a short-TTL fragment (or are rendered as of the projection, with bounded staleness) instead of changing the thread version; otherwise every vote would invalidate the page, its Markdown, feeds and sitemap entries.
 - Keyset pagination on indexed columns, never `OFFSET` deep pages.
 - Reads that feed a page are executed in a fixed order and can be combined into a single round trip where the engine allows it.
 - The write path may use richer objects; the read path is optimised for the page it serves.
@@ -121,8 +123,8 @@ Rules:
 One publish must invalidate: the page, its fragments, its projection, its sitemap shard, the feed, the `llms.txt` entry, its Markdown form, its JSON-LD cache if warmed, and its social card if regenerated.
 
 - A single **invalidation bus** receives `(resourceType, resourceId, changedFields, locales)` and maps it to tag and key invalidations through a registry, instead of each subsystem subscribing ad hoc.
-- Tags are coarse (`question:42`, `topic:7`, `locale:de`, `feed:site`, `sitemap:questions`) and stored as an index of tag → keys.
-- Artifact regeneration is queued: the publish request marks artifacts stale; the worker rebuilds them. A stale artifact is served only until its bounded window expires.
+- Tags are coarse (`question:42`, `topic:7`, `locale:de`, `feed:site`, `sitemap:questions`) and implemented as **tag versions**, not as a tag → keys index: each tag has a small version entry, every cached entry records the versions of its tags, and invalidation writes one new random version. On a file cache a shared tag → keys list would be read-modified-written by every concurrent request and lose updates; a version write cannot. See `TaggedCache`.
+- Artifact regeneration is queued: the publish request marks artifacts stale; the job runner (cron, or the bounded post-response runner on hosts without cron) rebuilds them. A stale artifact is served only until its bounded window expires.
 - Publish is two-phase: write and validate, then invalidate and warm. A failed warm leaves the old artifact, never a half-written one (atomic file writes, `CACHE-002`).
 
 ## 9. Concurrency and stampede

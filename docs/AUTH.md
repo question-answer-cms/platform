@@ -92,6 +92,7 @@ Rather than implementing ad-hoc encryption only for AI provider keys (`SEC-E-03`
 ## CSRF boundary clarification (`SEC-A-06`)
 
 - **Cookie-authenticated requests** (HTML forms, `fetch`/XHR JSON endpoints, cookie-backed admin and browser-initiated MCP calls) require a valid synchronizer CSRF token plus `Origin`/`Sec-Fetch-Site` checks.
+- **Anonymous forms and the page cache:** login, registration and password-reset forms need a token as well (login CSRF), so rendering one starts a short-lived anonymous pre-session and the response is private. A page served from the shared page cache never embeds a CSRF token or any other per-visitor value.
 - **Stateless token-authenticated API/MCP requests** (`Authorization: Bearer ...` where session cookies are explicitly ignored/rejected) are exempt from cookie CSRF tokens and instead enforce token validation, scope intersection (`SEC-B-02`) and object-level authorization.
 
 ## Contracts
