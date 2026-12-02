@@ -5,7 +5,7 @@ Deliver the PHP 8.5 compiled core runtime (bootstrap, config, HTTP, compiled con
 ## Milestone metadata
 
 - **Milestone code:** `v0.1`
-- **Tasks:** 34 draft tasks in [tasks.md](tasks.md)
+- **Tasks:** 35 draft tasks in [tasks.md](tasks.md)
 - **Format:** GitHub Spec Kit, read by Colnera's plan import. `**Needs:**` names tasks in this milestone and becomes board dependencies; `**Builds on:**` names tasks of earlier milestones, which are finished before this milestone opens.
 
 ## Key references

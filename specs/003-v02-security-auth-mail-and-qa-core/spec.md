@@ -5,7 +5,7 @@ Deliver authentication, sessions, RBAC, CSRF/headers, rate limits, upload guards
 ## Milestone metadata
 
 - **Milestone code:** `v0.2`
-- **Tasks:** 31 draft tasks in [tasks.md](tasks.md)
+- **Tasks:** 32 draft tasks in [tasks.md](tasks.md)
 - **Format:** GitHub Spec Kit, read by Colnera's plan import. `**Needs:**` names tasks in this milestone and becomes board dependencies; `**Builds on:**` names tasks of earlier milestones, which are finished before this milestone opens.
 
 ## Key references

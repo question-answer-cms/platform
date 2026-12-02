@@ -1,10 +1,17 @@
 <!-- specs/002-v01-core-framework-data-and-cache/tasks.md -->
 # v0.1 — Core Framework, Data, Cache & Localization — Tasks
 
+- [ ] T161 [QUAL] PHP test toolchain and CI test job (`TEST-001`)
+  - composer.json require-dev adds PHPUnit and PHPStan (and the coding-standard tool chosen in GOV-006) with a committed composer.lock; phpunit.xml.dist defines the Unit, Contract, Architecture, Integration and Security suites; one contract test for an existing value object passes; ci.yml runs the suites and PHPStan on every pull request; AGENTS.md, CLAUDE.md and README.md list the exact commands.
+  - **Allowed paths:** `composer.json`, `composer.lock`, `phpunit.xml.dist`, `phpstan.neon.dist`, `tests/`, `.github/workflows/`, `AGENTS.md`, `CLAUDE.md`, `README.md`
+  - **References:** `docs/TESTING.md`, `AGENTS.md`, `.github/workflows/ci.yml`
+  - **Good first task:** tooling only; no framework code is needed, and the result is visible as a new CI job.
+  - **Builds on:** 001/T006.
 - [ ] T016 [CORE] Bootstrap and autoloading (`CORE-001`)
   - Deliver bootstrap and autoloading within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
+  - **Needs:** T161.
   - **Builds on:** 001/T004, 001/T011, 001/T005, 001/T012.
 - [ ] T017 [CORE] Configuration (`CORE-002`)
   - Deliver configuration within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
@@ -15,57 +22,57 @@
   - Deliver http request response within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
-  - **Needs:** T017.
+  - **Needs:** T016.
 - [ ] T019 [CORE] Dependency container (`CORE-004`)
   - Deliver dependency container within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
-  - **Needs:** T018.
+  - **Needs:** T016.
 - [ ] T020 [CORE] Router (`CORE-005`)
   - Deliver router within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
-  - **Needs:** T019.
+  - **Needs:** T018.
 - [ ] T021 [CORE] Middleware (`CORE-006`)
   - Deliver middleware within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
-  - **Needs:** T020.
+  - **Needs:** T018, T019, T020.
 - [ ] T022 [CORE] Validation (`CORE-007`)
   - Deliver validation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
-  - **Needs:** T021.
+  - **Needs:** T016.
 - [ ] T023 [CORE] Safe templates (`CORE-008`)
   - Deliver safe templates within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
-  - **Needs:** T022.
+  - **Needs:** T016.
 - [ ] T024 [CORE] Error handling (`CORE-009`)
   - Deliver error handling within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
-  - **Needs:** T023.
+  - **Needs:** T021, T023.
 - [ ] T025 [CORE] Event dispatcher (`CORE-010`)
   - Deliver event dispatcher within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
-  - **Needs:** T024.
+  - **Needs:** T019.
 - [ ] T026 [CORE] Module registration (`CORE-011`)
   - Deliver module registration within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
-  - **Needs:** T025.
-- [ ] T027 [CORE] Localization (`CORE-012`)
+  - **Needs:** T019, T020, T025.
+- [ ] T027 [CORE] Localization in the request pipeline (`CORE-012`)
   - Deliver localization within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
-  - **Needs:** T026.
+  - **Needs:** T021, T046, T047.
 - [ ] T028 [CORE] Job scheduler (`CORE-013`)
   - Deliver job scheduler within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
-  - **Needs:** T027.
+  - **Needs:** T019, T030.
 - [ ] T029 [DB] PDO connection and transactions (`DB-001`)
   - Deliver pdo connection and transactions within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/Database/`, `database/`, `tests/`
@@ -91,7 +98,7 @@
   - Deliver query profiling within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/Database/`, `database/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_PERFORMANCE.md`
-  - **Needs:** T032.
+  - **Needs:** T029.
 - [ ] T034 [LOG] PSR logger and request IDs (`LOG-001`)
   - Deliver psr logger and request ids within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/Logging/`, `tests/`
@@ -112,7 +119,7 @@
   - Deliver debug profiler and toolbar within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/Logging/`, `tests/`
   - **References:** `docs/SECURITY_REQUIREMENTS.md`, `docs/HARDENING.md`
-  - **Needs:** T036.
+  - **Needs:** T021, T033, T034.
 - [ ] T039 [PERF] Cache contract (`CACHE-001`)
   - Deliver cache contract within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/Cache/`, `tests/`
@@ -133,17 +140,17 @@
   - Deliver stampede protection within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/Cache/`, `tests/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
-  - **Needs:** T041.
+  - **Needs:** T040.
 - [ ] T043 [PERF] Tags and invalidation (`CACHE-005`)
   - Deliver tags and invalidation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/Cache/`, `tests/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
-  - **Needs:** T042.
+  - **Needs:** T040.
 - [ ] T044 [PERF] Public page and fragment cache (`CACHE-006`)
   - Deliver public page and fragment cache within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/Cache/`, `tests/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
-  - **Needs:** T043.
+  - **Needs:** T021, T042, T043.
 - [ ] T045 [PERF] HTTP caching and benchmarks (`CACHE-007`)
   - Deliver http caching and benchmarks within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/Cache/`, `tests/`
@@ -164,7 +171,7 @@
   - Production builds ship a compiled container route table and templates; no reflection or directory scan runs on the request path; artifacts rebuild atomically on deploy and install.
   - **Allowed paths:** `app/Core/`, `storage/`, `tests/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
-  - **Needs:** T016, T019, T020, T023.
+  - **Needs:** T016, T019, T020, T023, T026.
 - [ ] T049 [PERF] OPcache baseline and preload capability detection (`PERF-003`)
   - The installer detects opcache settings and reports which uplifts are available; the baseline meets the shared-hosting budget with stock opcache only; preloading never changes correctness.
   - **Allowed paths:** `app/Core/`, `docs/`, `tests/`
@@ -175,4 +182,4 @@
   - A harness measures p50 p95 p99 CPU memory queries and bytes on fixed fixtures; baselines are committed; a regression beyond tolerance fails CI.
   - **Allowed paths:** `tools/`, `tests/`, `.github/`, `docs/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
-  - **Needs:** T045, T033.
+  - **Needs:** T021, T033.

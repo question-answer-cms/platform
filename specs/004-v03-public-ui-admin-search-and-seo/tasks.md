@@ -15,93 +15,98 @@
   - Deliver index invalidation and relevance tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Search/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/I18N.md`
-  - **Needs:** T083.
+  - **Needs:** T082.
 - [ ] T085 [UI] CSS tokens and app shell (`UI-001`)
   - Deliver css tokens and app shell within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `resources/`, `themes/`, `public/assets/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/PERFORMANCE.md`
-  - **Builds on:** 001/T010, 002/T023, 003/T063.
+  - **Builds on:** 001/T010, 002/T023.
 - [ ] T086 [UI] Question feed and detail (`UI-002`)
   - Deliver question feed and detail within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `resources/`, `themes/`, `public/assets/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/PERFORMANCE.md`
   - **Needs:** T085.
+  - **Builds on:** 003/T062, 003/T074.
 - [ ] T087 [UI] Nested threads and composer (`UI-003`)
   - Deliver nested threads and composer within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `resources/`, `themes/`, `public/assets/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/PERFORMANCE.md`
   - **Needs:** T086.
+  - **Builds on:** 003/T063.
 - [ ] T088 [UI] Search and navigation (`UI-004`)
   - Deliver search and navigation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `resources/`, `themes/`, `public/assets/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/PERFORMANCE.md`
-  - **Needs:** T087, T082.
+  - **Needs:** T086, T082.
 - [ ] T089 [UI] Accessible dialogs and themes (`UI-005`)
   - Deliver accessible dialogs and themes within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `resources/`, `themes/`, `public/assets/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/PERFORMANCE.md`
-  - **Needs:** T088.
+  - **Needs:** T085.
 - [ ] T090 [UI] PWA manifest and safe offline fallback (`UI-006`)
   - Deliver pwa manifest and safe offline fallback within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `resources/`, `themes/`, `public/assets/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/PERFORMANCE.md`
-  - **Needs:** T089.
+  - **Needs:** T086.
 - [ ] T091 [UI] RTL and keyboard tests (`UI-007`)
   - Deliver rtl and keyboard tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `resources/`, `themes/`, `public/assets/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/PERFORMANCE.md`
-  - **Needs:** T090.
+  - **Needs:** T087, T089.
 - [ ] T092 [UI] Asset budgets and visual regression (`UI-008`)
   - Deliver asset budgets and visual regression within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `resources/`, `themes/`, `public/assets/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/PERFORMANCE.md`
-  - **Needs:** T091.
+  - **Needs:** T087, T089.
 - [ ] T093 [ADMIN] Admin shell and dashboard (`ADMIN-001`)
   - Deliver admin shell and dashboard within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
-  - **Allowed paths:** `app/Modules/Administration/`, `resources/`, `tests/`
+  - **Allowed paths:** `app/Modules/Admin/`, `resources/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/HARDENING.md`
   - **Needs:** T085.
-  - **Builds on:** 003/T053, 003/T066.
+  - **Builds on:** 003/T053, 003/T054.
 - [ ] T094 [ADMIN] Content and moderation (`ADMIN-002`)
   - Deliver content and moderation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
-  - **Allowed paths:** `app/Modules/Administration/`, `resources/`, `tests/`
+  - **Allowed paths:** `app/Modules/Admin/`, `resources/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/HARDENING.md`
   - **Needs:** T093.
+  - **Builds on:** 003/T066.
 - [ ] T095 [ADMIN] Users roles and permissions (`ADMIN-003`)
   - Deliver users roles and permissions within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
-  - **Allowed paths:** `app/Modules/Administration/`, `resources/`, `tests/`
+  - **Allowed paths:** `app/Modules/Admin/`, `resources/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/HARDENING.md`
-  - **Needs:** T094.
+  - **Needs:** T093.
 - [ ] T096 [ADMIN] Settings and appearance (`ADMIN-004`)
   - Deliver settings and appearance within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
-  - **Allowed paths:** `app/Modules/Administration/`, `resources/`, `tests/`
+  - **Allowed paths:** `app/Modules/Admin/`, `resources/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/HARDENING.md`
-  - **Needs:** T095.
+  - **Needs:** T093.
 - [ ] T097 [ADMIN] System health and log viewer (`ADMIN-005`)
   - Deliver system health and log viewer within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
-  - **Allowed paths:** `app/Modules/Administration/`, `resources/`, `tests/`
+  - **Allowed paths:** `app/Modules/Admin/`, `resources/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/HARDENING.md`
-  - **Needs:** T096.
+  - **Needs:** T093.
+  - **Builds on:** 002/T035.
 - [ ] T038 [LOG] Admin diagnostics export (`LOG-005`)
   - Deliver admin diagnostics export within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Core/Logging/`, `app/Modules/Admin/`, `tests/`
   - **References:** `docs/SECURITY_REQUIREMENTS.md`, `docs/HARDENING.md`
-  - **Needs:** T093.
+  - **Needs:** T097.
   - **Builds on:** 002/T037.
 - [ ] T098 [ADMIN] Privacy and maintenance (`ADMIN-006`)
   - Deliver privacy and maintenance within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
-  - **Allowed paths:** `app/Modules/Administration/`, `resources/`, `tests/`
+  - **Allowed paths:** `app/Modules/Admin/`, `resources/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/HARDENING.md`
-  - **Needs:** T097.
+  - **Needs:** T093.
+  - **Builds on:** 003/T058.
 - [ ] T100 [I18N] Locale routing canonical and hreflang (`I18N-006`)
   - The default locale is unprefixed and other locales are path-prefixed; every locale page emits its own canonical and a reciprocal hreflang set with x-default; unknown locale prefixes return 404 without redirect.
-  - **Allowed paths:** `app/Modules/Routing/`, `resources/`, `themes/`, `tests/`
+  - **Allowed paths:** `app/Modules/Web/`, `app/Core/Http/`, `resources/`, `themes/`, `tests/`
   - **References:** `docs/I18N.md`, `docs/adr/0001-localization.md`
   - **Needs:** T086.
   - **Builds on:** 002/T046.
 - [ ] T101 [I18N] Localization administration and XLIFF exchange (`I18N-007`)
   - Administrators enable locales and edit message overrides with an audit trail; completeness and stale reports render; XLIFF import validates and previews before applying; exports are deterministic.
-  - **Allowed paths:** `app/Modules/Administration/`, `app/Modules/Localization/`, `tools/`, `tests/`
+  - **Allowed paths:** `app/Modules/Admin/`, `tools/`, `tests/`
   - **References:** `docs/I18N.md`, `docs/adr/0001-localization.md`
   - **Needs:** T096.
   - **Builds on:** 002/T047.
@@ -151,7 +156,7 @@
   - **Allowed paths:** `app/Modules/Seo/`, `tests/`
   - **References:** `docs/SEO.md`, `docs/adr/0002-seo-and-agent-representations.md`
   - **Needs:** T106.
-  - **Builds on:** 002/T028.
+  - **Builds on:** 002/T028, 003/T160.
 - [ ] T110 [PERF] Invalidation bus and artifact registry (`PERF-005`)
   - A single invalidation bus maps resource changes to tags and artifacts; sitemap feed llms.txt Markdown and social card staleness resolve through the registry; a failed warm leaves the previous artifact serving.
   - **Allowed paths:** `app/Core/`, `app/Modules/`, `tests/`

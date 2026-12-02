@@ -21,21 +21,22 @@
   - **Allowed paths:** `app/Modules/Extensions/`, `extensions/`, `tests/`
   - **References:** `docs/EXTENSIONS.md`, `docs/FRAMEWORK_PERFORMANCE.md`
   - **Needs:** T114.
+  - **Builds on:** 004/T093.
 - [ ] T116 [EXT] Migrations and compatibility (`EXT-005`)
   - Deliver migrations and compatibility within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Extensions/`, `extensions/`, `tests/`
   - **References:** `docs/EXTENSIONS.md`, `docs/FRAMEWORK_PERFORMANCE.md`
-  - **Needs:** T115.
+  - **Needs:** T113.
 - [ ] T117 [EXT] Package integrity and safe mode (`EXT-006`)
   - Deliver package integrity and safe mode within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Extensions/`, `extensions/`, `tests/`
   - **References:** `docs/EXTENSIONS.md`, `docs/FRAMEWORK_PERFORMANCE.md`
-  - **Needs:** T116.
+  - **Needs:** T113.
 - [ ] T118 [EXT] SDK and sample extension (`EXT-007`)
   - Deliver sdk and sample extension within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Extensions/`, `extensions/`, `tests/`
   - **References:** `docs/EXTENSIONS.md`, `docs/FRAMEWORK_PERFORMANCE.md`
-  - **Needs:** T117.
+  - **Needs:** T114, T115, T116, T117.
 - [ ] T119 [API] OpenAPI and versioned routes (`API-001`)
   - Deliver openapi and versioned routes within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Api/`, `docs/api/`, `tests/`
@@ -50,7 +51,7 @@
   - Deliver pagination and filters within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Api/`, `docs/api/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`
-  - **Needs:** T120.
+  - **Needs:** T119.
 - [ ] T122 [API] Mutation idempotency (`API-004`)
   - Deliver mutation idempotency within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Api/`, `docs/api/`, `tests/`
@@ -60,12 +61,13 @@
   - Deliver signed webhooks within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Api/`, `docs/api/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`
-  - **Needs:** T122.
+  - **Needs:** T120.
+  - **Builds on:** 002/T028, 003/T076, 003/T160.
 - [ ] T124 [API] Contract tests and documentation (`API-006`)
   - Deliver contract tests and documentation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Api/`, `docs/api/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`
-  - **Needs:** T123.
+  - **Needs:** T121, T122, T123.
 - [ ] T125 [I18N] Locale negotiation for REST (`I18N-009`)
   - Read endpoints accept an explicit locale and otherwise negotiate the header; responses disclose resolved locale and fallback with Content-Language; write endpoints reject a missing locale as a validation error.
   - **Allowed paths:** `app/Modules/Api/`, `docs/`, `tests/`

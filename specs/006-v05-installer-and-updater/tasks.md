@@ -20,7 +20,7 @@
   - Deliver subdirectory and rewrite fallback within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/HARDENING.md`
-  - **Needs:** T130.
+  - **Needs:** T128.
 - [ ] T132 [INS] Lock and health checks (`INS-005`)
   - Deliver lock and health checks within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
@@ -30,41 +30,41 @@
   - Deliver release zip and hosting tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/HARDENING.md`
-  - **Needs:** T132.
+  - **Needs:** T131, T132.
+  - **Builds on:** 002/T048.
 - [ ] T134 [UPD] Signed metadata and trusted keys (`UPD-001`)
   - Deliver signed metadata and trusted keys within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
-  - **Allowed paths:** `app/Modules/Updater/`, `tests/`
+  - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/SECURITY_REQUIREMENTS.md`
-  - **Needs:** T132.
-  - **Builds on:** 003/T053.
+  - **Builds on:** 002/T017, 003/T053.
 - [ ] T135 [UPD] Archive validation and staging (`UPD-002`)
   - Deliver archive validation and staging within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
-  - **Allowed paths:** `app/Modules/Updater/`, `tests/`
+  - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Needs:** T134.
 - [ ] T136 [UPD] Backup and restore (`UPD-003`)
   - Deliver backup and restore within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
-  - **Allowed paths:** `app/Modules/Updater/`, `tests/`
+  - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/SECURITY_REQUIREMENTS.md`
-  - **Needs:** T135.
+  - **Builds on:** 002/T030.
 - [ ] T137 [UPD] Maintenance lock and journal (`UPD-004`)
   - Deliver maintenance lock and journal within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
-  - **Allowed paths:** `app/Modules/Updater/`, `tests/`
+  - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Needs:** T136.
 - [ ] T138 [UPD] Resumable migration and recovery (`UPD-005`)
   - Deliver resumable migration and recovery within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
-  - **Allowed paths:** `app/Modules/Updater/`, `tests/`
+  - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/SECURITY_REQUIREMENTS.md`
-  - **Needs:** T137.
+  - **Needs:** T136, T137.
 - [ ] T139 [UPD] Admin UI and manual fallback (`UPD-006`)
   - Deliver admin ui and manual fallback within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
-  - **Allowed paths:** `app/Modules/Updater/`, `tests/`
+  - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Needs:** T138.
   - **Builds on:** 004/T093.
 - [ ] T140 [UPD] Interrupted update and rotation tests (`UPD-007`)
   - Deliver interrupted update and rotation tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
-  - **Allowed paths:** `app/Modules/Updater/`, `tests/`
+  - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Needs:** T139.

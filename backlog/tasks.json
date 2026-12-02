@@ -229,6 +229,50 @@
     ]
   },
   {
+    "id": "GOV-012",
+    "title": "Generate the Spec Kit export from the ledger",
+    "milestone": "M0",
+    "workstream": "governance",
+    "priority": "P1",
+    "depends_on": [],
+    "allowed_paths": [
+      "tools/",
+      "backlog/",
+      "specs/",
+      ".github/workflows/",
+      "docs/COLNERA.md"
+    ],
+    "acceptance": "tools/export_specs.py regenerates every specs/NNN-name/tasks.md from backlog/tasks.json, with the export-only fields (labels, references) moved into the ledger; running it on current main changes no file; tools/validate_specs.py --check fails when a committed tasks.md differs from the generated one; the script uses the standard library only and needs no network.",
+    "review": [
+      "independent maintainer"
+    ]
+  },
+  {
+    "id": "TEST-001",
+    "title": "PHP test toolchain and CI test job",
+    "milestone": "v0.1",
+    "workstream": "quality",
+    "priority": "P0",
+    "depends_on": [
+      "GOV-006"
+    ],
+    "allowed_paths": [
+      "composer.json",
+      "composer.lock",
+      "phpunit.xml.dist",
+      "phpstan.neon.dist",
+      "tests/",
+      ".github/workflows/",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "README.md"
+    ],
+    "acceptance": "composer.json require-dev adds PHPUnit and PHPStan (and the coding-standard tool chosen in GOV-006) with a committed composer.lock; phpunit.xml.dist defines the Unit, Contract, Architecture, Integration and Security suites; one contract test for an existing value object passes; ci.yml runs the suites and PHPStan on every pull request; AGENTS.md, CLAUDE.md and README.md list the exact commands.",
+    "review": [
+      "independent maintainer"
+    ]
+  },
+  {
     "id": "CORE-001",
     "title": "Bootstrap and autoloading",
     "milestone": "v0.1",
@@ -238,7 +282,8 @@
       "GOV-004",
       "GOV-011",
       "GOV-005",
-      "HOST-001"
+      "HOST-001",
+      "TEST-001"
     ],
     "allowed_paths": [
       "app/Core/",
@@ -276,7 +321,7 @@
     "workstream": "framework",
     "priority": "P0",
     "depends_on": [
-      "CORE-002"
+      "CORE-001"
     ],
     "allowed_paths": [
       "app/Core/",
@@ -295,7 +340,7 @@
     "workstream": "framework",
     "priority": "P0",
     "depends_on": [
-      "CORE-003"
+      "CORE-001"
     ],
     "allowed_paths": [
       "app/Core/",
@@ -314,7 +359,7 @@
     "workstream": "framework",
     "priority": "P0",
     "depends_on": [
-      "CORE-004"
+      "CORE-003"
     ],
     "allowed_paths": [
       "app/Core/",
@@ -333,6 +378,8 @@
     "workstream": "framework",
     "priority": "P0",
     "depends_on": [
+      "CORE-003",
+      "CORE-004",
       "CORE-005"
     ],
     "allowed_paths": [
@@ -352,7 +399,7 @@
     "workstream": "framework",
     "priority": "P0",
     "depends_on": [
-      "CORE-006"
+      "CORE-001"
     ],
     "allowed_paths": [
       "app/Core/",
@@ -371,7 +418,7 @@
     "workstream": "framework",
     "priority": "P0",
     "depends_on": [
-      "CORE-007"
+      "CORE-001"
     ],
     "allowed_paths": [
       "app/Core/",
@@ -390,6 +437,7 @@
     "workstream": "framework",
     "priority": "P0",
     "depends_on": [
+      "CORE-006",
       "CORE-008"
     ],
     "allowed_paths": [
@@ -409,7 +457,7 @@
     "workstream": "framework",
     "priority": "P0",
     "depends_on": [
-      "CORE-009"
+      "CORE-004"
     ],
     "allowed_paths": [
       "app/Core/",
@@ -428,6 +476,8 @@
     "workstream": "framework",
     "priority": "P0",
     "depends_on": [
+      "CORE-004",
+      "CORE-005",
       "CORE-010"
     ],
     "allowed_paths": [
@@ -442,12 +492,14 @@
   },
   {
     "id": "CORE-012",
-    "title": "Localization",
+    "title": "Localization in the request pipeline",
     "milestone": "v0.1",
     "workstream": "framework",
     "priority": "P0",
     "depends_on": [
-      "CORE-011"
+      "CORE-006",
+      "I18N-002",
+      "I18N-003"
     ],
     "allowed_paths": [
       "app/Core/",
@@ -466,7 +518,8 @@
     "workstream": "framework",
     "priority": "P0",
     "depends_on": [
-      "CORE-012"
+      "CORE-004",
+      "DB-002"
     ],
     "allowed_paths": [
       "app/Core/",
@@ -562,7 +615,7 @@
     "workstream": "database",
     "priority": "P0",
     "depends_on": [
-      "DB-004"
+      "DB-001"
     ],
     "allowed_paths": [
       "app/Core/Database/",
@@ -636,7 +689,9 @@
     "workstream": "observability",
     "priority": "P0",
     "depends_on": [
-      "LOG-003"
+      "CORE-006",
+      "DB-005",
+      "LOG-001"
     ],
     "allowed_paths": [
       "app/Core/Logging/",
@@ -655,7 +710,7 @@
     "priority": "P0",
     "depends_on": [
       "LOG-004",
-      "ADMIN-001"
+      "ADMIN-005"
     ],
     "allowed_paths": [
       "app/Core/Logging/",
@@ -730,7 +785,7 @@
     "workstream": "performance",
     "priority": "P0",
     "depends_on": [
-      "CACHE-003"
+      "CACHE-002"
     ],
     "allowed_paths": [
       "app/Core/Cache/",
@@ -748,7 +803,7 @@
     "workstream": "performance",
     "priority": "P0",
     "depends_on": [
-      "CACHE-004"
+      "CACHE-002"
     ],
     "allowed_paths": [
       "app/Core/Cache/",
@@ -766,6 +821,8 @@
     "workstream": "performance",
     "priority": "P0",
     "depends_on": [
+      "CORE-006",
+      "CACHE-004",
       "CACHE-005"
     ],
     "allowed_paths": [
@@ -844,7 +901,7 @@
     "workstream": "security",
     "priority": "P0",
     "depends_on": [
-      "SEC-002"
+      "SEC-001"
     ],
     "allowed_paths": [
       "app/Core/Security/",
@@ -884,7 +941,8 @@
     "workstream": "security",
     "priority": "P0",
     "depends_on": [
-      "SEC-004"
+      "CORE-006",
+      "DB-002"
     ],
     "allowed_paths": [
       "app/Core/Security/",
@@ -904,7 +962,8 @@
     "workstream": "security",
     "priority": "P0",
     "depends_on": [
-      "SEC-005"
+      "CORE-006",
+      "CORE-007"
     ],
     "allowed_paths": [
       "app/Core/Security/",
@@ -924,7 +983,8 @@
     "workstream": "security",
     "priority": "P0",
     "depends_on": [
-      "SEC-006"
+      "SEC-002",
+      "SEC-010"
     ],
     "allowed_paths": [
       "app/Core/Security/",
@@ -944,7 +1004,8 @@
     "workstream": "security",
     "priority": "P0",
     "depends_on": [
-      "SEC-007"
+      "SEC-003",
+      "QA-003"
     ],
     "allowed_paths": [
       "app/Core/Security/",
@@ -964,7 +1025,10 @@
     "workstream": "security",
     "priority": "P0",
     "depends_on": [
-      "SEC-008"
+      "SEC-003",
+      "SEC-004",
+      "SEC-005",
+      "SEC-007"
     ],
     "allowed_paths": [
       "app/Core/Security/",
@@ -1093,7 +1157,7 @@
     "workstream": "content",
     "priority": "P0",
     "depends_on": [
-      "QA-005"
+      "QA-003"
     ],
     "allowed_paths": [
       "app/Modules/Questions/",
@@ -1114,7 +1178,7 @@
     "workstream": "content",
     "priority": "P0",
     "depends_on": [
-      "QA-006"
+      "QA-003"
     ],
     "allowed_paths": [
       "app/Modules/Questions/",
@@ -1135,13 +1199,11 @@
     "workstream": "content",
     "priority": "P0",
     "depends_on": [
-      "QA-007"
+      "QA-002"
     ],
     "allowed_paths": [
+      "app/Modules/Taxonomy/",
       "app/Modules/Questions/",
-      "app/Modules/Answers/",
-      "app/Modules/Clarifications/",
-      "app/Modules/Comments/",
       "tests/"
     ],
     "acceptance": "Deliver taxonomy and collections within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
@@ -1160,9 +1222,7 @@
     ],
     "allowed_paths": [
       "app/Modules/Questions/",
-      "app/Modules/Answers/",
-      "app/Modules/Clarifications/",
-      "app/Modules/Comments/",
+      "app/Modules/Search/",
       "tests/"
     ],
     "acceptance": "Deliver related and duplicate questions within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
@@ -1177,13 +1237,12 @@
     "workstream": "content",
     "priority": "P0",
     "depends_on": [
-      "QA-009"
+      "QA-003",
+      "MAIL-001"
     ],
     "allowed_paths": [
+      "app/Modules/Users/",
       "app/Modules/Questions/",
-      "app/Modules/Answers/",
-      "app/Modules/Clarifications/",
-      "app/Modules/Comments/",
       "tests/"
     ],
     "acceptance": "Deliver bookmarks and notifications within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
@@ -1198,7 +1257,7 @@
     "workstream": "content",
     "priority": "P0",
     "depends_on": [
-      "QA-010"
+      "QA-006"
     ],
     "allowed_paths": [
       "app/Modules/Questions/",
@@ -1219,7 +1278,8 @@
     "workstream": "content",
     "priority": "P0",
     "depends_on": [
-      "QA-011"
+      "QA-007",
+      "QA-008"
     ],
     "allowed_paths": [
       "app/Modules/Questions/",
@@ -1276,7 +1336,7 @@
     "workstream": "search",
     "priority": "P0",
     "depends_on": [
-      "SEARCH-002"
+      "SEARCH-001"
     ],
     "allowed_paths": [
       "app/Modules/Search/",
@@ -1295,8 +1355,7 @@
     "priority": "P0",
     "depends_on": [
       "GOV-010",
-      "CORE-008",
-      "QA-004"
+      "CORE-008"
     ],
     "allowed_paths": [
       "resources/",
@@ -1316,7 +1375,9 @@
     "workstream": "frontend",
     "priority": "P0",
     "depends_on": [
-      "UI-001"
+      "UI-001",
+      "QA-003",
+      "PERF-004"
     ],
     "allowed_paths": [
       "resources/",
@@ -1336,7 +1397,8 @@
     "workstream": "frontend",
     "priority": "P0",
     "depends_on": [
-      "UI-002"
+      "UI-002",
+      "QA-004"
     ],
     "allowed_paths": [
       "resources/",
@@ -1356,7 +1418,7 @@
     "workstream": "frontend",
     "priority": "P0",
     "depends_on": [
-      "UI-003",
+      "UI-002",
       "SEARCH-001"
     ],
     "allowed_paths": [
@@ -1377,7 +1439,7 @@
     "workstream": "frontend",
     "priority": "P0",
     "depends_on": [
-      "UI-004"
+      "UI-001"
     ],
     "allowed_paths": [
       "resources/",
@@ -1397,7 +1459,7 @@
     "workstream": "frontend",
     "priority": "P0",
     "depends_on": [
-      "UI-005"
+      "UI-002"
     ],
     "allowed_paths": [
       "resources/",
@@ -1417,7 +1479,8 @@
     "workstream": "frontend",
     "priority": "P0",
     "depends_on": [
-      "UI-006"
+      "UI-003",
+      "UI-005"
     ],
     "allowed_paths": [
       "resources/",
@@ -1437,7 +1500,8 @@
     "workstream": "frontend",
     "priority": "P0",
     "depends_on": [
-      "UI-007"
+      "UI-003",
+      "UI-005"
     ],
     "allowed_paths": [
       "resources/",
@@ -1458,11 +1522,11 @@
     "priority": "P0",
     "depends_on": [
       "SEC-003",
-      "QA-007",
+      "SEC-004",
       "UI-001"
     ],
     "allowed_paths": [
-      "app/Modules/Administration/",
+      "app/Modules/Admin/",
       "resources/",
       "tests/"
     ],
@@ -1478,10 +1542,11 @@
     "workstream": "admin",
     "priority": "P0",
     "depends_on": [
-      "ADMIN-001"
+      "ADMIN-001",
+      "QA-007"
     ],
     "allowed_paths": [
-      "app/Modules/Administration/",
+      "app/Modules/Admin/",
       "resources/",
       "tests/"
     ],
@@ -1497,10 +1562,10 @@
     "workstream": "admin",
     "priority": "P0",
     "depends_on": [
-      "ADMIN-002"
+      "ADMIN-001"
     ],
     "allowed_paths": [
-      "app/Modules/Administration/",
+      "app/Modules/Admin/",
       "resources/",
       "tests/"
     ],
@@ -1516,10 +1581,10 @@
     "workstream": "admin",
     "priority": "P0",
     "depends_on": [
-      "ADMIN-003"
+      "ADMIN-001"
     ],
     "allowed_paths": [
-      "app/Modules/Administration/",
+      "app/Modules/Admin/",
       "resources/",
       "tests/"
     ],
@@ -1535,10 +1600,11 @@
     "workstream": "admin",
     "priority": "P0",
     "depends_on": [
-      "ADMIN-004"
+      "ADMIN-001",
+      "LOG-002"
     ],
     "allowed_paths": [
-      "app/Modules/Administration/",
+      "app/Modules/Admin/",
       "resources/",
       "tests/"
     ],
@@ -1554,10 +1620,11 @@
     "workstream": "admin",
     "priority": "P0",
     "depends_on": [
-      "ADMIN-005"
+      "ADMIN-001",
+      "SEC-008"
     ],
     "allowed_paths": [
-      "app/Modules/Administration/",
+      "app/Modules/Admin/",
       "resources/",
       "tests/"
     ],
@@ -1573,14 +1640,14 @@
     "workstream": "admin",
     "priority": "P0",
     "depends_on": [
-      "ADMIN-006",
+      "ADMIN-004",
       "EXT-007",
       "API-006",
       "AI-006",
       "MCP-006"
     ],
     "allowed_paths": [
-      "app/Modules/Administration/",
+      "app/Modules/Admin/",
       "resources/",
       "tests/"
     ],
@@ -1658,7 +1725,8 @@
     "workstream": "extensions",
     "priority": "P0",
     "depends_on": [
-      "EXT-003"
+      "EXT-003",
+      "ADMIN-001"
     ],
     "allowed_paths": [
       "app/Modules/Extensions/",
@@ -1678,7 +1746,7 @@
     "workstream": "extensions",
     "priority": "P0",
     "depends_on": [
-      "EXT-004"
+      "EXT-002"
     ],
     "allowed_paths": [
       "app/Modules/Extensions/",
@@ -1698,7 +1766,7 @@
     "workstream": "extensions",
     "priority": "P0",
     "depends_on": [
-      "EXT-005"
+      "EXT-002"
     ],
     "allowed_paths": [
       "app/Modules/Extensions/",
@@ -1718,6 +1786,9 @@
     "workstream": "extensions",
     "priority": "P0",
     "depends_on": [
+      "EXT-003",
+      "EXT-004",
+      "EXT-005",
       "EXT-006"
     ],
     "allowed_paths": [
@@ -1778,7 +1849,7 @@
     "workstream": "api",
     "priority": "P0",
     "depends_on": [
-      "API-002"
+      "API-001"
     ],
     "allowed_paths": [
       "app/Modules/Api/",
@@ -1816,7 +1887,10 @@
     "workstream": "api",
     "priority": "P0",
     "depends_on": [
-      "API-004"
+      "API-002",
+      "CORE-013",
+      "SEC-010",
+      "SEC-012"
     ],
     "allowed_paths": [
       "app/Modules/Api/",
@@ -1835,6 +1909,8 @@
     "workstream": "api",
     "priority": "P0",
     "depends_on": [
+      "API-003",
+      "API-004",
       "API-005"
     ],
     "allowed_paths": [
@@ -1913,7 +1989,7 @@
     "workstream": "installer",
     "priority": "P0",
     "depends_on": [
-      "INS-003"
+      "INS-001"
     ],
     "allowed_paths": [
       "app/Modules/Installer/",
@@ -1951,7 +2027,9 @@
     "workstream": "installer",
     "priority": "P0",
     "depends_on": [
-      "INS-005"
+      "INS-004",
+      "INS-005",
+      "PERF-002"
     ],
     "allowed_paths": [
       "app/Modules/Installer/",
@@ -1970,11 +2048,11 @@
     "workstream": "updates",
     "priority": "P0",
     "depends_on": [
-      "INS-005",
+      "CORE-002",
       "SEC-003"
     ],
     "allowed_paths": [
-      "app/Modules/Updater/",
+      "app/Modules/Installer/",
       "tests/"
     ],
     "acceptance": "Deliver signed metadata and trusted keys within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
@@ -1993,7 +2071,7 @@
       "UPD-001"
     ],
     "allowed_paths": [
-      "app/Modules/Updater/",
+      "app/Modules/Installer/",
       "tests/"
     ],
     "acceptance": "Deliver archive validation and staging within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
@@ -2009,10 +2087,10 @@
     "workstream": "updates",
     "priority": "P0",
     "depends_on": [
-      "UPD-002"
+      "DB-002"
     ],
     "allowed_paths": [
-      "app/Modules/Updater/",
+      "app/Modules/Installer/",
       "tests/"
     ],
     "acceptance": "Deliver backup and restore within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
@@ -2031,7 +2109,7 @@
       "UPD-003"
     ],
     "allowed_paths": [
-      "app/Modules/Updater/",
+      "app/Modules/Installer/",
       "tests/"
     ],
     "acceptance": "Deliver maintenance lock and journal within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
@@ -2047,10 +2125,11 @@
     "workstream": "updates",
     "priority": "P0",
     "depends_on": [
+      "UPD-003",
       "UPD-004"
     ],
     "allowed_paths": [
-      "app/Modules/Updater/",
+      "app/Modules/Installer/",
       "tests/"
     ],
     "acceptance": "Deliver resumable migration and recovery within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
@@ -2070,7 +2149,7 @@
       "ADMIN-001"
     ],
     "allowed_paths": [
-      "app/Modules/Updater/",
+      "app/Modules/Installer/",
       "tests/"
     ],
     "acceptance": "Deliver admin ui and manual fallback within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
@@ -2089,7 +2168,7 @@
       "UPD-006"
     ],
     "allowed_paths": [
-      "app/Modules/Updater/",
+      "app/Modules/Installer/",
       "tests/"
     ],
     "acceptance": "Deliver interrupted update and rotation tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
@@ -2106,7 +2185,8 @@
     "priority": "P1",
     "depends_on": [
       "API-002",
-      "QA-011"
+      "QA-011",
+      "SEC-012"
     ],
     "allowed_paths": [
       "app/Modules/Ai/",
@@ -2178,7 +2258,8 @@
     "workstream": "ai",
     "priority": "P1",
     "depends_on": [
-      "AI-004"
+      "AI-002",
+      "SEARCH-001"
     ],
     "allowed_paths": [
       "app/Modules/Ai/",
@@ -2196,7 +2277,8 @@
     "workstream": "ai",
     "priority": "P1",
     "depends_on": [
-      "AI-005"
+      "AI-002",
+      "SEARCH-001"
     ],
     "allowed_paths": [
       "app/Modules/Ai/",
@@ -2291,7 +2373,8 @@
     "workstream": "mcp",
     "priority": "P1",
     "depends_on": [
-      "MCP-004"
+      "MCP-004",
+      "SEC-012"
     ],
     "allowed_paths": [
       "app/Modules/Mcp/",
@@ -2310,6 +2393,7 @@
     "workstream": "mcp",
     "priority": "P1",
     "depends_on": [
+      "MCP-004",
       "MCP-005"
     ],
     "allowed_paths": [
@@ -2379,7 +2463,7 @@
     "workstream": "quality",
     "priority": "P0",
     "depends_on": [
-      "REL-002"
+      "REL-001"
     ],
     "allowed_paths": [
       "tests/",
@@ -2398,6 +2482,7 @@
     "workstream": "quality",
     "priority": "P0",
     "depends_on": [
+      "REL-002",
       "REL-003"
     ],
     "allowed_paths": [
@@ -2521,7 +2606,8 @@
       "QA-007"
     ],
     "allowed_paths": [
-      "app/Modules/Localization/",
+      "app/Modules/Questions/",
+      "app/Modules/Answers/",
       "database/migrations/",
       "tests/"
     ],
@@ -2541,8 +2627,8 @@
       "SEC-003"
     ],
     "allowed_paths": [
-      "app/Modules/Localization/",
       "app/Modules/Questions/",
+      "app/Modules/Answers/",
       "tests/"
     ],
     "acceptance": "Status transitions are enforced server-side; a reviewer cannot approve their own translation; machine drafts record provider and timestamp and are disclosed; every transition is audited.",
@@ -2562,7 +2648,8 @@
       "UI-002"
     ],
     "allowed_paths": [
-      "app/Modules/Routing/",
+      "app/Modules/Web/",
+      "app/Core/Http/",
       "resources/",
       "themes/",
       "tests/"
@@ -2583,8 +2670,7 @@
       "I18N-003"
     ],
     "allowed_paths": [
-      "app/Modules/Administration/",
-      "app/Modules/Localization/",
+      "app/Modules/Admin/",
       "tools/",
       "tests/"
     ],
@@ -2824,7 +2910,8 @@
     "priority": "P0",
     "depends_on": [
       "SEO-005",
-      "CORE-013"
+      "CORE-013",
+      "SEC-012"
     ],
     "allowed_paths": [
       "app/Modules/Seo/",
@@ -2888,7 +2975,8 @@
       "CORE-001",
       "CORE-004",
       "CORE-005",
-      "CORE-008"
+      "CORE-008",
+      "CORE-011"
     ],
     "allowed_paths": [
       "app/Core/",
@@ -2969,7 +3057,7 @@
     "workstream": "performance",
     "priority": "P0",
     "depends_on": [
-      "CACHE-007",
+      "CORE-006",
       "DB-005"
     ],
     "allowed_paths": [
@@ -3088,6 +3176,27 @@
     ]
   },
   {
+    "id": "SEC-012",
+    "title": "SSRF-safe outbound HTTP client",
+    "milestone": "v0.2",
+    "workstream": "security",
+    "priority": "P0",
+    "depends_on": [
+      "CORE-002",
+      "GOV-008"
+    ],
+    "allowed_paths": [
+      "app/Contracts/Http/",
+      "app/Core/Http/",
+      "tests/"
+    ],
+    "acceptance": "Implement OutboundHttpClient that allows https only by default, resolves DNS once and connects to the checked address (no second lookup), refuses loopback, private, link-local, CGNAT, multicast, unspecified and metadata IPv4 and IPv6 ranges including IPv4-mapped IPv6, re-checks every redirect hop, and caps redirects, time and response bytes; expose the address check for non-HTTP clients such as SMTP; add fail-closed tests for a metadata address, DNS rebinding, a redirect pivot and a mapped address (SEC-C-05).",
+    "review": [
+      "independent maintainer",
+      "security reviewer"
+    ]
+  },
+  {
     "id": "MAIL-001",
     "title": "Transactional Mailer queue and EmailMessage validation",
     "milestone": "v0.2",
@@ -3119,7 +3228,8 @@
     "depends_on": [
       "MAIL-001",
       "SEC-010",
-      "LOG-002"
+      "LOG-002",
+      "SEC-012"
     ],
     "allowed_paths": [
       "app/Core/Mail/",

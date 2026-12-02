@@ -5,7 +5,7 @@ Approve charter, license, governance, hosting baseline, security requirements, A
 ## Milestone metadata
 
 - **Milestone code:** `M0`
-- **Tasks:** 15 draft tasks in [tasks.md](tasks.md)
+- **Tasks:** 16 draft tasks in [tasks.md](tasks.md)
 - **Format:** GitHub Spec Kit, read by Colnera's plan import. `**Needs:**` names tasks in this milestone and becomes board dependencies; `**Builds on:**` names tasks of earlier milestones, which are finished before this milestone opens.
 
 ## Key references

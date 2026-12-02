@@ -15,12 +15,12 @@
   - Deliver shared hosting and lighthouse benchmarks within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `tests/`, `docs/`, `.github/`
   - **References:** `docs/TESTING.md`, `docs/PERFORMANCE.md`, `docs/HARDENING.md`
-  - **Needs:** T154.
+  - **Needs:** T153.
 - [ ] T156 [REL] Alpha beta feedback and regression fixes (`REL-004`)
   - Deliver alpha beta feedback and regression fixes within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `tests/`, `docs/`, `.github/`
   - **References:** `docs/TESTING.md`, `docs/PERFORMANCE.md`, `docs/HARDENING.md`
-  - **Needs:** T155.
+  - **Needs:** T154, T155.
 - [ ] T157 [REL] Signed release SBOM and recovery evidence (`REL-005`)
   - Deliver signed release sbom and recovery evidence within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
   - **Allowed paths:** `tests/`, `docs/`, `.github/`

@@ -75,3 +75,8 @@
   - **Allowed paths:** `docs/`, `app/Contracts/`, `backlog/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
   - **Needs:** T004, T007.
+- [ ] T162 [P] [GOV] Generate the Spec Kit export from the ledger (`GOV-012`)
+  - tools/export_specs.py regenerates every specs/NNN-name/tasks.md from backlog/tasks.json, with the export-only fields (labels, references) moved into the ledger; running it on current main changes no file; tools/validate_specs.py --check fails when a committed tasks.md differs from the generated one; the script uses the standard library only and needs no network.
+  - **Allowed paths:** `tools/`, `backlog/`, `specs/`, `.github/workflows/`, `docs/COLNERA.md`
+  - **References:** `docs/adr/0007-colnera-and-spec-kit-tooling.md`, `docs/COLNERA.md`, `tools/validate_specs.py`
+  - **Good first task:** standard-library Python with no runtime dependencies; the current export is the test fixture.
