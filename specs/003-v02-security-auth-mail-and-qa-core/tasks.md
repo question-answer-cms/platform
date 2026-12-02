@@ -2,166 +2,166 @@
 # v0.2 — Security, Auth/2FA/Passkeys, SMTP Mail & Q&A Core — Tasks
 
 - [ ] T051 [SEC] Authentication and password hashing (`SEC-001`)
-  - Deliver authentication and password hashing within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Registration and login use PasswordHasher (Argon2id, with a reported bcrypt fallback) with rehash-on-login and the ASVS password policy (12 to 128 characters, breached-list and email/handle checks); failures are uniform in message, status and timing; tests cover the policy, rehashing and enumeration (SEC-A-01, SEC-A-04).
   - **Allowed paths:** `app/Core/Security/`, `app/Modules/Users/`, `tests/`
   - **References:** `docs/AUTH.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0005-authentication-mfa-passkeys.md`
   - **Builds on:** 002/T021, 002/T031, 001/T008.
 - [ ] T052 [SEC] Secure sessions (`SEC-002`)
-  - Deliver secure sessions within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** SessionManager implements the three-state session machine on a database SessionStore with __Host- cookies, ID regeneration on login and privilege change, idle and absolute expiry and "sign out other devices"; a pending_mfa session reaches only the MFA and logout routes; tests cover every transition and session fixation (SEC-A-02, SEC-A-03).
   - **Allowed paths:** `app/Core/Security/`, `app/Modules/Users/`, `tests/`
   - **References:** `docs/AUTH.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0005-authentication-mfa-passkeys.md`
   - **Needs:** T051.
 - [ ] T053 [SEC] Resource authorization and RBAC (`SEC-003`)
-  - Deliver resource authorization and rbac within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** An RBAC Authorizer evaluates roles, permissions and per-resource policies registered at compile time; unknown abilities and pending_mfa actors are denied; a token actor is denied any ability whose scope it lacks; a role-by-object matrix test passes, and a broad scope on a foreign object is refused (SEC-B-01, SEC-B-02).
   - **Allowed paths:** `app/Core/Security/`, `app/Modules/Users/`, `tests/`
   - **References:** `docs/AUTH.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0005-authentication-mfa-passkeys.md`
   - **Needs:** T051.
 - [ ] T054 [SEC] CSRF and security headers (`SEC-004`)
-  - Deliver csrf and security headers within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** CsrfMiddleware checks a session-bound token plus Origin or Sec-Fetch-Site on every state-changing cookie request, including anonymous forms such as login through a pre-session; a Bearer request that also sends a session cookie is rejected; SecurityHeadersMiddleware sends the HARDENING section 3 headers with a nonce CSP; tests cover a missing token, a cross-origin post, Bearer plus cookie and the headers (SEC-A-06, SEC-C-03).
   - **Allowed paths:** `app/Core/Security/`, `app/Modules/Users/`, `tests/`
   - **References:** `docs/AUTH.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0005-authentication-mfa-passkeys.md`
-  - **Needs:** T053.
+  - **Needs:** T052.
 - [ ] T055 [SEC] Rate limits and brute-force defense (`SEC-005`)
-  - Deliver rate limits and brute-force defense within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** A database-backed RateLimiter with atomic increments enforces per-IP, per-account and per-token limits, with Retry-After, on login, MFA, mail-sending and API routes; limits hold under concurrent requests; tests drive bursts past each limit.
   - **Allowed paths:** `app/Core/Security/`, `app/Modules/Users/`, `tests/`
   - **References:** `docs/AUTH.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0005-authentication-mfa-passkeys.md`
   - **Builds on:** 002/T021, 002/T030.
 - [ ] T056 [SEC] Upload and sanitization safeguards (`SEC-006`)
-  - Deliver upload and sanitization safeguards within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** UploadGuard accepts only allow-listed types confirmed with finfo, stores files under storage/ with random names, strips image metadata and serves files through a controller with nosniff and Content-Disposition; an HTML sanitizer is the only producer of SafeHtml from user markup; tests cover a PHP file renamed .jpg, a polyglot, an oversized file and XSS through the sanitizer (SEC-C-04).
   - **Allowed paths:** `app/Core/Security/`, `app/Modules/Users/`, `tests/`
   - **References:** `docs/AUTH.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0005-authentication-mfa-passkeys.md`
   - **Builds on:** 002/T021, 002/T022.
 - [ ] T057 [SEC] MFA and recovery (`SEC-007`)
-  - Deliver mfa and recovery within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Users enrol TOTP (confirming one code first) with the seed stored through SecretBox, receive ten hashed single-use recovery codes, and complete login from pending_mfa; repeated failures end the pending session; a role policy can require MFA; tests cover replay, drift, recovery-code reuse and pending_mfa bypass attempts (SEC-A-05).
   - **Allowed paths:** `app/Core/Security/`, `app/Modules/Users/`, `tests/`
   - **References:** `docs/AUTH.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0005-authentication-mfa-passkeys.md`
   - **Needs:** T052, T076.
 - [ ] T058 [SEC] Privacy export and deletion (`SEC-008`)
-  - Deliver privacy export and deletion within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** A user exports their own data as a JSON archive and requests deletion; deletion anonymises authored content without breaking threads and removes personal data per a retention table; an export never contains another user's private data; tests cover scope, anonymisation and thread integrity (SEC-D-02).
   - **Allowed paths:** `app/Core/Security/`, `app/Modules/Users/`, `tests/`
   - **References:** `docs/AUTH.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0005-authentication-mfa-passkeys.md`
   - **Needs:** T053, T062.
 - [ ] T059 [SEC] Audit trails and abuse tests (`SEC-009`)
-  - Deliver audit trails and abuse tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** The audit logger records every administrative action, authentication event and permission change as append-only rows with redacted metadata; an abuse suite drives threat-model abuse cases 2, 6, 15 and 16 against the real stack; tests prove each leaves an audit row and that no row holds a secret (SEC-B-04).
   - **Allowed paths:** `app/Core/Security/`, `app/Modules/Users/`, `tests/`
   - **References:** `docs/AUTH.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0005-authentication-mfa-passkeys.md`
   - **Needs:** T053, T054, T055, T057.
 - [ ] T060 [QA] Content node model and invariants (`QA-001`)
-  - Deliver content node model and invariants within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** A domain service enforces the content node rules: allowed parent types for question, answer, clarification, comment and reply, a maximum depth, no cycles, root_id consistency and status and visibility transitions; every write runs in a transaction and publishes a ResourceChange; tests cover each rule and the rejected parent and type pairs.
   - **Allowed paths:** `app/Modules/Questions/`, `app/Modules/Answers/`, `app/Modules/Clarifications/`, `app/Modules/Comments/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T053.
   - **Builds on:** 002/T031, 002/T022, 002/T025, 002/T043.
 - [ ] T061 [QA] Question CRUD (`QA-002`)
-  - Deliver question crud within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Authorised users create, edit, close and delete questions with title, body blocks, tags and locale; slugs are unique per locale and fixed once published; every edit stores a revision; tests cover authorisation, validation and the slug rules.
   - **Allowed paths:** `app/Modules/Questions/`, `app/Modules/Answers/`, `app/Modules/Clarifications/`, `app/Modules/Comments/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T060.
 - [ ] T062 [QA] Answer CRUD (`QA-003`)
-  - Deliver answer crud within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Authorised users add, edit and delete answers on open questions; a closed or deleted question refuses new answers; the question's counters change in the same transaction; tests cover authorisation, closed questions and counter consistency.
   - **Allowed paths:** `app/Modules/Questions/`, `app/Modules/Answers/`, `app/Modules/Clarifications/`, `app/Modules/Comments/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T061.
 - [ ] T063 [QA] Nested clarifications and replies (`QA-004`)
-  - Deliver nested clarifications and replies within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Clarifications attach to a question or an answer and replies to a clarification, up to the maximum depth; a whole thread loads with one query by root_id plus one batched author query; tests cover the depth limit and assert the query count for a 200-node thread.
   - **Allowed paths:** `app/Modules/Questions/`, `app/Modules/Answers/`, `app/Modules/Clarifications/`, `app/Modules/Comments/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T062.
 - [ ] T064 [QA] Nested comments (`QA-005`)
-  - Deliver nested comments within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Comments attach to questions and answers as a type separate from clarifications, with the same depth limit and moderation states, and never count as answers; tests cover the separation, the depth limit and moderation.
   - **Allowed paths:** `app/Modules/Questions/`, `app/Modules/Answers/`, `app/Modules/Clarifications/`, `app/Modules/Comments/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T063.
 - [ ] T065 [QA] Accepted answers and votes (`QA-006`)
-  - Deliver accepted answers and votes within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** A question's author accepts one answer, replaceable, in a transaction; each user votes once per node (unique key) and never on their own content; score counters change atomically; tests cover concurrent double votes, self-votes and accept/unaccept.
   - **Allowed paths:** `app/Modules/Questions/`, `app/Modules/Answers/`, `app/Modules/Clarifications/`, `app/Modules/Comments/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T062.
 - [ ] T066 [QA] Revision history and moderation (`QA-007`)
-  - Deliver revision history and moderation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Every edit stores a revision with author and time; moderators hide, restore or lock content with a reason; a change from public to any other visibility invalidates caches synchronously; an editorial verification state gates publication (SEC-D-03); tests cover revisions, moderation states and invalidation.
   - **Allowed paths:** `app/Modules/Questions/`, `app/Modules/Answers/`, `app/Modules/Clarifications/`, `app/Modules/Comments/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T062.
 - [ ] T067 [QA] Taxonomy and collections (`QA-008`)
-  - Deliver taxonomy and collections within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Authorised roles create topics (with per-locale names and slugs) and curated collections and attach questions to them; topic pages list questions with keyset pagination; tests cover permissions, slug uniqueness and pagination.
   - **Allowed paths:** `app/Modules/Taxonomy/`, `app/Modules/Questions/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T061.
 - [ ] T068 [QA] Related and duplicate questions (`QA-009`)
-  - Deliver related and duplicate questions within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** A question shows related questions by shared topics and full-text similarity, and a moderator can mark a question as a duplicate, which then redirects (301) to the original; tests cover deterministic ordering, the redirect and that private questions never appear.
   - **Allowed paths:** `app/Modules/Questions/`, `app/Modules/Search/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T067.
 - [ ] T069 [QA] Bookmarks and notifications (`QA-010`)
-  - Deliver bookmarks and notifications within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Users bookmark questions and get in-app notifications, plus optional queued email, for answers, acceptances and mentions on content they follow, with opt-out per type and RFC 8058 one-click unsubscribe in email; tests cover opt-out, unsubscribe and that notifications respect visibility.
   - **Allowed paths:** `app/Modules/Users/`, `app/Modules/Questions/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T062, T078.
 - [ ] T070 [QA] Canonical answers and citations (`QA-011`)
-  - Deliver canonical answers and citations within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Editors mark a canonical answer and attach citations (URL, title, date accessed) that must be http or https URLs; citations render as blocks and feed the JSON-LD; tests cover validation, rendering and the label on unverified citations.
   - **Allowed paths:** `app/Modules/Questions/`, `app/Modules/Answers/`, `app/Modules/Clarifications/`, `app/Modules/Comments/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T065.
 - [ ] T071 [QA] Import export and lifecycle (`QA-012`)
-  - Deliver import export and lifecycle within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Administrators export and import questions, answers, revisions and topics in a versioned JSON format, streamed and bounded; an import validates everything before writing and is idempotent by external ID; archiving and purging follow the lifecycle settings; tests cover a round trip, malformed input and re-importing.
   - **Allowed paths:** `app/Modules/Questions/`, `app/Modules/Answers/`, `app/Modules/Clarifications/`, `app/Modules/Comments/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T066, T067.
 - [ ] T072 [I18N] Content translation groups and stale detection (`I18N-004`)
-  - One translation group links per-locale records that keep their own revision chain; editing a source marks dependents stale by revision hash; migrations are additive and reversible by dropping the new tables.
+  - **Done when:** One translation group links per-locale records that keep their own revision chain; editing a source marks dependents stale by revision hash; migrations are additive and reversible by dropping the new tables.
   - **Allowed paths:** `app/Modules/Questions/`, `app/Modules/Answers/`, `database/migrations/`, `tests/`
   - **References:** `docs/I18N.md`, `docs/adr/0001-localization.md`
   - **Needs:** T060, T066.
 - [ ] T073 [I18N] Translation workflow and four-eyes review (`I18N-005`)
-  - Status transitions are enforced server-side; a reviewer cannot approve their own translation; machine drafts record provider and timestamp and are disclosed; every transition is audited.
+  - **Done when:** Status transitions are enforced server-side; a reviewer cannot approve their own translation; machine drafts record provider and timestamp and are disclosed; every transition is audited.
   - **Allowed paths:** `app/Modules/Questions/`, `app/Modules/Answers/`, `tests/`
   - **References:** `docs/I18N.md`, `docs/adr/0001-localization.md`
   - **Needs:** T072, T053.
 - [ ] T074 [PERF] Read-model projection shared across representations (`PERF-004`)
-  - One cached projection per resource and locale serves HTML Markdown JSON-LD feeds and sitemaps; a publish changes the revision hash and invalidates exactly the affected keys; query count per page is asserted.
+  - **Done when:** One cached projection per resource and locale serves HTML Markdown JSON-LD feeds and sitemaps; a publish changes the revision hash and invalidates exactly the affected keys; query count per page is asserted.
   - **Allowed paths:** `app/Core/`, `app/Modules/`, `tests/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
   - **Needs:** T060.
   - **Builds on:** 002/T026, 002/T040.
 - [ ] T075 [PERF] Query budget and N+1 detection (`PERF-007`)
-  - Every page declares a query budget; tests fail on N+1 or budget overrun; cached paths issue zero queries.
+  - **Done when:** Every page declares a query budget; tests fail on N+1 or budget overrun; cached paths issue zero queries.
   - **Allowed paths:** `tests/`, `app/Core/`, `app/Modules/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
   - **Needs:** T060.
   - **Builds on:** 002/T033.
 - [ ] T076 [SEC] SecretBox AEAD encryption and key rotation (`SEC-010`)
-  - Implement SecretBox via sodium_crypto_aead_xchacha20poly1305_ietf with versioned key envelopes, mandatory AAD binding and key rotation; add fail-closed negative tests for tampered ciphertext, unknown key ID and mismatched AAD (SEC-D-05).
+  - **Done when:** Implement SecretBox via sodium_crypto_aead_xchacha20poly1305_ietf with versioned key envelopes, mandatory AAD binding and key rotation; add fail-closed negative tests for tampered ciphertext, unknown key ID and mismatched AAD (SEC-D-05).
   - **Allowed paths:** `app/Contracts/Security/`, `app/Core/Security/`, `tests/`
   - **References:** `docs/AUTH.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0005-authentication-mfa-passkeys.md`
   - **Builds on:** 002/T017, 001/T008.
 - [ ] T160 [SEC] SSRF-safe outbound HTTP client (`SEC-012`)
-  - Implement OutboundHttpClient that allows https only by default, resolves DNS once and connects to the checked address (no second lookup), refuses loopback, private, link-local, CGNAT, multicast, unspecified and metadata IPv4 and IPv6 ranges including IPv4-mapped IPv6, re-checks every redirect hop, and caps redirects, time and response bytes; expose the address check for non-HTTP clients such as SMTP; add fail-closed tests for a metadata address, DNS rebinding, a redirect pivot and a mapped address (SEC-C-05).
+  - **Done when:** Implement OutboundHttpClient that allows https only by default, resolves DNS once and connects to the checked address (no second lookup), refuses loopback, private, link-local, CGNAT, multicast, unspecified and metadata IPv4 and IPv6 ranges including IPv4-mapped IPv6, re-checks every redirect hop, and caps redirects, time and response bytes; expose the address check for non-HTTP clients such as SMTP; add fail-closed tests for a metadata address, DNS rebinding, a redirect pivot and a mapped address (SEC-C-05).
   - **Allowed paths:** `app/Contracts/Http/`, `app/Core/Http/`, `tests/`
   - **References:** `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0004-framework-architecture.md`
   - **Builds on:** 002/T017, 001/T008.
 - [ ] T077 [SEC] Passkeys and WebAuthn FIDO2 authentication (`SEC-011`)
-  - Implement PasskeyVerifier for discoverable passkeys and 2FA security keys (ES256, EdDSA, RS256) with single-use session challenges, exact origin/RP ID checks, UV enforcement and sign_count clone detection; add fail-closed negative tests (SEC-A-07).
+  - **Done when:** Implement PasskeyVerifier for discoverable passkeys and 2FA security keys (ES256, EdDSA, RS256) with single-use session challenges, exact origin/RP ID checks, UV enforcement and sign_count clone detection; add fail-closed negative tests (SEC-A-07).
   - **Allowed paths:** `app/Contracts/Security/`, `app/Core/Security/`, `app/Modules/Users/`, `tests/`
   - **References:** `docs/AUTH.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0005-authentication-mfa-passkeys.md`
   - **Needs:** T057, T076.
 - [ ] T078 [MAIL] Transactional Mailer queue and EmailMessage validation (`MAIL-001`)
-  - Implement QueuedMailer, LogTransport and NullTransport over CORE-013 jobs with priority queues, exponential backoff retries, per-recipient/per-IP rate caps and recipient-locale multipart templates; add negative tests for CRLF header injection and rate-limit bursts (SEC-C-09).
+  - **Done when:** Implement QueuedMailer, LogTransport and NullTransport over CORE-013 jobs with priority queues, exponential backoff retries, per-recipient/per-IP rate caps and recipient-locale multipart templates; add negative tests for CRLF header injection and rate-limit bursts (SEC-C-09).
   - **Allowed paths:** `app/Contracts/Mail/`, `app/Core/Mail/`, `tests/`
   - **References:** `docs/MAIL.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0006-mail-and-smtp.md`
   - **Builds on:** 002/T028, 002/T023, 002/T047, 001/T008.
 - [ ] T079 [MAIL] Authenticated TLS SMTP transport with SSRF protection (`MAIL-002`)
-  - Implement SmtpTransport supporting implicit TLS (465) and mandatory STARTTLS (587) with strict certificate/hostname verification, SecretBox-encrypted credentials, SSRF host validation and log redaction; add negative tests for TLS downgrade, invalid cert and metadata/private host rejection (SEC-C-09).
+  - **Done when:** Implement SmtpTransport supporting implicit TLS (465) and mandatory STARTTLS (587) with strict certificate/hostname verification, SecretBox-encrypted credentials, SSRF host validation and log redaction; add negative tests for TLS downgrade, invalid cert and metadata/private host rejection (SEC-C-09).
   - **Allowed paths:** `app/Core/Mail/`, `tests/`
   - **References:** `docs/MAIL.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0006-mail-and-smtp.md`
   - **Needs:** T078, T076, T160.
   - **Builds on:** 002/T035.
 - [ ] T080 [MAIL] Account verification, password reset and security alert emails (`MAIL-003`)
-  - Deliver email verification, password reset, email-change confirmation and MFA/passkey security alerts using >=256-bit single-use hashed tokens, uniform anti-enumeration responses, session revocation on reset and recipient-locale mail templates (SEC-A-08).
+  - **Done when:** Deliver email verification, password reset, email-change confirmation and MFA/passkey security alerts using >=256-bit single-use hashed tokens, uniform anti-enumeration responses, session revocation on reset and recipient-locale mail templates (SEC-A-08).
   - **Allowed paths:** `app/Modules/Users/`, `resources/`, `tests/`
   - **References:** `docs/MAIL.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0006-mail-and-smtp.md`
   - **Needs:** T079, T051, T057.
 - [ ] T081 [MAIL] Optional DKIM signing and Admin SMTP diagnostics (`MAIL-004`)
-  - Add optional RSA-2048/Ed25519 DKIM signing with SecretBox-encrypted private keys, DNS TXT guidance, step-up protected Admin test-email diagnostic and dead-letter queue visibility without leaking credentials or reset tokens.
+  - **Done when:** Add optional RSA-2048/Ed25519 DKIM signing with SecretBox-encrypted private keys and DNS TXT guidance, plus a step-up protected test-email diagnostic service and dead-letter visibility that never show credentials or reset tokens; the Admin mail panel that calls them lands in ADMIN-004.
   - **Allowed paths:** `app/Core/Mail/`, `app/Modules/Admin/`, `tests/`
   - **References:** `docs/MAIL.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`, `docs/adr/0006-mail-and-smtp.md`
   - **Needs:** T079, T053.

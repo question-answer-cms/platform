@@ -2,184 +2,187 @@
 # v0.1 — Core Framework, Data, Cache & Localization — Tasks
 
 - [ ] T161 [QUAL] PHP test toolchain and CI test job (`TEST-001`)
-  - composer.json require-dev adds PHPUnit and PHPStan (and the coding-standard tool chosen in GOV-006) with a committed composer.lock; phpunit.xml.dist defines the Unit, Contract, Architecture, Integration and Security suites; one contract test for an existing value object passes; ci.yml runs the suites and PHPStan on every pull request; AGENTS.md, CLAUDE.md and README.md list the exact commands.
+  - **Done when:** composer.json require-dev adds PHPUnit and PHPStan (and the coding-standard tool chosen in GOV-006) with a committed composer.lock; phpunit.xml.dist defines the Unit, Contract, Architecture, Integration and Security suites; one contract test for an existing value object passes; ci.yml runs the suites and PHPStan on every pull request; AGENTS.md, CLAUDE.md and README.md list the exact commands.
   - **Allowed paths:** `composer.json`, `composer.lock`, `phpunit.xml.dist`, `phpstan.neon.dist`, `tests/`, `.github/workflows/`, `AGENTS.md`, `CLAUDE.md`, `README.md`
   - **References:** `docs/TESTING.md`, `AGENTS.md`, `.github/workflows/ci.yml`
   - **Good first task:** tooling only; no framework code is needed, and the result is visible as a new CI job.
   - **Builds on:** 001/T006.
 - [ ] T016 [CORE] Bootstrap and autoloading (`CORE-001`)
-  - Deliver bootstrap and autoloading within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** public/index.php and bin/qa boot a Kernel from compiled configuration with a classmap-authoritative autoloader; a missing compiled artifact shows an install-required page instead of a fatal error; a test boots the kernel twice in one process without shared state; a test asserts no directory scan or reflection during boot.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
   - **Needs:** T161.
   - **Builds on:** 001/T004, 001/T011, 001/T005, 001/T012.
 - [ ] T017 [CORE] Configuration (`CORE-002`)
-  - Deliver configuration within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** ImmutableConfig implements ConfigRepository over a compiled PHP array; typed getters throw on a missing or mistyped key; only the compiler reads .env and config/*.php; tests cover missing keys, type errors and a request that never reads .env.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
   - **Needs:** T016.
 - [ ] T018 [CORE] HTTP request response (`CORE-003`)
-  - Deliver http request response within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Request is built from PHP globals with bounded header count, URI length and body size, and Host is checked against the configured host list; Response emission refuses CR or LF in header values; tests cover oversized input, header injection, an unknown Host and HEAD requests.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
   - **Needs:** T016.
 - [ ] T019 [CORE] Dependency container (`CORE-004`)
-  - Deliver dependency container within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** CompiledContainer implements the Container contract over a closure array; ContainerBuilder reports missing services, bad aliases and cycles at compile time by name; shared services are built once and only when used; a test proves get() does no reflection.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
   - **Needs:** T016.
 - [ ] T020 [CORE] Router (`CORE-005`)
-  - Deliver router within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** StaticRouter matches literal paths by array lookup and parameter routes by a segment tree with typed constraints; a method mismatch returns 405 with Allow from the same table; UrlGenerator reverses every named route; tests cover route conflicts, constraints, 404, 405 and generate-then-match round trips.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
   - **Needs:** T018.
 - [ ] T021 [CORE] Middleware (`CORE-006`)
-  - Deliver middleware within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** MiddlewareRunner runs a compiled stack per route group in the order fixed by ADR 0004 D4; a middleware can short-circuit; a test asserts the order for every route group; an exception thrown by any middleware reaches the error handler.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
   - **Needs:** T018, T019, T020.
 - [ ] T022 [CORE] Validation (`CORE-007`)
-  - Deliver validation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Validator implements the contract with rules for required, string length, integer range, enum, email, URL, locale and UTF-8 normalisation with bidi-control stripping; errors are message IDs, not English text; tests cover a passing and a failing case for each rule and invalid UTF-8.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
+  - **Good first task:** a self-contained rule set with plain unit tests; no database or HTTP needed.
   - **Needs:** T016.
 - [ ] T023 [CORE] Safe templates (`CORE-008`)
-  - Deliver safe templates within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** TemplateEngine compiles templates in the dialect chosen in ADR 0004 to PHP, with escaping fixed by context (html, attr, url, jsonLd); raw output requires a SafeHtml value; an unknown helper or an unescaped sink fails compilation; an XSS payload suite passes for every sink (SEC-C-02).
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
   - **Needs:** T016.
 - [ ] T024 [CORE] Error handling (`CORE-009`)
-  - Deliver error handling within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** ErrorHandlerMiddleware turns any Throwable into a generic HTML page or an RFC 9457 problem document with a request ID; production output never shows a stack trace, a path or a secret; the error is logged through the Logger contract; tests cover HTML, JSON and a seeded secret in an exception message.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
   - **Needs:** T021, T023.
 - [ ] T025 [CORE] Event dispatcher (`CORE-010`)
-  - Deliver event dispatcher within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** CompiledEventDispatcher implements PSR-14 dispatch from a compiled event-to-listener map with priorities; a listener is built only when its event fires; stoppable events stop propagation; tests cover order, laziness and stopping.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
   - **Needs:** T019.
 - [ ] T026 [CORE] Module registration (`CORE-011`)
-  - Deliver module registration within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** ModuleRegistry loads core modules through ModuleInterface at compile time and merges their services, routes, listeners, templates and migrations; duplicate module IDs, route clashes and missing services fail the build; config/safe_mode.lock compiles core modules only; tests cover each failure and safe mode.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
   - **Needs:** T019, T020, T025.
 - [ ] T027 [CORE] Localization in the request pipeline (`CORE-012`)
-  - Deliver localization within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** LocaleMiddleware binds the locale resolved by I18N-002 and the translator from I18N-003 into the request context; responses carry Content-Language; an unknown locale prefix returns 404; tests cover the default, a prefixed and an unknown locale through the whole pipeline.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
   - **Needs:** T021, T046, T047.
 - [ ] T028 [CORE] Job scheduler (`CORE-013`)
-  - Deliver job scheduler within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** A database job queue implements JobDispatcher with priority, delay, attempts, backoff and dead-lettering; bin/qa jobs:run and a single-flight opportunistic runner execute batches bounded by time and count, after the response is flushed when fastcgi_finish_request or litespeed_finish_request exists; two concurrent runners never take the same job; tests cover locking, retry, dead-letter and the time box.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `tests/`
   - **References:** `docs/FRAMEWORK_ARCHITECTURE.md`, `docs/adr/0004-framework-architecture.md`
   - **Needs:** T019, T030.
 - [ ] T029 [DB] PDO connection and transactions (`DB-001`)
-  - Deliver pdo connection and transactions within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** PdoConnection implements Connection and TransactionManager with native prepares, utf8mb4, a UTC session time zone and strict SQL mode; nested run() calls use savepoints; a failed callback rolls back and rethrows; tests run on MySQL 8.4 and MariaDB 10.11.
   - **Allowed paths:** `app/Core/Database/`, `database/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_PERFORMANCE.md`
   - **Needs:** T017.
   - **Builds on:** 001/T009.
 - [ ] T030 [DB] Migration engine (`DB-002`)
-  - Deliver migration engine within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** MigrationRunner applies module migrations in order, records them in a migrations table and holds a lock; a failed migration stops with the failing step named; down() runs only for reversible migrations; bin/qa migrate and the installer share the runner; tests cover order, lock contention, failure and re-running.
   - **Allowed paths:** `app/Core/Database/`, `database/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_PERFORMANCE.md`
   - **Needs:** T029.
 - [ ] T031 [DB] Schema and indexes (`DB-003`)
-  - Deliver schema and indexes within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Migrations create the tables defined in GOV-009 with the planned indexes on both engines; a 500-node thread loads by root_id with one indexed query (asserted with EXPLAIN); tests run the migrations up, and down where reversible, on MySQL 8.4 and MariaDB 10.11.
   - **Allowed paths:** `app/Core/Database/`, `database/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_PERFORMANCE.md`
   - **Needs:** T030.
 - [ ] T032 [DB] Repository contract and fixtures (`DB-004`)
-  - Deliver repository contract and fixtures within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** A repository pattern for write models and a deterministic fixture generator produce the empty, 1k, 10k and 100k document datasets the benchmarks use; fixtures are synthetic; a test proves the same seed yields identical data.
   - **Allowed paths:** `app/Core/Database/`, `database/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_PERFORMANCE.md`
   - **Needs:** T031.
 - [ ] T033 [DB] Query profiling (`DB-005`)
-  - Deliver query profiling within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** A QueryProfiler decorator over Connection records SQL shape, duration and count per request and is off in production unless sampling is enabled; tests assert the count and that bound values never appear in the record.
   - **Allowed paths:** `app/Core/Database/`, `database/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_PERFORMANCE.md`
+  - **Good first task:** a small decorator around the Connection contract, testable with an in-memory fake.
   - **Needs:** T029.
 - [ ] T034 [LOG] PSR logger and request IDs (`LOG-001`)
-  - Deliver psr logger and request ids within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** A JSON-lines logger implementing the Logger contract (PSR-3 compatible) writes to storage/logs with a request ID on every entry; the request ID is generated, or taken from a validated header; tests cover levels, context and the request ID round trip.
   - **Allowed paths:** `app/Core/Logging/`, `tests/`
   - **References:** `docs/SECURITY_REQUIREMENTS.md`, `docs/HARDENING.md`
   - **Needs:** T017.
   - **Builds on:** 001/T008.
 - [ ] T035 [LOG] JSON channels and redaction (`LOG-002`)
-  - Deliver json channels and redaction within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Named channels (app, security, audit, mail) route entries; the redactor scrubs registered secrets and known key names (password, token, secret, authorization, cookie) in messages and nested context; in every test a seeded secret never reaches a log file (SEC-D-01).
   - **Allowed paths:** `app/Core/Logging/`, `tests/`
   - **References:** `docs/SECURITY_REQUIREMENTS.md`, `docs/HARDENING.md`
   - **Needs:** T034.
 - [ ] T036 [LOG] Rotation and retention (`LOG-003`)
-  - Deliver rotation and retention within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Logs rotate by size and date without cron (checked on write) and files older than the retention setting are deleted; rotation is safe with two concurrent writers; tests cover rotation, retention and concurrent writes.
   - **Allowed paths:** `app/Core/Logging/`, `tests/`
   - **References:** `docs/SECURITY_REQUIREMENTS.md`, `docs/HARDENING.md`
   - **Needs:** T035.
 - [ ] T037 [LOG] Debug profiler and toolbar (`LOG-004`)
-  - Deliver debug profiler and toolbar within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** In debug mode only, a toolbar shows stage timings, queries and memory for the current request and Server-Timing headers are sent; debug mode cannot switch on in a production install without a configuration change; tests prove the toolbar and timings are absent in production.
   - **Allowed paths:** `app/Core/Logging/`, `tests/`
   - **References:** `docs/SECURITY_REQUIREMENTS.md`, `docs/HARDENING.md`
   - **Needs:** T021, T033, T034.
 - [ ] T039 [PERF] Cache contract (`CACHE-001`)
-  - Deliver cache contract within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** CacheStore, TaggedCache and StampedeLock have a shared contract test suite that every adapter must pass; a key builder enforces the key rules (allowed characters, maximum length, required dimensions); an in-memory adapter passes the suite.
   - **Allowed paths:** `app/Core/Cache/`, `tests/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
   - **Needs:** T017.
   - **Builds on:** 001/T007, 001/T008.
 - [ ] T040 [PERF] Atomic file adapter (`CACHE-002`)
-  - Deliver atomic file adapter within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** AtomicFileCache passes the contract suite, writes through a temporary file and rename under storage/cache with 0640/0750 permissions, stores only scalars and arrays (never unserializes objects), and a reader never sees a half-written entry; tests cover concurrent writes and a corrupted file.
   - **Allowed paths:** `app/Core/Cache/`, `tests/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
   - **Needs:** T039.
 - [ ] T041 [PERF] TTL and cleanup (`CACHE-003`)
-  - Deliver ttl and cleanup within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Entries expire by TTL with jitter; a bounded cleanup job removes expired files without scanning the cache directory on a request; tests cover expiry, the jitter range and the cleanup bound.
   - **Allowed paths:** `app/Core/Cache/`, `tests/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
   - **Needs:** T040.
 - [ ] T042 [PERF] Stampede protection (`CACHE-004`)
-  - Deliver stampede protection within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** StampedeLock gives single-flight recomputation on the file store (flock or exclusive create) with a short jittered TTL; waiters get stale data where the entry allows it, or wait a bounded time; a crashed holder's lock expires; tests simulate concurrent cold reads.
   - **Allowed paths:** `app/Core/Cache/`, `tests/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
   - **Needs:** T040.
 - [ ] T043 [PERF] Tags and invalidation (`CACHE-005`)
-  - Deliver tags and invalidation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** TaggedCache invalidates by tag version, with no global flush and no shared tag-to-key index rewritten on every write; after invalidating question:42 every entry tagged with it misses on the next read while unrelated entries still hit; tests cover concurrent invalidation and a hidden resource never served stale.
   - **Allowed paths:** `app/Core/Cache/`, `tests/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
   - **Needs:** T040.
 - [ ] T044 [PERF] Public page and fragment cache (`CACHE-006`)
-  - Deliver public page and fragment cache within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** The pre-boot L1 path in public/index.php answers anonymous GET and HEAD hits without booting the kernel, only for responses marked public with no Set-Cookie; responses to a session, a pending_mfa actor or a token are never stored; keys include locale, representation and format version; tests assert zero queries on a hit and that private responses are never stored (SEC-D-04).
   - **Allowed paths:** `app/Core/Cache/`, `tests/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
   - **Needs:** T021, T042, T043.
 - [ ] T045 [PERF] HTTP caching and benchmarks (`CACHE-007`)
-  - Deliver http caching and benchmarks within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Public responses carry ETag and Last-Modified and answer matching conditional requests with 304; private responses send no-store and Vary: Cookie; a benchmark records cached and uncached p95 for a sample route; tests cover 304, no-store and the headers.
   - **Allowed paths:** `app/Core/Cache/`, `tests/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
   - **Needs:** T044.
 - [ ] T046 [I18N] Locale negotiation and fallback chain (`I18N-002`)
-  - Explicit preference then header then default resolves deterministically; unknown and disabled locales are rejected against the installed allow-list; negative tests cover malformed oversized and CRLF header input.
+  - **Done when:** Explicit preference then header then default resolves deterministically; unknown and disabled locales are rejected against the installed allow-list; negative tests cover malformed oversized and CRLF header input.
   - **Allowed paths:** `app/Core/`, `app/Contracts/`, `config/`, `tests/`
   - **References:** `docs/I18N.md`, `docs/adr/0001-localization.md`
+  - **Good first task:** a pure function over the locale allow-list and a header string; the negative cases are listed for you.
   - **Needs:** T017, T018.
   - **Builds on:** 001/T013.
 - [ ] T047 [I18N] ICU catalogues and pluralization (`I18N-003`)
-  - Catalogues load per locale and domain through the loader contract; plural and select messages render correctly; a missing default-locale key fails the build; the request path performs no directory scanning.
+  - **Done when:** Catalogues load per locale and domain through the loader contract; plural and select messages render correctly; a missing default-locale key fails the build; the request path performs no directory scanning.
   - **Allowed paths:** `app/Core/`, `resources/lang/`, `tests/`
   - **References:** `docs/I18N.md`, `docs/adr/0001-localization.md`
   - **Needs:** T046, T023.
 - [ ] T048 [PERF] Deploy-time compiled container routes and templates (`PERF-002`)
-  - Production builds ship a compiled container route table and templates; no reflection or directory scan runs on the request path; artifacts rebuild atomically on deploy and install.
+  - **Done when:** Production builds ship a compiled container route table and templates; no reflection or directory scan runs on the request path; artifacts rebuild atomically on deploy and install.
   - **Allowed paths:** `app/Core/`, `storage/`, `tests/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
   - **Needs:** T016, T019, T020, T023, T026.
 - [ ] T049 [PERF] OPcache baseline and preload capability detection (`PERF-003`)
-  - The installer detects opcache settings and reports which uplifts are available; the baseline meets the shared-hosting budget with stock opcache only; preloading never changes correctness.
+  - **Done when:** The installer detects opcache settings and reports which uplifts are available; the baseline meets the shared-hosting budget with stock opcache only; preloading never changes correctness.
   - **Allowed paths:** `app/Core/`, `docs/`, `tests/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
   - **Needs:** T016.
   - **Builds on:** 001/T012.
 - [ ] T050 [PERF] Benchmark harness and performance gate (`PERF-006`)
-  - A harness measures p50 p95 p99 CPU memory queries and bytes on fixed fixtures; baselines are committed; a regression beyond tolerance fails CI.
+  - **Done when:** A harness measures p50 p95 p99 CPU memory queries and bytes on fixed fixtures; baselines are committed; a regression beyond tolerance fails CI.
   - **Allowed paths:** `tools/`, `tests/`, `.github/`, `docs/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
   - **Needs:** T021, T033.

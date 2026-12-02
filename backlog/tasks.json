@@ -13,7 +13,7 @@
       "CONTRIBUTING.md",
       ".github/"
     ],
-    "acceptance": "Maintainer-approved written specification; record open decisions and affected contracts.",
+    "acceptance": "PROJECT_CHARTER.md states goals, non-goals and the shared-hosting promise; the license is confirmed (Apache-2.0 or a replacement) and README, LICENSE and composer.json agree; the contribution licensing model (DCO sign-off or CLA) is stated in CONTRIBUTING.md; the founder approves the pull request.",
     "review": [
       "independent maintainer"
     ]
@@ -34,7 +34,7 @@
       "CONTRIBUTING.md",
       ".github/"
     ],
-    "acceptance": "Maintainer-approved written specification; record open decisions and affected contracts.",
+    "acceptance": "GOVERNANCE.md names the roles, their decision rights, how maintainers are added and removed, and how a conflict escalates; .github/CODEOWNERS replaces the placeholder with real owners for docs/, app/Contracts/, .github/ and the security paths.",
     "review": [
       "independent maintainer"
     ]
@@ -55,7 +55,7 @@
       "CONTRIBUTING.md",
       ".github/"
     ],
-    "acceptance": "Maintainer-approved written specification; record open decisions and affected contracts.",
+    "acceptance": "CONTRIBUTING.md and AGENTS.md describe one flow (claim in Colnera, branch, pull request, independent review, submit) with the one-task rule, AI-provenance disclosure and what an agent may never do; the pull request template asks for the same evidence; a maintainer other than the author approves.",
     "review": [
       "independent maintainer"
     ]
@@ -76,7 +76,7 @@
       "CONTRIBUTING.md",
       ".github/"
     ],
-    "acceptance": "Maintainer-approved written specification; record open decisions and affected contracts.",
+    "acceptance": "ADR 0004 is accepted with each of its open decisions answered and recorded; FRAMEWORK_ARCHITECTURE.md matches the ADR; tools/validate_architecture.py enforces every layer rule the ADR states, and a fixture proves each rule fails when broken.",
     "review": [
       "independent maintainer"
     ]
@@ -97,7 +97,7 @@
       "CONTRIBUTING.md",
       ".github/"
     ],
-    "acceptance": "Maintainer-approved written specification; record open decisions and affected contracts.",
+    "acceptance": "A hosting baseline in docs/ lists the minimum PHP 8.5 patch, required extensions (at least pdo_mysql, sodium, openssl, mbstring), optional ones (intl, zip, curl, apcu, gd), memory and time limits, the cron-optional job model and finish-request support; the installer preflight list and composer.json platform requirements match it; HOST-001 measurements are cited.",
     "review": [
       "independent maintainer"
     ]
@@ -118,7 +118,7 @@
       "CONTRIBUTING.md",
       ".github/"
     ],
-    "acceptance": "Maintainer-approved written specification; record open decisions and affected contracts.",
+    "acceptance": "TESTING.md names each gate, its tool, the milestone at which it becomes a required check and its owner; the required-check list in GITHUB_SETUP.md names only jobs that run on every pull request (ADR 0007 D4).",
     "review": [
       "independent maintainer"
     ]
@@ -139,7 +139,7 @@
       "CONTRIBUTING.md",
       ".github/"
     ],
-    "acceptance": "Maintainer-approved written specification; record open decisions and affected contracts.",
+    "acceptance": "PERFORMANCE.md and FRAMEWORK_PERFORMANCE.md give one consistent set of budgets, describe the reference environment, and separate reference CPU targets from the wall-time budgets a real shared host must meet.",
     "review": [
       "independent maintainer"
     ]
@@ -160,7 +160,7 @@
       "CONTRIBUTING.md",
       ".github/"
     ],
-    "acceptance": "Maintainer-approved written specification; record open decisions and affected contracts.",
+    "acceptance": "A security reviewer approves THREAT_MODEL.md and SECURITY_REQUIREMENTS.md; every abuse case maps to at least one SEC id and every SEC id to a planned task; ADR 0005 and ADR 0006 are accepted with their open decisions answered.",
     "review": [
       "independent maintainer"
     ]
@@ -181,7 +181,7 @@
       "CONTRIBUTING.md",
       ".github/"
     ],
-    "acceptance": "Maintainer-approved written specification; record open decisions and affected contracts.",
+    "acceptance": "A data-model document defines the content node storage (type, parent_id, root_id, depth, status, visibility, revision pointer, maximum depth), the users, roles, sessions, tokens, jobs, audit and settings tables, the index plan, and the migration rules (naming, reversibility, the SQL subset shared by MySQL 8.4 and MariaDB 10.11); the Database contracts match it.",
     "review": [
       "independent maintainer"
     ]
@@ -202,7 +202,7 @@
       "CONTRIBUTING.md",
       ".github/"
     ],
-    "acceptance": "Maintainer-approved written specification; record open decisions and affected contracts.",
+    "acceptance": "DESIGN_SYSTEM.md defines tokens, breakpoints, the component inventory, thread indentation and collapse rules and a WCAG 2.2 AA checklist with the manual checks; a maintainer approves.",
     "review": [
       "independent maintainer"
     ]
@@ -223,7 +223,7 @@
       "CONTRIBUTING.md",
       ".github/"
     ],
-    "acceptance": "Maintainer-approved written specification; record open decisions and affected contracts.",
+    "acceptance": "Every interface in app/Contracts/ is kept, changed or removed with the reason recorded in ADR 0004; each method documents its failure behaviour; the ADR states that a contract change after approval needs an ADR update.",
     "review": [
       "independent maintainer"
     ]
@@ -290,7 +290,7 @@
       "app/Contracts/",
       "tests/"
     ],
-    "acceptance": "Deliver bootstrap and autoloading within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "public/index.php and bin/qa boot a Kernel from compiled configuration with a classmap-authoritative autoloader; a missing compiled artifact shows an install-required page instead of a fatal error; a test boots the kernel twice in one process without shared state; a test asserts no directory scan or reflection during boot.",
     "review": [
       "independent maintainer"
     ]
@@ -309,7 +309,7 @@
       "app/Contracts/",
       "tests/"
     ],
-    "acceptance": "Deliver configuration within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "ImmutableConfig implements ConfigRepository over a compiled PHP array; typed getters throw on a missing or mistyped key; only the compiler reads .env and config/*.php; tests cover missing keys, type errors and a request that never reads .env.",
     "review": [
       "independent maintainer"
     ]
@@ -328,7 +328,7 @@
       "app/Contracts/",
       "tests/"
     ],
-    "acceptance": "Deliver http request response within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Request is built from PHP globals with bounded header count, URI length and body size, and Host is checked against the configured host list; Response emission refuses CR or LF in header values; tests cover oversized input, header injection, an unknown Host and HEAD requests.",
     "review": [
       "independent maintainer"
     ]
@@ -347,7 +347,7 @@
       "app/Contracts/",
       "tests/"
     ],
-    "acceptance": "Deliver dependency container within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "CompiledContainer implements the Container contract over a closure array; ContainerBuilder reports missing services, bad aliases and cycles at compile time by name; shared services are built once and only when used; a test proves get() does no reflection.",
     "review": [
       "independent maintainer"
     ]
@@ -366,7 +366,7 @@
       "app/Contracts/",
       "tests/"
     ],
-    "acceptance": "Deliver router within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "StaticRouter matches literal paths by array lookup and parameter routes by a segment tree with typed constraints; a method mismatch returns 405 with Allow from the same table; UrlGenerator reverses every named route; tests cover route conflicts, constraints, 404, 405 and generate-then-match round trips.",
     "review": [
       "independent maintainer"
     ]
@@ -387,7 +387,7 @@
       "app/Contracts/",
       "tests/"
     ],
-    "acceptance": "Deliver middleware within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "MiddlewareRunner runs a compiled stack per route group in the order fixed by ADR 0004 D4; a middleware can short-circuit; a test asserts the order for every route group; an exception thrown by any middleware reaches the error handler.",
     "review": [
       "independent maintainer"
     ]
@@ -406,7 +406,7 @@
       "app/Contracts/",
       "tests/"
     ],
-    "acceptance": "Deliver validation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Validator implements the contract with rules for required, string length, integer range, enum, email, URL, locale and UTF-8 normalisation with bidi-control stripping; errors are message IDs, not English text; tests cover a passing and a failing case for each rule and invalid UTF-8.",
     "review": [
       "independent maintainer"
     ]
@@ -425,7 +425,7 @@
       "app/Contracts/",
       "tests/"
     ],
-    "acceptance": "Deliver safe templates within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "TemplateEngine compiles templates in the dialect chosen in ADR 0004 to PHP, with escaping fixed by context (html, attr, url, jsonLd); raw output requires a SafeHtml value; an unknown helper or an unescaped sink fails compilation; an XSS payload suite passes for every sink (SEC-C-02).",
     "review": [
       "independent maintainer"
     ]
@@ -445,7 +445,7 @@
       "app/Contracts/",
       "tests/"
     ],
-    "acceptance": "Deliver error handling within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "ErrorHandlerMiddleware turns any Throwable into a generic HTML page or an RFC 9457 problem document with a request ID; production output never shows a stack trace, a path or a secret; the error is logged through the Logger contract; tests cover HTML, JSON and a seeded secret in an exception message.",
     "review": [
       "independent maintainer"
     ]
@@ -464,7 +464,7 @@
       "app/Contracts/",
       "tests/"
     ],
-    "acceptance": "Deliver event dispatcher within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "CompiledEventDispatcher implements PSR-14 dispatch from a compiled event-to-listener map with priorities; a listener is built only when its event fires; stoppable events stop propagation; tests cover order, laziness and stopping.",
     "review": [
       "independent maintainer"
     ]
@@ -485,7 +485,7 @@
       "app/Contracts/",
       "tests/"
     ],
-    "acceptance": "Deliver module registration within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "ModuleRegistry loads core modules through ModuleInterface at compile time and merges their services, routes, listeners, templates and migrations; duplicate module IDs, route clashes and missing services fail the build; config/safe_mode.lock compiles core modules only; tests cover each failure and safe mode.",
     "review": [
       "independent maintainer"
     ]
@@ -506,7 +506,7 @@
       "app/Contracts/",
       "tests/"
     ],
-    "acceptance": "Deliver localization within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "LocaleMiddleware binds the locale resolved by I18N-002 and the translator from I18N-003 into the request context; responses carry Content-Language; an unknown locale prefix returns 404; tests cover the default, a prefixed and an unknown locale through the whole pipeline.",
     "review": [
       "independent maintainer"
     ]
@@ -526,7 +526,7 @@
       "app/Contracts/",
       "tests/"
     ],
-    "acceptance": "Deliver job scheduler within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "A database job queue implements JobDispatcher with priority, delay, attempts, backoff and dead-lettering; bin/qa jobs:run and a single-flight opportunistic runner execute batches bounded by time and count, after the response is flushed when fastcgi_finish_request or litespeed_finish_request exists; two concurrent runners never take the same job; tests cover locking, retry, dead-letter and the time box.",
     "review": [
       "independent maintainer"
     ]
@@ -546,7 +546,7 @@
       "database/",
       "tests/"
     ],
-    "acceptance": "Deliver pdo connection and transactions within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "PdoConnection implements Connection and TransactionManager with native prepares, utf8mb4, a UTC session time zone and strict SQL mode; nested run() calls use savepoints; a failed callback rolls back and rethrows; tests run on MySQL 8.4 and MariaDB 10.11.",
     "review": [
       "independent maintainer"
     ]
@@ -565,7 +565,7 @@
       "database/",
       "tests/"
     ],
-    "acceptance": "Deliver migration engine within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "MigrationRunner applies module migrations in order, records them in a migrations table and holds a lock; a failed migration stops with the failing step named; down() runs only for reversible migrations; bin/qa migrate and the installer share the runner; tests cover order, lock contention, failure and re-running.",
     "review": [
       "independent maintainer"
     ]
@@ -584,7 +584,7 @@
       "database/",
       "tests/"
     ],
-    "acceptance": "Deliver schema and indexes within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Migrations create the tables defined in GOV-009 with the planned indexes on both engines; a 500-node thread loads by root_id with one indexed query (asserted with EXPLAIN); tests run the migrations up, and down where reversible, on MySQL 8.4 and MariaDB 10.11.",
     "review": [
       "independent maintainer"
     ]
@@ -603,7 +603,7 @@
       "database/",
       "tests/"
     ],
-    "acceptance": "Deliver repository contract and fixtures within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "A repository pattern for write models and a deterministic fixture generator produce the empty, 1k, 10k and 100k document datasets the benchmarks use; fixtures are synthetic; a test proves the same seed yields identical data.",
     "review": [
       "independent maintainer"
     ]
@@ -622,7 +622,7 @@
       "database/",
       "tests/"
     ],
-    "acceptance": "Deliver query profiling within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "A QueryProfiler decorator over Connection records SQL shape, duration and count per request and is off in production unless sampling is enabled; tests assert the count and that bound values never appear in the record.",
     "review": [
       "independent maintainer"
     ]
@@ -641,7 +641,7 @@
       "app/Core/Logging/",
       "tests/"
     ],
-    "acceptance": "Deliver psr logger and request ids within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "A JSON-lines logger implementing the Logger contract (PSR-3 compatible) writes to storage/logs with a request ID on every entry; the request ID is generated, or taken from a validated header; tests cover levels, context and the request ID round trip.",
     "review": [
       "independent maintainer"
     ]
@@ -659,7 +659,7 @@
       "app/Core/Logging/",
       "tests/"
     ],
-    "acceptance": "Deliver json channels and redaction within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Named channels (app, security, audit, mail) route entries; the redactor scrubs registered secrets and known key names (password, token, secret, authorization, cookie) in messages and nested context; in every test a seeded secret never reaches a log file (SEC-D-01).",
     "review": [
       "independent maintainer"
     ]
@@ -677,7 +677,7 @@
       "app/Core/Logging/",
       "tests/"
     ],
-    "acceptance": "Deliver rotation and retention within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Logs rotate by size and date without cron (checked on write) and files older than the retention setting are deleted; rotation is safe with two concurrent writers; tests cover rotation, retention and concurrent writes.",
     "review": [
       "independent maintainer"
     ]
@@ -697,7 +697,7 @@
       "app/Core/Logging/",
       "tests/"
     ],
-    "acceptance": "Deliver debug profiler and toolbar within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "In debug mode only, a toolbar shows stage timings, queries and memory for the current request and Server-Timing headers are sent; debug mode cannot switch on in a production install without a configuration change; tests prove the toolbar and timings are absent in production.",
     "review": [
       "independent maintainer"
     ]
@@ -717,7 +717,7 @@
       "app/Modules/Admin/",
       "tests/"
     ],
-    "acceptance": "Deliver admin diagnostics export within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "An administrator downloads a diagnostics bundle (versions, capabilities, recent redacted log lines, queue health) after step-up re-authentication; the bundle holds no secret, personal data or session ID (asserted with seeded values); the download is audited.",
     "review": [
       "independent maintainer"
     ]
@@ -737,7 +737,7 @@
       "app/Core/Cache/",
       "tests/"
     ],
-    "acceptance": "Deliver cache contract within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "CacheStore, TaggedCache and StampedeLock have a shared contract test suite that every adapter must pass; a key builder enforces the key rules (allowed characters, maximum length, required dimensions); an in-memory adapter passes the suite.",
     "review": [
       "independent maintainer"
     ]
@@ -755,7 +755,7 @@
       "app/Core/Cache/",
       "tests/"
     ],
-    "acceptance": "Deliver atomic file adapter within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "AtomicFileCache passes the contract suite, writes through a temporary file and rename under storage/cache with 0640/0750 permissions, stores only scalars and arrays (never unserializes objects), and a reader never sees a half-written entry; tests cover concurrent writes and a corrupted file.",
     "review": [
       "independent maintainer"
     ]
@@ -773,7 +773,7 @@
       "app/Core/Cache/",
       "tests/"
     ],
-    "acceptance": "Deliver ttl and cleanup within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Entries expire by TTL with jitter; a bounded cleanup job removes expired files without scanning the cache directory on a request; tests cover expiry, the jitter range and the cleanup bound.",
     "review": [
       "independent maintainer"
     ]
@@ -791,7 +791,7 @@
       "app/Core/Cache/",
       "tests/"
     ],
-    "acceptance": "Deliver stampede protection within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "StampedeLock gives single-flight recomputation on the file store (flock or exclusive create) with a short jittered TTL; waiters get stale data where the entry allows it, or wait a bounded time; a crashed holder's lock expires; tests simulate concurrent cold reads.",
     "review": [
       "independent maintainer"
     ]
@@ -809,7 +809,7 @@
       "app/Core/Cache/",
       "tests/"
     ],
-    "acceptance": "Deliver tags and invalidation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "TaggedCache invalidates by tag version, with no global flush and no shared tag-to-key index rewritten on every write; after invalidating question:42 every entry tagged with it misses on the next read while unrelated entries still hit; tests cover concurrent invalidation and a hidden resource never served stale.",
     "review": [
       "independent maintainer"
     ]
@@ -829,7 +829,7 @@
       "app/Core/Cache/",
       "tests/"
     ],
-    "acceptance": "Deliver public page and fragment cache within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "The pre-boot L1 path in public/index.php answers anonymous GET and HEAD hits without booting the kernel, only for responses marked public with no Set-Cookie; responses to a session, a pending_mfa actor or a token are never stored; keys include locale, representation and format version; tests assert zero queries on a hit and that private responses are never stored (SEC-D-04).",
     "review": [
       "independent maintainer"
     ]
@@ -847,7 +847,7 @@
       "app/Core/Cache/",
       "tests/"
     ],
-    "acceptance": "Deliver http caching and benchmarks within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Public responses carry ETag and Last-Modified and answer matching conditional requests with 304; private responses send no-store and Vary: Cookie; a benchmark records cached and uncached p95 for a sample route; tests cover 304, no-store and the headers.",
     "review": [
       "independent maintainer"
     ]
@@ -868,7 +868,7 @@
       "app/Modules/Users/",
       "tests/"
     ],
-    "acceptance": "Deliver authentication and password hashing within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Registration and login use PasswordHasher (Argon2id, with a reported bcrypt fallback) with rehash-on-login and the ASVS password policy (12 to 128 characters, breached-list and email/handle checks); failures are uniform in message, status and timing; tests cover the policy, rehashing and enumeration (SEC-A-01, SEC-A-04).",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -888,7 +888,7 @@
       "app/Modules/Users/",
       "tests/"
     ],
-    "acceptance": "Deliver secure sessions within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "SessionManager implements the three-state session machine on a database SessionStore with __Host- cookies, ID regeneration on login and privilege change, idle and absolute expiry and \"sign out other devices\"; a pending_mfa session reaches only the MFA and logout routes; tests cover every transition and session fixation (SEC-A-02, SEC-A-03).",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -908,7 +908,7 @@
       "app/Modules/Users/",
       "tests/"
     ],
-    "acceptance": "Deliver resource authorization and rbac within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "An RBAC Authorizer evaluates roles, permissions and per-resource policies registered at compile time; unknown abilities and pending_mfa actors are denied; a token actor is denied any ability whose scope it lacks; a role-by-object matrix test passes, and a broad scope on a foreign object is refused (SEC-B-01, SEC-B-02).",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -921,14 +921,14 @@
     "workstream": "security",
     "priority": "P0",
     "depends_on": [
-      "SEC-003"
+      "SEC-002"
     ],
     "allowed_paths": [
       "app/Core/Security/",
       "app/Modules/Users/",
       "tests/"
     ],
-    "acceptance": "Deliver csrf and security headers within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "CsrfMiddleware checks a session-bound token plus Origin or Sec-Fetch-Site on every state-changing cookie request, including anonymous forms such as login through a pre-session; a Bearer request that also sends a session cookie is rejected; SecurityHeadersMiddleware sends the HARDENING section 3 headers with a nonce CSP; tests cover a missing token, a cross-origin post, Bearer plus cookie and the headers (SEC-A-06, SEC-C-03).",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -949,7 +949,7 @@
       "app/Modules/Users/",
       "tests/"
     ],
-    "acceptance": "Deliver rate limits and brute-force defense within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "A database-backed RateLimiter with atomic increments enforces per-IP, per-account and per-token limits, with Retry-After, on login, MFA, mail-sending and API routes; limits hold under concurrent requests; tests drive bursts past each limit.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -970,7 +970,7 @@
       "app/Modules/Users/",
       "tests/"
     ],
-    "acceptance": "Deliver upload and sanitization safeguards within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "UploadGuard accepts only allow-listed types confirmed with finfo, stores files under storage/ with random names, strips image metadata and serves files through a controller with nosniff and Content-Disposition; an HTML sanitizer is the only producer of SafeHtml from user markup; tests cover a PHP file renamed .jpg, a polyglot, an oversized file and XSS through the sanitizer (SEC-C-04).",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -991,7 +991,7 @@
       "app/Modules/Users/",
       "tests/"
     ],
-    "acceptance": "Deliver mfa and recovery within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Users enrol TOTP (confirming one code first) with the seed stored through SecretBox, receive ten hashed single-use recovery codes, and complete login from pending_mfa; repeated failures end the pending session; a role policy can require MFA; tests cover replay, drift, recovery-code reuse and pending_mfa bypass attempts (SEC-A-05).",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -1012,7 +1012,7 @@
       "app/Modules/Users/",
       "tests/"
     ],
-    "acceptance": "Deliver privacy export and deletion within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "A user exports their own data as a JSON archive and requests deletion; deletion anonymises authored content without breaking threads and removes personal data per a retention table; an export never contains another user's private data; tests cover scope, anonymisation and thread integrity (SEC-D-02).",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -1035,7 +1035,7 @@
       "app/Modules/Users/",
       "tests/"
     ],
-    "acceptance": "Deliver audit trails and abuse tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "The audit logger records every administrative action, authentication event and permission change as append-only rows with redacted metadata; an abuse suite drives threat-model abuse cases 2, 6, 15 and 16 against the real stack; tests prove each leaves an audit row and that no row holds a secret (SEC-B-04).",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -1061,7 +1061,7 @@
       "app/Modules/Comments/",
       "tests/"
     ],
-    "acceptance": "Deliver content node model and invariants within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "A domain service enforces the content node rules: allowed parent types for question, answer, clarification, comment and reply, a maximum depth, no cycles, root_id consistency and status and visibility transitions; every write runs in a transaction and publishes a ResourceChange; tests cover each rule and the rejected parent and type pairs.",
     "review": [
       "independent maintainer"
     ]
@@ -1082,7 +1082,7 @@
       "app/Modules/Comments/",
       "tests/"
     ],
-    "acceptance": "Deliver question crud within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Authorised users create, edit, close and delete questions with title, body blocks, tags and locale; slugs are unique per locale and fixed once published; every edit stores a revision; tests cover authorisation, validation and the slug rules.",
     "review": [
       "independent maintainer"
     ]
@@ -1103,7 +1103,7 @@
       "app/Modules/Comments/",
       "tests/"
     ],
-    "acceptance": "Deliver answer crud within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Authorised users add, edit and delete answers on open questions; a closed or deleted question refuses new answers; the question's counters change in the same transaction; tests cover authorisation, closed questions and counter consistency.",
     "review": [
       "independent maintainer"
     ]
@@ -1124,7 +1124,7 @@
       "app/Modules/Comments/",
       "tests/"
     ],
-    "acceptance": "Deliver nested clarifications and replies within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Clarifications attach to a question or an answer and replies to a clarification, up to the maximum depth; a whole thread loads with one query by root_id plus one batched author query; tests cover the depth limit and assert the query count for a 200-node thread.",
     "review": [
       "independent maintainer"
     ]
@@ -1145,7 +1145,7 @@
       "app/Modules/Comments/",
       "tests/"
     ],
-    "acceptance": "Deliver nested comments within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Comments attach to questions and answers as a type separate from clarifications, with the same depth limit and moderation states, and never count as answers; tests cover the separation, the depth limit and moderation.",
     "review": [
       "independent maintainer"
     ]
@@ -1166,7 +1166,7 @@
       "app/Modules/Comments/",
       "tests/"
     ],
-    "acceptance": "Deliver accepted answers and votes within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "A question's author accepts one answer, replaceable, in a transaction; each user votes once per node (unique key) and never on their own content; score counters change atomically; tests cover concurrent double votes, self-votes and accept/unaccept.",
     "review": [
       "independent maintainer"
     ]
@@ -1187,7 +1187,7 @@
       "app/Modules/Comments/",
       "tests/"
     ],
-    "acceptance": "Deliver revision history and moderation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Every edit stores a revision with author and time; moderators hide, restore or lock content with a reason; a change from public to any other visibility invalidates caches synchronously; an editorial verification state gates publication (SEC-D-03); tests cover revisions, moderation states and invalidation.",
     "review": [
       "independent maintainer"
     ]
@@ -1206,7 +1206,7 @@
       "app/Modules/Questions/",
       "tests/"
     ],
-    "acceptance": "Deliver taxonomy and collections within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Authorised roles create topics (with per-locale names and slugs) and curated collections and attach questions to them; topic pages list questions with keyset pagination; tests cover permissions, slug uniqueness and pagination.",
     "review": [
       "independent maintainer"
     ]
@@ -1225,7 +1225,7 @@
       "app/Modules/Search/",
       "tests/"
     ],
-    "acceptance": "Deliver related and duplicate questions within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "A question shows related questions by shared topics and full-text similarity, and a moderator can mark a question as a duplicate, which then redirects (301) to the original; tests cover deterministic ordering, the redirect and that private questions never appear.",
     "review": [
       "independent maintainer"
     ]
@@ -1245,7 +1245,7 @@
       "app/Modules/Questions/",
       "tests/"
     ],
-    "acceptance": "Deliver bookmarks and notifications within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Users bookmark questions and get in-app notifications, plus optional queued email, for answers, acceptances and mentions on content they follow, with opt-out per type and RFC 8058 one-click unsubscribe in email; tests cover opt-out, unsubscribe and that notifications respect visibility.",
     "review": [
       "independent maintainer"
     ]
@@ -1266,7 +1266,7 @@
       "app/Modules/Comments/",
       "tests/"
     ],
-    "acceptance": "Deliver canonical answers and citations within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Editors mark a canonical answer and attach citations (URL, title, date accessed) that must be http or https URLs; citations render as blocks and feed the JSON-LD; tests cover validation, rendering and the label on unverified citations.",
     "review": [
       "independent maintainer"
     ]
@@ -1288,7 +1288,7 @@
       "app/Modules/Comments/",
       "tests/"
     ],
-    "acceptance": "Deliver import export and lifecycle within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Administrators export and import questions, answers, revisions and topics in a versioned JSON format, streamed and bounded; an import validates everything before writing and is idempotent by external ID; archiving and purging follow the lifecycle settings; tests cover a round trip, malformed input and re-importing.",
     "review": [
       "independent maintainer"
     ]
@@ -1306,7 +1306,7 @@
       "app/Modules/Search/",
       "tests/"
     ],
-    "acceptance": "Deliver full-text search and permissions within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Full-text search on MySQL 8.4 and MariaDB 10.11 (FULLTEXT indexes) returns only content the actor may see, with bounded query length; tests cover both engines, permission filtering and injection-shaped input.",
     "review": [
       "independent maintainer"
     ]
@@ -1324,7 +1324,7 @@
       "app/Modules/Search/",
       "tests/"
     ],
-    "acceptance": "Deliver ranking filters and pagination within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Results rank by relevance with filters for topic, status, date and answered state, and paginate by keyset; ties order deterministically; tests cover each filter and stable pages while content is added.",
     "review": [
       "independent maintainer"
     ]
@@ -1342,7 +1342,7 @@
       "app/Modules/Search/",
       "tests/"
     ],
-    "acceptance": "Deliver index invalidation and relevance tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Publishing, editing or hiding content updates the search index in the same transaction or through a job within one minute, and hidden content leaves results at once; a fixed relevance set (queries with expected top results) passes in CI.",
     "review": [
       "independent maintainer"
     ]
@@ -1363,7 +1363,7 @@
       "public/assets/",
       "tests/"
     ],
-    "acceptance": "Deliver css tokens and app shell within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Design tokens (colour, spacing, type, radius) for light, dark and system themes and a mobile-first app shell (bottom navigation, desktop sidebar) render on the server with logical CSS properties; initial CSS is at most 20 KB compressed; tests snapshot the shell and check the budget.",
     "review": [
       "independent maintainer"
     ]
@@ -1385,7 +1385,7 @@
       "public/assets/",
       "tests/"
     ],
-    "acceptance": "Deliver question feed and detail within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "The question feed and question pages render from the read projection with canonical links, keyset pagination and no JavaScript required; the question page stays within its declared query budget; tests cover rendering, pagination and the budget.",
     "review": [
       "independent maintainer"
     ]
@@ -1406,7 +1406,7 @@
       "public/assets/",
       "tests/"
     ],
-    "acceptance": "Deliver nested threads and composer within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Threads show question, answer, clarification and reply with indentation capped at three levels and \"show more\" for deeper branches; the composer works without JavaScript and is enhanced with it; tests cover deep threads, keyboard use and posting without JavaScript.",
     "review": [
       "independent maintainer"
     ]
@@ -1427,7 +1427,7 @@
       "public/assets/",
       "tests/"
     ],
-    "acceptance": "Deliver search and navigation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "A search page and site navigation (topics, recent, unanswered) work without JavaScript, keep query and locale in their links and announce result counts to screen readers; tests cover search without JavaScript and accessible names.",
     "review": [
       "independent maintainer"
     ]
@@ -1447,7 +1447,7 @@
       "public/assets/",
       "tests/"
     ],
-    "acceptance": "Deliver accessible dialogs and themes within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Dialogs and bottom sheets use the native dialog element with focus trapping and return, Escape to close and reduced-motion support; the theme switch applies without a reload and without changing the cached HTML; axe reports no violations on the dialog fixtures.",
     "review": [
       "independent maintainer"
     ]
@@ -1467,7 +1467,7 @@
       "public/assets/",
       "tests/"
     ],
-    "acceptance": "Deliver pwa manifest and safe offline fallback within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "A web app manifest and a service worker cache only public static assets and an offline page; authenticated pages and API responses never enter the worker cache (asserted); tests cover the manifest and the cache allow-list.",
     "review": [
       "independent maintainer"
     ]
@@ -1488,7 +1488,7 @@
       "public/assets/",
       "tests/"
     ],
-    "acceptance": "Deliver rtl and keyboard tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Every public page passes keyboard-only navigation and an RTL snapshot with logical properties and swapped directional icons; the tests run in CI with Playwright.",
     "review": [
       "independent maintainer"
     ]
@@ -1509,7 +1509,7 @@
       "public/assets/",
       "tests/"
     ],
-    "acceptance": "Deliver asset budgets and visual regression within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "CI fails when initial JavaScript exceeds 30 KB, CSS 20 KB or the default text page 100 KB compressed, and when visual snapshots of the feed, the question page and the admin shell change without an approved baseline update.",
     "review": [
       "independent maintainer"
     ]
@@ -1530,7 +1530,7 @@
       "resources/",
       "tests/"
     ],
-    "acceptance": "Deliver admin shell and dashboard within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "An admin route group requires an administrator or editor session, with MFA where the role policy demands it, and shows a dashboard (content counts, queue health, pending moderation); a matrix test denies every admin route to other roles and to pending_mfa sessions.",
     "review": [
       "independent maintainer"
     ]
@@ -1550,7 +1550,7 @@
       "resources/",
       "tests/"
     ],
-    "acceptance": "Deliver content and moderation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Administrators and moderators list, filter, edit, hide, restore and bulk-moderate content with a reason, all audited; destructive bulk actions need confirmation and step-up re-authentication; tests cover permissions, audit rows and step-up.",
     "review": [
       "independent maintainer"
     ]
@@ -1569,7 +1569,7 @@
       "resources/",
       "tests/"
     ],
-    "acceptance": "Deliver users roles and permissions within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Administrators manage users, roles and permissions; a role change needs step-up re-authentication, is audited and can never remove the last administrator; tests cover last-admin protection, step-up and escalation attempts.",
     "review": [
       "independent maintainer"
     ]
@@ -1588,7 +1588,7 @@
       "resources/",
       "tests/"
     ],
-    "acceptance": "Deliver settings and appearance within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Administrators edit site settings (name, locales, registration, mail transport, appearance) with validation; secrets are write-only fields stored through SecretBox; a change invalidates the affected caches; tests cover validation, write-only secrets and invalidation.",
     "review": [
       "independent maintainer"
     ]
@@ -1608,7 +1608,7 @@
       "resources/",
       "tests/"
     ],
-    "acceptance": "Deliver system health and log viewer within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "A system health page shows PHP and extension capabilities, cache, queue, job runner and disk state, and a log viewer shows redacted entries with filters; tests prove both pages are admin-only and never show a secret.",
     "review": [
       "independent maintainer"
     ]
@@ -1628,7 +1628,7 @@
       "resources/",
       "tests/"
     ],
-    "acceptance": "Deliver privacy and maintenance within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Administrators handle privacy requests (export, deletion) and maintenance (maintenance mode, cache invalidation by tag, job retry), all audited; maintenance mode answers others with 503 and Retry-After; tests cover each action's authorisation and audit.",
     "review": [
       "independent maintainer"
     ]
@@ -1651,7 +1651,7 @@
       "resources/",
       "tests/"
     ],
-    "acceptance": "Deliver extension api ai mcp settings integration within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "The admin area gains settings pages for extensions, API tokens, AI providers and MCP access that reuse the existing authorisation, step-up and SecretBox rules; tokens are shown once and stored hashed; tests cover permissions, one-time display and revocation.",
     "review": [
       "independent maintainer"
     ]
@@ -1672,7 +1672,7 @@
       "extensions/",
       "tests/"
     ],
-    "acceptance": "Deliver manifest and discovery within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "extension.json manifests are validated against a JSON schema into ExtensionManifest at install time only; the installer finds extensions in extensions/, never a request; invalid, duplicate or incompatible manifests are refused with a reason; tests cover each refusal.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -1692,7 +1692,7 @@
       "extensions/",
       "tests/"
     ],
-    "acceptance": "Deliver lifecycle and dependencies within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Install, activate, deactivate, update and uninstall are administrator-only, step-up actions with dependency and version-constraint checks, and each recompiles the artifacts atomically; a failed activation leaves the previous build serving; tests cover each transition and a dependency cycle.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -1712,7 +1712,7 @@
       "extensions/",
       "tests/"
     ],
-    "acceptance": "Deliver hooks routes and services within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Extensions register services, routes and PSR-14 listeners through ModuleInterface; an extension route cannot shadow a core route; an extension may decorate a contract but may replace a security primitive (Authorizer, Escaper, OutboundHttpClient, SecretBox) only after explicit administrator confirmation; tests cover shadowing and decoration.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -1733,7 +1733,7 @@
       "extensions/",
       "tests/"
     ],
-    "acceptance": "Deliver admin navigation and template slots within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Extensions add admin navigation entries and template slot content declared in their manifest; slot output is escaped or SafeHtml; tests cover ordering by priority and escaping.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -1753,7 +1753,7 @@
       "extensions/",
       "tests/"
     ],
-    "acceptance": "Deliver migrations and compatibility within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Extension migrations run through the migration engine namespaced by extension ID and are kept or rolled back on uninstall as the manifest declares; core and PHP constraints are checked before install; tests cover an incompatible extension and uninstall.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -1773,7 +1773,7 @@
       "extensions/",
       "tests/"
     ],
-    "acceptance": "Deliver package integrity and safe mode within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Extension archives are checked against a detached Ed25519 signature from a trusted key before extraction (an unsigned package needs an explicit, audited administrator override); traversal entries are refused; config/safe_mode.lock boots without extensions; tests cover a bad signature, traversal and safe mode.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -1796,7 +1796,7 @@
       "extensions/",
       "tests/"
     ],
-    "acceptance": "Deliver sdk and sample extension within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "An SDK guide and a sample extension (a route, a listener, a template slot, a migration and a translated string) install, activate and uninstall cleanly in CI, and the sample passes the extension cost gate.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -1818,7 +1818,7 @@
       "docs/api/",
       "tests/"
     ],
-    "acceptance": "Deliver openapi and versioned routes within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "/api/v1 routes for questions, answers, clarifications, topics and search are described by a committed OpenAPI 3.1 document; responses are JSON with stable IDs; CI validates the document and a test fails when it drifts from the routes.",
     "review": [
       "independent maintainer"
     ]
@@ -1837,7 +1837,7 @@
       "docs/api/",
       "tests/"
     ],
-    "acceptance": "Deliver scopes and error responses within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "API tokens carry scopes and an expiry and are stored hashed; every endpoint declares its required scope and still runs object-level authorisation; errors are RFC 9457 problem documents; tests cover a missing scope, an expired token, a revoked token and a broad scope on a foreign object.",
     "review": [
       "independent maintainer"
     ]
@@ -1856,7 +1856,7 @@
       "docs/api/",
       "tests/"
     ],
-    "acceptance": "Deliver pagination and filters within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "List endpoints use opaque cursor pagination with a bounded page size and documented filters; an invalid cursor returns 400; tests cover stable pages while content is added and the bounds.",
     "review": [
       "independent maintainer"
     ]
@@ -1875,7 +1875,7 @@
       "docs/api/",
       "tests/"
     ],
-    "acceptance": "Deliver mutation idempotency within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "POST and PATCH accept an Idempotency-Key: a retry with the same key and body returns the original response and a different body returns 422; keys expire after 24 hours; tests cover replay and conflict.",
     "review": [
       "independent maintainer"
     ]
@@ -1897,7 +1897,7 @@
       "docs/api/",
       "tests/"
     ],
-    "acceptance": "Deliver signed webhooks within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Administrators register webhooks for publish, answer and moderation events; deliveries are queued jobs signed with HMAC-SHA256 over a timestamp and the body and sent through OutboundHttpClient, with retries; secrets are stored through SecretBox; tests cover the signature, the replay window, a private-address target and retries.",
     "review": [
       "independent maintainer"
     ]
@@ -1918,7 +1918,7 @@
       "docs/api/",
       "tests/"
     ],
-    "acceptance": "Deliver contract tests and documentation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Contract tests call every OpenAPI operation, including the authentication failures; the API documentation is generated from the OpenAPI document; a breaking change to v1 fails CI.",
     "review": [
       "independent maintainer"
     ]
@@ -1938,7 +1938,7 @@
       "app/Modules/Installer/",
       "tests/"
     ],
-    "acceptance": "Deliver hosting feasibility and private paths within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "A preflight page and bin/qa doctor check PHP version, required and optional extensions, memory, writable private storage, and whether storage/, config/ and .env answer over HTTP (by a request to itself); installation stops while a private path is public and says how to fix it; tests cover each failing check.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -1957,7 +1957,7 @@
       "app/Modules/Installer/",
       "tests/"
     ],
-    "acceptance": "Deliver browser setup and ownership proof within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "The browser installer runs only after the owner proves control of the files: it writes a one-time setup token into storage/ that must be entered, expires it after a short time and after use, and locks out other visitors once a session starts; tests cover a missing, wrong, expired and reused token and a second visitor racing the owner.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -1976,7 +1976,7 @@
       "app/Modules/Installer/",
       "tests/"
     ],
-    "acceptance": "Deliver database and admin creation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "The installer tests the database connection, runs migrations, creates the first administrator under the password policy with an MFA prompt, generates the app key and writes configuration with 0600 permissions; a failure leaves a state the installer can resume; tests cover bad credentials and resuming.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -1995,7 +1995,7 @@
       "app/Modules/Installer/",
       "tests/"
     ],
-    "acceptance": "Deliver subdirectory and rewrite fallback within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "The application runs from a subdirectory and without URL rewriting (an index.php fallback) with correct canonical URLs, cookie paths and asset URLs; tests cover both modes.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -2014,7 +2014,7 @@
       "app/Modules/Installer/",
       "tests/"
     ],
-    "acceptance": "Deliver lock and health checks within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "After installation a lock makes the installer routes return 404, and a health endpoint reports status without disclosing versions to anonymous callers; tests cover the lock and the health output.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -2035,7 +2035,7 @@
       "app/Modules/Installer/",
       "tests/"
     ],
-    "acceptance": "Deliver release zip and hosting tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "CI builds a release ZIP with production dependencies, compiled artifacts and a classmap-authoritative autoloader, without tests, tools or development files, plus a SHA-256 checksum and a signature; installing from the ZIP passes on the reference host profile in CI.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -2055,7 +2055,7 @@
       "app/Modules/Installer/",
       "tests/"
     ],
-    "acceptance": "Deliver signed metadata and trusted keys within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Release metadata (version, minimum versions, SHA-256, size, expiry) is signed with Ed25519; the updater pins trusted public keys, supports a documented key rotation, and refuses an unknown key, a bad signature and expired metadata; tests cover each refusal (SEC-G-01).",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -2074,7 +2074,7 @@
       "app/Modules/Installer/",
       "tests/"
     ],
-    "acceptance": "Deliver archive validation and staging within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Downloads are size-bounded and hash-checked against the signed metadata, then extracted entry by entry into a staging directory, refusing .., absolute paths, symlinks and hard links; an older version is refused; a traversal fixture suite passes (SEC-G-02, SEC-G-03).",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -2093,7 +2093,7 @@
       "app/Modules/Installer/",
       "tests/"
     ],
-    "acceptance": "Deliver backup and restore within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Before an update the application makes a verified backup of the database and the files it will change into private storage, in bounded resumable steps, and a restore command brings it back; tests restore a backup and compare checksums.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -2112,7 +2112,7 @@
       "app/Modules/Installer/",
       "tests/"
     ],
-    "acceptance": "Deliver maintenance lock and journal within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "A maintenance lock and a journal record each update step so an interrupted update resumes or rolls back, and only one update runs at a time; tests stop the process after each step and resume.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -2132,7 +2132,7 @@
       "app/Modules/Installer/",
       "tests/"
     ],
-    "acceptance": "Deliver resumable migration and recovery within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Migrations run in bounded batches across requests under the journal; a failed migration restores the backup and reports clearly; tests cover a failing migration and the recovery.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -2152,7 +2152,7 @@
       "app/Modules/Installer/",
       "tests/"
     ],
-    "acceptance": "Deliver admin ui and manual fallback within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Administrators see available updates, release notes and preflight results and start an update after step-up re-authentication; a manual upload of a signed ZIP is the fallback; the documented recovery steps work without the admin UI; tests cover authorisation and the manual path.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -2171,7 +2171,7 @@
       "app/Modules/Installer/",
       "tests/"
     ],
-    "acceptance": "Deliver interrupted update and rotation tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "An end-to-end suite runs interrupted updates, a signing-key rotation, a downgrade attempt and a full disk on the reference host profile and recovers every time.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -2192,7 +2192,7 @@
       "app/Modules/Ai/",
       "tests/"
     ],
-    "acceptance": "Deliver provider interface and settings within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "An AI provider contract and one OpenAI-compatible HTTP adapter are off by default; provider keys are stored through SecretBox and every call goes through OutboundHttpClient; with no provider configured no AI code path runs and no outbound request is made (asserted).",
     "review": [
       "independent maintainer"
     ]
@@ -2210,7 +2210,7 @@
       "app/Modules/Ai/",
       "tests/"
     ],
-    "acceptance": "Deliver cost limits and privacy within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Administrators set monthly and per-request token or cost caps, timeouts and a data policy; personal data and secrets are redacted from prompts; a request over a cap is refused before it is sent; tests cover the caps, redaction and timeouts.",
     "review": [
       "independent maintainer"
     ]
@@ -2228,7 +2228,7 @@
       "app/Modules/Ai/",
       "tests/"
     ],
-    "acceptance": "Deliver draft answers and clarifications within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Permitted users request an AI draft answer or clarification, saved as a labelled draft that a person must approve and never published automatically; retrieved content reaches the model as quoted data; tests cover the label, approval and a prompt-injection fixture that tries to publish (SEC-E-01).",
     "review": [
       "independent maintainer"
     ]
@@ -2246,7 +2246,7 @@
       "app/Modules/Ai/",
       "tests/"
     ],
-    "acceptance": "Deliver grounded citations and provenance within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "AI drafts cite only content retrieved from this site, with each cited ID checked to exist and be public; unverifiable citations are removed and flagged; provenance (provider, model, time) is stored; tests cover a fabricated and a private citation.",
     "review": [
       "independent maintainer"
     ]
@@ -2265,7 +2265,7 @@
       "app/Modules/Ai/",
       "tests/"
     ],
-    "acceptance": "Deliver duplicate and gap detection within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "An optional job suggests likely duplicates and unanswered topic gaps to moderators from search plus the provider; suggestions are advisory and never change content; tests cover the opt-in and that hidden content never enters a prompt.",
     "review": [
       "independent maintainer"
     ]
@@ -2284,7 +2284,7 @@
       "app/Modules/Ai/",
       "tests/"
     ],
-    "acceptance": "Deliver optional semantic retrieval and evaluation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Optional semantic retrieval keeps embeddings in the database (no vector service needed), is rebuilt by a bounded job, is evaluated against the SEARCH-003 relevance set and is off by default; tests cover the rebuild bound and the default.",
     "review": [
       "independent maintainer"
     ]
@@ -2303,7 +2303,7 @@
       "app/Modules/Mcp/",
       "tests/"
     ],
-    "acceptance": "Deliver protocol adr and transport within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "An ADR pins the MCP specification version, the transport (Streamable HTTP within the normal request lifecycle, no persistent process) and the authorisation model; the transport handles initialisation and capability negotiation, with conformance tests for that version.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -2322,7 +2322,7 @@
       "app/Modules/Mcp/",
       "tests/"
     ],
-    "acceptance": "Deliver read-only registry and tools within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Read-only MCP tools and resources (search, get a question, get an answer thread, list topics) return public content with stable IDs, take a locale argument with fallback disclosure (I18N-009), and mark user-written text as untrusted; anonymous access is read-only and rate-limited; tests cover each tool and the locale fallback.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -2341,7 +2341,7 @@
       "app/Modules/Mcp/",
       "tests/"
     ],
-    "acceptance": "Deliver resource authorization and audit within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "MCP tokens have scopes, an expiry and revocation; every tool call runs object-level authorisation and is audited with token ID, tool and outcome; tests cover an expired, a revoked and an out-of-scope token (SEC-E-04).",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -2360,7 +2360,7 @@
       "app/Modules/Mcp/",
       "tests/"
     ],
-    "acceptance": "Deliver scoped draft and feedback mutations within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Scoped write tools propose answers, clarifications, feedback and translation drafts as drafts only, and nothing publishes without a person; each write needs a write scope and passes the same authorisation as the web form; tests cover an unauthorised write and that drafts stay unpublished (SEC-E-02).",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -2380,7 +2380,7 @@
       "app/Modules/Mcp/",
       "tests/"
     ],
-    "acceptance": "Deliver optional outbound client and ssrf protections within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "An optional outbound MCP client connects only to administrator-configured servers through OutboundHttpClient; remote tool output is untrusted and cannot cause a local write without an actor's explicit approval; tests cover a private-address refusal and an injection fixture (SEC-E-05).",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -2400,7 +2400,7 @@
       "app/Modules/Mcp/",
       "tests/"
     ],
-    "acceptance": "Deliver conformance and compatibility tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "A conformance suite for the pinned MCP version and a compatibility test with at least one public MCP client run in CI.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -2432,7 +2432,7 @@
       "docs/",
       ".github/"
     ],
-    "acceptance": "Deliver integration and cross-database tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "The full suite runs on MySQL 8.4 and MariaDB 10.11 and on the reference shared-host profile, including an end-to-end scenario from installation through publishing to an update; any failure blocks the release.",
     "review": [
       "independent maintainer"
     ]
@@ -2451,7 +2451,7 @@
       "docs/",
       ".github/"
     ],
-    "acceptance": "Deliver security and accessibility audit within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "A security review against SECURITY_REQUIREMENTS.md (every SEC id evidenced by a named negative test) and a WCAG 2.2 AA audit (axe plus manual keyboard and screen-reader checks) are recorded, with no open high or critical finding.",
     "review": [
       "independent maintainer"
     ]
@@ -2470,7 +2470,7 @@
       "docs/",
       ".github/"
     ],
-    "acceptance": "Deliver shared hosting and lighthouse benchmarks within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Benchmarks on at least one real shared host and on the reference environment are recorded with their environment details against the PERFORMANCE.md budgets, with Lighthouse reports for the feed, question, search and topic pages; misses are listed with reasons.",
     "review": [
       "independent maintainer"
     ]
@@ -2490,7 +2490,7 @@
       "docs/",
       ".github/"
     ],
-    "acceptance": "Deliver alpha beta feedback and regression fixes within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "Alpha and beta builds reach testers, feedback is triaged into issues, and each regression found has a test plus a fix or a waiver with an owner and an expiry.",
     "review": [
       "independent maintainer"
     ]
@@ -2509,7 +2509,7 @@
       "docs/",
       ".github/"
     ],
-    "acceptance": "Deliver signed release sbom and recovery evidence within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.",
+    "acceptance": "The v1.0 ZIP is signed and ships with an SBOM and checksums, the release notes name irreversible migrations, and a restore from backup is demonstrated on the reference host.",
     "review": [
       "independent maintainer"
     ]
@@ -2527,7 +2527,7 @@
       "docs/",
       "tests/"
     ],
-    "acceptance": "Record real or reproducible reference hosting checks; identify blockers and safe deployment layout.",
+    "acceptance": "Results from at least two real or reproducible shared-hosting setups (for example cPanel with LiteSpeed and Plesk with Apache and PHP-FPM) are recorded in docs/: PHP version and extensions, open_basedir, disabled functions, OPcache settings, fastcgi_finish_request or litespeed_finish_request, cron, file ownership, and whether storage/ can sit outside the web root; blockers are listed with a workaround or a scope change.",
     "review": [
       "independent maintainer",
       "security reviewer"
@@ -2713,7 +2713,7 @@
       "docs/",
       "tests/"
     ],
-    "acceptance": "Read endpoints accept an explicit locale and otherwise negotiate the header; responses disclose resolved locale and fallback with Content-Language; write endpoints reject a missing locale as a validation error.",
+    "acceptance": "REST read endpoints accept an explicit locale and otherwise negotiate Accept-Language; responses disclose the resolved locale and any fallback with Content-Language; write endpoints reject a missing locale as a validation error; MCP locale handling is part of MCP-002.",
     "review": [
       "independent maintainer"
     ]
@@ -3278,7 +3278,7 @@
       "app/Modules/Admin/",
       "tests/"
     ],
-    "acceptance": "Add optional RSA-2048/Ed25519 DKIM signing with SecretBox-encrypted private keys, DNS TXT guidance, step-up protected Admin test-email diagnostic and dead-letter queue visibility without leaking credentials or reset tokens.",
+    "acceptance": "Add optional RSA-2048/Ed25519 DKIM signing with SecretBox-encrypted private keys and DNS TXT guidance, plus a step-up protected test-email diagnostic service and dead-letter visibility that never show credentials or reset tokens; the Admin mail panel that calls them lands in ADMIN-004.",
     "review": [
       "independent maintainer",
       "security reviewer"

@@ -2,81 +2,81 @@
 # M0 — Governance, Architecture & Public Contracts — Tasks
 
 - [ ] T001 [GOV] Approve charter and license (`GOV-001`)
-  - Maintainer-approved written specification; record open decisions and affected contracts.
+  - **Done when:** PROJECT_CHARTER.md states goals, non-goals and the shared-hosting promise; the license is confirmed (Apache-2.0 or a replacement) and README, LICENSE and composer.json agree; the contribution licensing model (DCO sign-off or CLA) is stated in CONTRIBUTING.md; the founder approves the pull request.
   - **Allowed paths:** `docs/`, `AGENTS.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `.github/`
   - **References:** `docs/PROJECT_CHARTER.md`, `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
 - [ ] T002 [P] [GOV] Define governance and ownership (`GOV-002`)
-  - Maintainer-approved written specification; record open decisions and affected contracts.
+  - **Done when:** GOVERNANCE.md names the roles, their decision rights, how maintainers are added and removed, and how a conflict escalates; .github/CODEOWNERS replaces the placeholder with real owners for docs/, app/Contracts/, .github/ and the security paths.
   - **Allowed paths:** `docs/`, `AGENTS.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `.github/`
   - **References:** `docs/PROJECT_CHARTER.md`, `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T001.
 - [ ] T003 [P] [GOV] Approve contribution and agent policies (`GOV-003`)
-  - Maintainer-approved written specification; record open decisions and affected contracts.
+  - **Done when:** CONTRIBUTING.md and AGENTS.md describe one flow (claim in Colnera, branch, pull request, independent review, submit) with the one-task rule, AI-provenance disclosure and what an agent may never do; the pull request template asks for the same evidence; a maintainer other than the author approves.
   - **Allowed paths:** `docs/`, `AGENTS.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `.github/`
   - **References:** `docs/PROJECT_CHARTER.md`, `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T001.
 - [ ] T004 [P] [GOV] Define architecture and module boundaries (`GOV-004`)
-  - Maintainer-approved written specification; record open decisions and affected contracts.
+  - **Done when:** ADR 0004 is accepted with each of its open decisions answered and recorded; FRAMEWORK_ARCHITECTURE.md matches the ADR; tools/validate_architecture.py enforces every layer rule the ADR states, and a fixture proves each rule fails when broken.
   - **Allowed paths:** `docs/`, `AGENTS.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `.github/`
   - **References:** `docs/PROJECT_CHARTER.md`, `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T001.
 - [ ] T005 [P] [GOV] Approve hosting baseline (`GOV-005`)
-  - Maintainer-approved written specification; record open decisions and affected contracts.
+  - **Done when:** A hosting baseline in docs/ lists the minimum PHP 8.5 patch, required extensions (at least pdo_mysql, sodium, openssl, mbstring), optional ones (intl, zip, curl, apcu, gd), memory and time limits, the cron-optional job model and finish-request support; the installer preflight list and composer.json platform requirements match it; HOST-001 measurements are cited.
   - **Allowed paths:** `docs/`, `AGENTS.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `.github/`
   - **References:** `docs/PROJECT_CHARTER.md`, `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T001.
 - [ ] T006 [P] [GOV] Define testing and CI gates (`GOV-006`)
-  - Maintainer-approved written specification; record open decisions and affected contracts.
+  - **Done when:** TESTING.md names each gate, its tool, the milestone at which it becomes a required check and its owner; the required-check list in GITHUB_SETUP.md names only jobs that run on every pull request (ADR 0007 D4).
   - **Allowed paths:** `docs/`, `AGENTS.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `.github/`
   - **References:** `docs/PROJECT_CHARTER.md`, `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T001.
 - [ ] T007 [P] [GOV] Define performance budgets (`GOV-007`)
-  - Maintainer-approved written specification; record open decisions and affected contracts.
+  - **Done when:** PERFORMANCE.md and FRAMEWORK_PERFORMANCE.md give one consistent set of budgets, describe the reference environment, and separate reference CPU targets from the wall-time budgets a real shared host must meet.
   - **Allowed paths:** `docs/`, `AGENTS.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `.github/`
   - **References:** `docs/PROJECT_CHARTER.md`, `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T001.
 - [ ] T008 [P] [GOV] Threat model and security requirements (`GOV-008`)
-  - Maintainer-approved written specification; record open decisions and affected contracts.
+  - **Done when:** A security reviewer approves THREAT_MODEL.md and SECURITY_REQUIREMENTS.md; every abuse case maps to at least one SEC id and every SEC id to a planned task; ADR 0005 and ADR 0006 are accepted with their open decisions answered.
   - **Allowed paths:** `docs/`, `AGENTS.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `.github/`
   - **References:** `docs/PROJECT_CHARTER.md`, `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T001.
 - [ ] T009 [P] [GOV] Define database schema and migration contract (`GOV-009`)
-  - Maintainer-approved written specification; record open decisions and affected contracts.
+  - **Done when:** A data-model document defines the content node storage (type, parent_id, root_id, depth, status, visibility, revision pointer, maximum depth), the users, roles, sessions, tokens, jobs, audit and settings tables, the index plan, and the migration rules (naming, reversibility, the SQL subset shared by MySQL 8.4 and MariaDB 10.11); the Database contracts match it.
   - **Allowed paths:** `docs/`, `AGENTS.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `.github/`
   - **References:** `docs/PROJECT_CHARTER.md`, `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T001.
 - [ ] T010 [P] [GOV] Define design system and accessibility (`GOV-010`)
-  - Maintainer-approved written specification; record open decisions and affected contracts.
+  - **Done when:** DESIGN_SYSTEM.md defines tokens, breakpoints, the component inventory, thread indentation and collapse rules and a WCAG 2.2 AA checklist with the manual checks; a maintainer approves.
   - **Allowed paths:** `docs/`, `AGENTS.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `.github/`
   - **References:** `docs/PROJECT_CHARTER.md`, `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T001.
 - [ ] T011 [P] [GOV] Approve public framework contracts (`GOV-011`)
-  - Maintainer-approved written specification; record open decisions and affected contracts.
+  - **Done when:** Every interface in app/Contracts/ is kept, changed or removed with the reason recorded in ADR 0004; each method documents its failure behaviour; the ADR states that a contract change after approval needs an ADR update.
   - **Allowed paths:** `docs/`, `AGENTS.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `.github/`
   - **References:** `docs/PROJECT_CHARTER.md`, `docs/ARCHITECTURE.md`, `docs/FRAMEWORK_ARCHITECTURE.md`
   - **Needs:** T001.
 - [ ] T012 [INS] Prototype shared hosting filesystem and PHP limits (`HOST-001`)
-  - Record real or reproducible reference hosting checks; identify blockers and safe deployment layout.
+  - **Done when:** Results from at least two real or reproducible shared-hosting setups (for example cPanel with LiteSpeed and Plesk with Apache and PHP-FPM) are recorded in docs/: PHP version and extensions, open_basedir, disabled functions, OPcache settings, fastcgi_finish_request or litespeed_finish_request, cron, file ownership, and whether storage/ can sit outside the web root; blockers are listed with a workaround or a scope change.
   - **Allowed paths:** `docs/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/HARDENING.md`
   - **Needs:** T005.
 - [ ] T013 [P] [I18N] Approve localization model and contracts (`I18N-001`)
-  - ADR 0001 accepted by an independent maintainer with the three localization contracts approved; open decisions recorded with owners; no implementation merged before approval.
+  - **Done when:** ADR 0001 accepted by an independent maintainer with the three localization contracts approved; open decisions recorded with owners; no implementation merged before approval.
   - **Allowed paths:** `docs/`, `app/Contracts/`, `backlog/`
   - **References:** `docs/I18N.md`, `docs/adr/0001-localization.md`
   - **Needs:** T004, T011.
 - [ ] T014 [P] [SEO] Approve SEO and agent representation model (`SEO-001`)
-  - ADR 0002 accepted by an independent maintainer with the three SEO contracts approved; open decisions recorded; no implementation merged before approval.
+  - **Done when:** ADR 0002 accepted by an independent maintainer with the three SEO contracts approved; open decisions recorded; no implementation merged before approval.
   - **Allowed paths:** `docs/`, `app/Contracts/`, `backlog/`
   - **References:** `docs/SEO.md`, `docs/adr/0002-seo-and-agent-representations.md`
   - **Needs:** T004, T011.
 - [ ] T015 [PERF] Approve performance architecture and stage budgets (`PERF-001`)
-  - ADR 0003 accepted with the stage budgets and the performance workstream approved; the projection layer and compiled-artifact decisions recorded; no implementation merged before approval.
+  - **Done when:** ADR 0003 accepted with the stage budgets and the performance workstream approved; the projection layer and compiled-artifact decisions recorded; no implementation merged before approval.
   - **Allowed paths:** `docs/`, `app/Contracts/`, `backlog/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
   - **Needs:** T004, T007.
 - [ ] T162 [P] [GOV] Generate the Spec Kit export from the ledger (`GOV-012`)
-  - tools/export_specs.py regenerates every specs/NNN-name/tasks.md from backlog/tasks.json, with the export-only fields (labels, references) moved into the ledger; running it on current main changes no file; tools/validate_specs.py --check fails when a committed tasks.md differs from the generated one; the script uses the standard library only and needs no network.
+  - **Done when:** tools/export_specs.py regenerates every specs/NNN-name/tasks.md from backlog/tasks.json, with the export-only fields (labels, references) moved into the ledger; running it on current main changes no file; tools/validate_specs.py --check fails when a committed tasks.md differs from the generated one; the script uses the standard library only and needs no network.
   - **Allowed paths:** `tools/`, `backlog/`, `specs/`, `.github/workflows/`, `docs/COLNERA.md`
   - **References:** `docs/adr/0007-colnera-and-spec-kit-tooling.md`, `docs/COLNERA.md`, `tools/validate_specs.py`
   - **Good first task:** standard-library Python with no runtime dependencies; the current export is the test fixture.

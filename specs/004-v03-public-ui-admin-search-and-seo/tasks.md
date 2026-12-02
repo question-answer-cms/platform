@@ -2,169 +2,169 @@
 # v0.3 — Public UI, Admin, Search, SEO & Agent Representations — Tasks
 
 - [ ] T082 [SEARCH] Full-text search and permissions (`SEARCH-001`)
-  - Deliver full-text search and permissions within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Full-text search on MySQL 8.4 and MariaDB 10.11 (FULLTEXT indexes) returns only content the actor may see, with bounded query length; tests cover both engines, permission filtering and injection-shaped input.
   - **Allowed paths:** `app/Modules/Search/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/I18N.md`
   - **Builds on:** 003/T062.
 - [ ] T083 [SEARCH] Ranking filters and pagination (`SEARCH-002`)
-  - Deliver ranking filters and pagination within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Results rank by relevance with filters for topic, status, date and answered state, and paginate by keyset; ties order deterministically; tests cover each filter and stable pages while content is added.
   - **Allowed paths:** `app/Modules/Search/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/I18N.md`
   - **Needs:** T082.
 - [ ] T084 [SEARCH] Index invalidation and relevance tests (`SEARCH-003`)
-  - Deliver index invalidation and relevance tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Publishing, editing or hiding content updates the search index in the same transaction or through a job within one minute, and hidden content leaves results at once; a fixed relevance set (queries with expected top results) passes in CI.
   - **Allowed paths:** `app/Modules/Search/`, `tests/`
   - **References:** `docs/ARCHITECTURE.md`, `docs/I18N.md`
   - **Needs:** T082.
 - [ ] T085 [UI] CSS tokens and app shell (`UI-001`)
-  - Deliver css tokens and app shell within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Design tokens (colour, spacing, type, radius) for light, dark and system themes and a mobile-first app shell (bottom navigation, desktop sidebar) render on the server with logical CSS properties; initial CSS is at most 20 KB compressed; tests snapshot the shell and check the budget.
   - **Allowed paths:** `resources/`, `themes/`, `public/assets/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/PERFORMANCE.md`
   - **Builds on:** 001/T010, 002/T023.
 - [ ] T086 [UI] Question feed and detail (`UI-002`)
-  - Deliver question feed and detail within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** The question feed and question pages render from the read projection with canonical links, keyset pagination and no JavaScript required; the question page stays within its declared query budget; tests cover rendering, pagination and the budget.
   - **Allowed paths:** `resources/`, `themes/`, `public/assets/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/PERFORMANCE.md`
   - **Needs:** T085.
   - **Builds on:** 003/T062, 003/T074.
 - [ ] T087 [UI] Nested threads and composer (`UI-003`)
-  - Deliver nested threads and composer within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Threads show question, answer, clarification and reply with indentation capped at three levels and "show more" for deeper branches; the composer works without JavaScript and is enhanced with it; tests cover deep threads, keyboard use and posting without JavaScript.
   - **Allowed paths:** `resources/`, `themes/`, `public/assets/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/PERFORMANCE.md`
   - **Needs:** T086.
   - **Builds on:** 003/T063.
 - [ ] T088 [UI] Search and navigation (`UI-004`)
-  - Deliver search and navigation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** A search page and site navigation (topics, recent, unanswered) work without JavaScript, keep query and locale in their links and announce result counts to screen readers; tests cover search without JavaScript and accessible names.
   - **Allowed paths:** `resources/`, `themes/`, `public/assets/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/PERFORMANCE.md`
   - **Needs:** T086, T082.
 - [ ] T089 [UI] Accessible dialogs and themes (`UI-005`)
-  - Deliver accessible dialogs and themes within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Dialogs and bottom sheets use the native dialog element with focus trapping and return, Escape to close and reduced-motion support; the theme switch applies without a reload and without changing the cached HTML; axe reports no violations on the dialog fixtures.
   - **Allowed paths:** `resources/`, `themes/`, `public/assets/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/PERFORMANCE.md`
   - **Needs:** T085.
 - [ ] T090 [UI] PWA manifest and safe offline fallback (`UI-006`)
-  - Deliver pwa manifest and safe offline fallback within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** A web app manifest and a service worker cache only public static assets and an offline page; authenticated pages and API responses never enter the worker cache (asserted); tests cover the manifest and the cache allow-list.
   - **Allowed paths:** `resources/`, `themes/`, `public/assets/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/PERFORMANCE.md`
   - **Needs:** T086.
 - [ ] T091 [UI] RTL and keyboard tests (`UI-007`)
-  - Deliver rtl and keyboard tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Every public page passes keyboard-only navigation and an RTL snapshot with logical properties and swapped directional icons; the tests run in CI with Playwright.
   - **Allowed paths:** `resources/`, `themes/`, `public/assets/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/PERFORMANCE.md`
   - **Needs:** T087, T089.
 - [ ] T092 [UI] Asset budgets and visual regression (`UI-008`)
-  - Deliver asset budgets and visual regression within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** CI fails when initial JavaScript exceeds 30 KB, CSS 20 KB or the default text page 100 KB compressed, and when visual snapshots of the feed, the question page and the admin shell change without an approved baseline update.
   - **Allowed paths:** `resources/`, `themes/`, `public/assets/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/PERFORMANCE.md`
   - **Needs:** T087, T089.
 - [ ] T093 [ADMIN] Admin shell and dashboard (`ADMIN-001`)
-  - Deliver admin shell and dashboard within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** An admin route group requires an administrator or editor session, with MFA where the role policy demands it, and shows a dashboard (content counts, queue health, pending moderation); a matrix test denies every admin route to other roles and to pending_mfa sessions.
   - **Allowed paths:** `app/Modules/Admin/`, `resources/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/HARDENING.md`
   - **Needs:** T085.
   - **Builds on:** 003/T053, 003/T054.
 - [ ] T094 [ADMIN] Content and moderation (`ADMIN-002`)
-  - Deliver content and moderation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Administrators and moderators list, filter, edit, hide, restore and bulk-moderate content with a reason, all audited; destructive bulk actions need confirmation and step-up re-authentication; tests cover permissions, audit rows and step-up.
   - **Allowed paths:** `app/Modules/Admin/`, `resources/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/HARDENING.md`
   - **Needs:** T093.
   - **Builds on:** 003/T066.
 - [ ] T095 [ADMIN] Users roles and permissions (`ADMIN-003`)
-  - Deliver users roles and permissions within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Administrators manage users, roles and permissions; a role change needs step-up re-authentication, is audited and can never remove the last administrator; tests cover last-admin protection, step-up and escalation attempts.
   - **Allowed paths:** `app/Modules/Admin/`, `resources/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/HARDENING.md`
   - **Needs:** T093.
 - [ ] T096 [ADMIN] Settings and appearance (`ADMIN-004`)
-  - Deliver settings and appearance within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Administrators edit site settings (name, locales, registration, mail transport, appearance) with validation; secrets are write-only fields stored through SecretBox; a change invalidates the affected caches; tests cover validation, write-only secrets and invalidation.
   - **Allowed paths:** `app/Modules/Admin/`, `resources/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/HARDENING.md`
   - **Needs:** T093.
 - [ ] T097 [ADMIN] System health and log viewer (`ADMIN-005`)
-  - Deliver system health and log viewer within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** A system health page shows PHP and extension capabilities, cache, queue, job runner and disk state, and a log viewer shows redacted entries with filters; tests prove both pages are admin-only and never show a secret.
   - **Allowed paths:** `app/Modules/Admin/`, `resources/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/HARDENING.md`
   - **Needs:** T093.
   - **Builds on:** 002/T035.
 - [ ] T038 [LOG] Admin diagnostics export (`LOG-005`)
-  - Deliver admin diagnostics export within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** An administrator downloads a diagnostics bundle (versions, capabilities, recent redacted log lines, queue health) after step-up re-authentication; the bundle holds no secret, personal data or session ID (asserted with seeded values); the download is audited.
   - **Allowed paths:** `app/Core/Logging/`, `app/Modules/Admin/`, `tests/`
   - **References:** `docs/SECURITY_REQUIREMENTS.md`, `docs/HARDENING.md`
   - **Needs:** T097.
   - **Builds on:** 002/T037.
 - [ ] T098 [ADMIN] Privacy and maintenance (`ADMIN-006`)
-  - Deliver privacy and maintenance within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Administrators handle privacy requests (export, deletion) and maintenance (maintenance mode, cache invalidation by tag, job retry), all audited; maintenance mode answers others with 503 and Retry-After; tests cover each action's authorisation and audit.
   - **Allowed paths:** `app/Modules/Admin/`, `resources/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/HARDENING.md`
   - **Needs:** T093.
   - **Builds on:** 003/T058.
 - [ ] T100 [I18N] Locale routing canonical and hreflang (`I18N-006`)
-  - The default locale is unprefixed and other locales are path-prefixed; every locale page emits its own canonical and a reciprocal hreflang set with x-default; unknown locale prefixes return 404 without redirect.
+  - **Done when:** The default locale is unprefixed and other locales are path-prefixed; every locale page emits its own canonical and a reciprocal hreflang set with x-default; unknown locale prefixes return 404 without redirect.
   - **Allowed paths:** `app/Modules/Web/`, `app/Core/Http/`, `resources/`, `themes/`, `tests/`
   - **References:** `docs/I18N.md`, `docs/adr/0001-localization.md`
   - **Needs:** T086.
   - **Builds on:** 002/T046.
 - [ ] T101 [I18N] Localization administration and XLIFF exchange (`I18N-007`)
-  - Administrators enable locales and edit message overrides with an audit trail; completeness and stale reports render; XLIFF import validates and previews before applying; exports are deterministic.
+  - **Done when:** Administrators enable locales and edit message overrides with an audit trail; completeness and stale reports render; XLIFF import validates and previews before applying; exports are deterministic.
   - **Allowed paths:** `app/Modules/Admin/`, `tools/`, `tests/`
   - **References:** `docs/I18N.md`, `docs/adr/0001-localization.md`
   - **Needs:** T096.
   - **Builds on:** 002/T047.
 - [ ] T102 [I18N] Per-locale search indexing and normalization (`I18N-008`)
-  - Each published locale is indexed separately with language-aware normalization; queries search the requested locale then the documented fallback with disclosure; an unindexed locale never returns silently empty results.
+  - **Done when:** Each published locale is indexed separately with language-aware normalization; queries search the requested locale then the documented fallback with disclosure; an unindexed locale never returns silently empty results.
   - **Allowed paths:** `app/Modules/Search/`, `tests/`
   - **References:** `docs/I18N.md`, `docs/adr/0001-localization.md`
   - **Needs:** T082.
   - **Builds on:** 003/T072.
 - [ ] T103 [SEO] Canonical robots and indexation controls (`SEO-002`)
-  - Every indexable page emits a self-referencing canonical and hreflang set; robots.txt is generated and references the sitemap index; noindex never appears on a canonical page; redirects are single-hop and 404 and 410 stay distinct.
+  - **Done when:** Every indexable page emits a self-referencing canonical and hreflang set; robots.txt is generated and references the sitemap index; noindex never appears on a canonical page; redirects are single-hop and 404 and 410 stay distinct.
   - **Allowed paths:** `app/Modules/Seo/`, `resources/`, `tests/`
   - **References:** `docs/SEO.md`, `docs/adr/0002-seo-and-agent-representations.md`
   - **Needs:** T100.
   - **Builds on:** 002/T020.
 - [ ] T104 [SEO] JSON-LD graph for questions and answers (`SEO-003`)
-  - Question pages emit a valid QAPage graph with Question Answer author dates and upvote counts; values match visible content; breadcrumbs render BreadcrumbList; the graph parses as JSON and user text cannot break out of the script element.
+  - **Done when:** Question pages emit a valid QAPage graph with Question Answer author dates and upvote counts; values match visible content; breadcrumbs render BreadcrumbList; the graph parses as JSON and user text cannot break out of the script element.
   - **Allowed paths:** `app/Modules/Seo/`, `resources/`, `tests/`
   - **References:** `docs/SEO.md`, `docs/adr/0002-seo-and-agent-representations.md`
   - **Needs:** T103.
   - **Builds on:** 003/T070.
 - [ ] T105 [SEO] Open Graph and generated social cards (`SEO-004`)
-  - Required og properties and locale alternates are present; question pages add article timestamps; generated 1200x630 cards are cached by revision and served immutable; a default card is used when image generation is unavailable.
+  - **Done when:** Required og properties and locale alternates are present; question pages add article timestamps; generated 1200x630 cards are cached by revision and served immutable; a default card is used when image generation is unavailable.
   - **Allowed paths:** `app/Modules/Seo/`, `public/assets/`, `tests/`
   - **References:** `docs/SEO.md`, `docs/adr/0002-seo-and-agent-representations.md`
   - **Needs:** T086, T103.
 - [ ] T106 [SEO] Sitemap index and streamed child sitemaps (`SEO-005`)
-  - The index lists typed gzip children within the 50000 URL and 50 MB limits; lastmod equals the content revision; generation streams through XMLWriter with bounded memory on a 100k document fixture; private and draft URLs never appear.
+  - **Done when:** The index lists typed gzip children within the 50000 URL and 50 MB limits; lastmod equals the content revision; generation streams through XMLWriter with bounded memory on a 100k document fixture; private and draft URLs never appear.
   - **Allowed paths:** `app/Modules/Seo/`, `tests/`
   - **References:** `docs/SEO.md`, `docs/adr/0002-seo-and-agent-representations.md`
   - **Needs:** T103.
   - **Builds on:** 002/T040.
 - [ ] T107 [SEO] Atom and JSON feeds with discovery (`SEO-006`)
-  - Atom feeds validate against RFC 4287 with unique ids and updated timestamps; entries link the HTML page and its Markdown alternate; JSON Feed mirrors the same entries; conditional requests return 304.
+  - **Done when:** Atom feeds validate against RFC 4287 with unique ids and updated timestamps; entries link the HTML page and its Markdown alternate; JSON Feed mirrors the same entries; conditional requests return 304.
   - **Allowed paths:** `app/Modules/Seo/`, `resources/`, `tests/`
   - **References:** `docs/SEO.md`, `docs/adr/0002-seo-and-agent-representations.md`
   - **Needs:** T103.
   - **Builds on:** 003/T062.
 - [ ] T108 [SEO] Markdown representations and llms.txt (`SEO-007`)
-  - Every published resource renders deterministic Markdown with front matter; .md responses are noindex and canonical to HTML; raw HTML is dropped and link schemes restricted; llms.txt follows the v2 format and every link resolves.
+  - **Done when:** Every published resource renders deterministic Markdown with front matter; .md responses are noindex and canonical to HTML; raw HTML is dropped and link schemes restricted; llms.txt follows the v2 format and every link resolves.
   - **Allowed paths:** `app/Modules/Seo/`, `resources/`, `tests/`
   - **References:** `docs/SEO.md`, `docs/adr/0002-seo-and-agent-representations.md`
   - **Needs:** T103.
   - **Builds on:** 002/T023, 003/T060.
 - [ ] T109 [SEO] IndexNow publication notifications (`SEO-008`)
-  - Publishing enqueues batched IndexNow submissions capped at 10000 URLs; the key file is served from the root; failures retry and never block publishing; submissions follow the SSRF rules.
+  - **Done when:** Publishing enqueues batched IndexNow submissions capped at 10000 URLs; the key file is served from the root; failures retry and never block publishing; submissions follow the SSRF rules.
   - **Allowed paths:** `app/Modules/Seo/`, `tests/`
   - **References:** `docs/SEO.md`, `docs/adr/0002-seo-and-agent-representations.md`
   - **Needs:** T106.
   - **Builds on:** 002/T028, 003/T160.
 - [ ] T110 [PERF] Invalidation bus and artifact registry (`PERF-005`)
-  - A single invalidation bus maps resource changes to tags and artifacts; sitemap feed llms.txt Markdown and social card staleness resolve through the registry; a failed warm leaves the previous artifact serving.
+  - **Done when:** A single invalidation bus maps resource changes to tags and artifacts; sitemap feed llms.txt Markdown and social card staleness resolve through the registry; a failed warm leaves the previous artifact serving.
   - **Allowed paths:** `app/Core/`, `app/Modules/`, `tests/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
   - **Needs:** T106.
   - **Builds on:** 002/T043, 002/T046.
 - [ ] T111 [PERF] Conditional requests fragments and stale-while-revalidate (`PERF-009`)
-  - Conditional requests return 304 without rendering; hot fragments cache with tag invalidation; stale-while-revalidate serves stale content only where explicitly allowed.
+  - **Done when:** Conditional requests return 304 without rendering; hot fragments cache with tag invalidation; stale-while-revalidate serves stale content only where explicitly allowed.
   - **Allowed paths:** `app/Core/`, `app/Modules/Seo/`, `tests/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
   - **Needs:** T103.

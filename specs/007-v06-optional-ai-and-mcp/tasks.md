@@ -2,70 +2,70 @@
 # v0.6 — Optional AI Gateway & MCP Server — Tasks
 
 - [ ] T141 [P] [AI] Provider interface and settings (`AI-001`)
-  - Deliver provider interface and settings within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** An AI provider contract and one OpenAI-compatible HTTP adapter are off by default; provider keys are stored through SecretBox and every call goes through OutboundHttpClient; with no provider configured no AI code path runs and no outbound request is made (asserted).
   - **Allowed paths:** `app/Modules/Ai/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Builds on:** 005/T120, 003/T070, 003/T160.
 - [ ] T142 [AI] Cost limits and privacy (`AI-002`)
-  - Deliver cost limits and privacy within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Administrators set monthly and per-request token or cost caps, timeouts and a data policy; personal data and secrets are redacted from prompts; a request over a cap is refused before it is sent; tests cover the caps, redaction and timeouts.
   - **Allowed paths:** `app/Modules/Ai/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T141.
 - [ ] T143 [AI] Draft answers and clarifications (`AI-003`)
-  - Deliver draft answers and clarifications within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Permitted users request an AI draft answer or clarification, saved as a labelled draft that a person must approve and never published automatically; retrieved content reaches the model as quoted data; tests cover the label, approval and a prompt-injection fixture that tries to publish (SEC-E-01).
   - **Allowed paths:** `app/Modules/Ai/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T142.
 - [ ] T144 [AI] Grounded citations and provenance (`AI-004`)
-  - Deliver grounded citations and provenance within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** AI drafts cite only content retrieved from this site, with each cited ID checked to exist and be public; unverifiable citations are removed and flagged; provenance (provider, model, time) is stored; tests cover a fabricated and a private citation.
   - **Allowed paths:** `app/Modules/Ai/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T143.
 - [ ] T145 [AI] Duplicate and gap detection (`AI-005`)
-  - Deliver duplicate and gap detection within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** An optional job suggests likely duplicates and unanswered topic gaps to moderators from search plus the provider; suggestions are advisory and never change content; tests cover the opt-in and that hidden content never enters a prompt.
   - **Allowed paths:** `app/Modules/Ai/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T142.
   - **Builds on:** 004/T082.
 - [ ] T146 [AI] Optional semantic retrieval and evaluation (`AI-006`)
-  - Deliver optional semantic retrieval and evaluation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Optional semantic retrieval keeps embeddings in the database (no vector service needed), is rebuilt by a bounded job, is evaluated against the SEARCH-003 relevance set and is off by default; tests cover the rebuild bound and the default.
   - **Allowed paths:** `app/Modules/Ai/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T142.
   - **Builds on:** 004/T082.
 - [ ] T147 [P] [MCP] Protocol ADR and transport (`MCP-001`)
-  - Deliver protocol adr and transport within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** An ADR pins the MCP specification version, the transport (Streamable HTTP within the normal request lifecycle, no persistent process) and the authorisation model; the transport handles initialisation and capability negotiation, with conformance tests for that version.
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Builds on:** 005/T120, 003/T070.
 - [ ] T148 [MCP] Read-only registry and tools (`MCP-002`)
-  - Deliver read-only registry and tools within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Read-only MCP tools and resources (search, get a question, get an answer thread, list topics) return public content with stable IDs, take a locale argument with fallback disclosure (I18N-009), and mark user-written text as untrusted; anonymous access is read-only and rate-limited; tests cover each tool and the locale fallback.
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T147.
 - [ ] T149 [MCP] Resource authorization and audit (`MCP-003`)
-  - Deliver resource authorization and audit within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** MCP tokens have scopes, an expiry and revocation; every tool call runs object-level authorisation and is audited with token ID, tool and outcome; tests cover an expired, a revoked and an out-of-scope token (SEC-E-04).
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T148.
 - [ ] T150 [MCP] Scoped draft and feedback mutations (`MCP-004`)
-  - Deliver scoped draft and feedback mutations within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Scoped write tools propose answers, clarifications, feedback and translation drafts as drafts only, and nothing publishes without a person; each write needs a write scope and passes the same authorisation as the web form; tests cover an unauthorised write and that drafts stay unpublished (SEC-E-02).
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T149.
 - [ ] T151 [MCP] Optional outbound client and SSRF protections (`MCP-005`)
-  - Deliver optional outbound client and ssrf protections within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** An optional outbound MCP client connects only to administrator-configured servers through OutboundHttpClient; remote tool output is untrusted and cannot cause a local write without an actor's explicit approval; tests cover a private-address refusal and an injection fixture (SEC-E-05).
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T150.
   - **Builds on:** 003/T160.
 - [ ] T152 [MCP] Conformance and compatibility tests (`MCP-006`)
-  - Deliver conformance and compatibility tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** A conformance suite for the pinned MCP version and a compatibility test with at least one public MCP client run in CI.
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T150, T151.
 - [ ] T099 [ADMIN] Extension API AI MCP settings integration (`ADMIN-007`)
-  - Deliver extension api ai mcp settings integration within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** The admin area gains settings pages for extensions, API tokens, AI providers and MCP access that reuse the existing authorisation, step-up and SecretBox rules; tokens are shown once and stored hashed; tests cover permissions, one-time display and revocation.
   - **Allowed paths:** `app/Modules/Admin/`, `resources/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/HARDENING.md`
   - **Needs:** T146, T152.

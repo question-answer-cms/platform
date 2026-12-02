@@ -2,86 +2,86 @@
 # v0.4 — Extension SDK, Language Packs & REST API — Tasks
 
 - [ ] T112 [EXT] Manifest and discovery (`EXT-001`)
-  - Deliver manifest and discovery within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** extension.json manifests are validated against a JSON schema into ExtensionManifest at install time only; the installer finds extensions in extensions/, never a request; invalid, duplicate or incompatible manifests are refused with a reason; tests cover each refusal.
   - **Allowed paths:** `app/Modules/Extensions/`, `extensions/`, `tests/`
   - **References:** `docs/EXTENSIONS.md`, `docs/FRAMEWORK_PERFORMANCE.md`
   - **Builds on:** 002/T026, 003/T053, 001/T011.
 - [ ] T113 [EXT] Lifecycle and dependencies (`EXT-002`)
-  - Deliver lifecycle and dependencies within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Install, activate, deactivate, update and uninstall are administrator-only, step-up actions with dependency and version-constraint checks, and each recompiles the artifacts atomically; a failed activation leaves the previous build serving; tests cover each transition and a dependency cycle.
   - **Allowed paths:** `app/Modules/Extensions/`, `extensions/`, `tests/`
   - **References:** `docs/EXTENSIONS.md`, `docs/FRAMEWORK_PERFORMANCE.md`
   - **Needs:** T112.
 - [ ] T114 [EXT] Hooks routes and services (`EXT-003`)
-  - Deliver hooks routes and services within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Extensions register services, routes and PSR-14 listeners through ModuleInterface; an extension route cannot shadow a core route; an extension may decorate a contract but may replace a security primitive (Authorizer, Escaper, OutboundHttpClient, SecretBox) only after explicit administrator confirmation; tests cover shadowing and decoration.
   - **Allowed paths:** `app/Modules/Extensions/`, `extensions/`, `tests/`
   - **References:** `docs/EXTENSIONS.md`, `docs/FRAMEWORK_PERFORMANCE.md`
   - **Needs:** T113.
 - [ ] T115 [EXT] Admin navigation and template slots (`EXT-004`)
-  - Deliver admin navigation and template slots within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Extensions add admin navigation entries and template slot content declared in their manifest; slot output is escaped or SafeHtml; tests cover ordering by priority and escaping.
   - **Allowed paths:** `app/Modules/Extensions/`, `extensions/`, `tests/`
   - **References:** `docs/EXTENSIONS.md`, `docs/FRAMEWORK_PERFORMANCE.md`
   - **Needs:** T114.
   - **Builds on:** 004/T093.
 - [ ] T116 [EXT] Migrations and compatibility (`EXT-005`)
-  - Deliver migrations and compatibility within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Extension migrations run through the migration engine namespaced by extension ID and are kept or rolled back on uninstall as the manifest declares; core and PHP constraints are checked before install; tests cover an incompatible extension and uninstall.
   - **Allowed paths:** `app/Modules/Extensions/`, `extensions/`, `tests/`
   - **References:** `docs/EXTENSIONS.md`, `docs/FRAMEWORK_PERFORMANCE.md`
   - **Needs:** T113.
 - [ ] T117 [EXT] Package integrity and safe mode (`EXT-006`)
-  - Deliver package integrity and safe mode within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Extension archives are checked against a detached Ed25519 signature from a trusted key before extraction (an unsigned package needs an explicit, audited administrator override); traversal entries are refused; config/safe_mode.lock boots without extensions; tests cover a bad signature, traversal and safe mode.
   - **Allowed paths:** `app/Modules/Extensions/`, `extensions/`, `tests/`
   - **References:** `docs/EXTENSIONS.md`, `docs/FRAMEWORK_PERFORMANCE.md`
   - **Needs:** T113.
 - [ ] T118 [EXT] SDK and sample extension (`EXT-007`)
-  - Deliver sdk and sample extension within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** An SDK guide and a sample extension (a route, a listener, a template slot, a migration and a translated string) install, activate and uninstall cleanly in CI, and the sample passes the extension cost gate.
   - **Allowed paths:** `app/Modules/Extensions/`, `extensions/`, `tests/`
   - **References:** `docs/EXTENSIONS.md`, `docs/FRAMEWORK_PERFORMANCE.md`
   - **Needs:** T114, T115, T116, T117.
 - [ ] T119 [API] OpenAPI and versioned routes (`API-001`)
-  - Deliver openapi and versioned routes within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** /api/v1 routes for questions, answers, clarifications, topics and search are described by a committed OpenAPI 3.1 document; responses are JSON with stable IDs; CI validates the document and a test fails when it drifts from the routes.
   - **Allowed paths:** `app/Modules/Api/`, `docs/api/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Builds on:** 003/T062, 003/T055, 002/T021.
 - [ ] T120 [API] Scopes and error responses (`API-002`)
-  - Deliver scopes and error responses within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** API tokens carry scopes and an expiry and are stored hashed; every endpoint declares its required scope and still runs object-level authorisation; errors are RFC 9457 problem documents; tests cover a missing scope, an expired token, a revoked token and a broad scope on a foreign object.
   - **Allowed paths:** `app/Modules/Api/`, `docs/api/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Needs:** T119.
 - [ ] T121 [API] Pagination and filters (`API-003`)
-  - Deliver pagination and filters within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** List endpoints use opaque cursor pagination with a bounded page size and documented filters; an invalid cursor returns 400; tests cover stable pages while content is added and the bounds.
   - **Allowed paths:** `app/Modules/Api/`, `docs/api/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Needs:** T119.
 - [ ] T122 [API] Mutation idempotency (`API-004`)
-  - Deliver mutation idempotency within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** POST and PATCH accept an Idempotency-Key: a retry with the same key and body returns the original response and a different body returns 422; keys expire after 24 hours; tests cover replay and conflict.
   - **Allowed paths:** `app/Modules/Api/`, `docs/api/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Needs:** T121.
 - [ ] T123 [API] Signed webhooks (`API-005`)
-  - Deliver signed webhooks within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Administrators register webhooks for publish, answer and moderation events; deliveries are queued jobs signed with HMAC-SHA256 over a timestamp and the body and sent through OutboundHttpClient, with retries; secrets are stored through SecretBox; tests cover the signature, the replay window, a private-address target and retries.
   - **Allowed paths:** `app/Modules/Api/`, `docs/api/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Needs:** T120.
   - **Builds on:** 002/T028, 003/T076, 003/T160.
 - [ ] T124 [API] Contract tests and documentation (`API-006`)
-  - Deliver contract tests and documentation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Contract tests call every OpenAPI operation, including the authentication failures; the API documentation is generated from the OpenAPI document; a breaking change to v1 fails CI.
   - **Allowed paths:** `app/Modules/Api/`, `docs/api/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Needs:** T121, T122, T123.
 - [ ] T125 [I18N] Locale negotiation for REST (`I18N-009`)
-  - Read endpoints accept an explicit locale and otherwise negotiate the header; responses disclose resolved locale and fallback with Content-Language; write endpoints reject a missing locale as a validation error.
+  - **Done when:** REST read endpoints accept an explicit locale and otherwise negotiate Accept-Language; responses disclose the resolved locale and any fallback with Content-Language; write endpoints reject a missing locale as a validation error; MCP locale handling is part of MCP-002.
   - **Allowed paths:** `app/Modules/Api/`, `docs/`, `tests/`
   - **References:** `docs/I18N.md`, `docs/adr/0001-localization.md`
   - **Needs:** T119.
   - **Builds on:** 002/T046.
 - [ ] T126 [I18N] Language pack extension type (`I18N-010`)
-  - Language packs install through the existing lifecycle as data only with no entrypoint; manifests declare locale and domains; conflicting keys resolve by declared precedence and uninstall leaves no orphan keys.
+  - **Done when:** Language packs install through the existing lifecycle as data only with no entrypoint; manifests declare locale and domains; conflicting keys resolve by declared precedence and uninstall leaves no orphan keys.
   - **Allowed paths:** `app/Modules/Extensions/`, `extensions/`, `tests/`
   - **References:** `docs/I18N.md`, `docs/adr/0001-localization.md`
   - **Needs:** T112.
   - **Builds on:** 002/T047.
 - [ ] T127 [PERF] Extension cost model and compiled artifacts (`PERF-008`)
-  - Extension routes services hooks and templates compile into the deploy artifacts; listeners are lazy; the extension cost budget gate fails CI when an extension exceeds query or render budgets.
+  - **Done when:** Extension routes services hooks and templates compile into the deploy artifacts; listeners are lazy; the extension cost budget gate fails CI when an extension exceeds query or render budgets.
   - **Allowed paths:** `app/Modules/Extensions/`, `tests/`, `docs/`
   - **References:** `docs/FRAMEWORK_PERFORMANCE.md`, `docs/PERFORMANCE.md`, `docs/adr/0003-performance-architecture.md`
   - **Needs:** T113.

@@ -2,38 +2,38 @@
 # v1.0 — Integration, Audits & Signed Release — Tasks
 
 - [ ] T153 [REL] Integration and cross-database tests (`REL-001`)
-  - Deliver integration and cross-database tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** The full suite runs on MySQL 8.4 and MariaDB 10.11 and on the reference shared-host profile, including an end-to-end scenario from installation through publishing to an update; any failure blocks the release.
   - **Allowed paths:** `tests/`, `docs/`, `.github/`
   - **References:** `docs/TESTING.md`, `docs/PERFORMANCE.md`, `docs/HARDENING.md`
   - **Builds on:** 004/T092, 007/T099, 005/T118, 005/T124, 006/T133, 006/T140, 007/T146, 007/T152, 004/T084, 004/T038, 002/T045, 003/T071, 003/T059.
 - [ ] T154 [REL] Security and accessibility audit (`REL-002`)
-  - Deliver security and accessibility audit within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** A security review against SECURITY_REQUIREMENTS.md (every SEC id evidenced by a named negative test) and a WCAG 2.2 AA audit (axe plus manual keyboard and screen-reader checks) are recorded, with no open high or critical finding.
   - **Allowed paths:** `tests/`, `docs/`, `.github/`
   - **References:** `docs/TESTING.md`, `docs/PERFORMANCE.md`, `docs/HARDENING.md`
   - **Needs:** T153.
 - [ ] T155 [REL] Shared hosting and Lighthouse benchmarks (`REL-003`)
-  - Deliver shared hosting and lighthouse benchmarks within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Benchmarks on at least one real shared host and on the reference environment are recorded with their environment details against the PERFORMANCE.md budgets, with Lighthouse reports for the feed, question, search and topic pages; misses are listed with reasons.
   - **Allowed paths:** `tests/`, `docs/`, `.github/`
   - **References:** `docs/TESTING.md`, `docs/PERFORMANCE.md`, `docs/HARDENING.md`
   - **Needs:** T153.
 - [ ] T156 [REL] Alpha beta feedback and regression fixes (`REL-004`)
-  - Deliver alpha beta feedback and regression fixes within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Alpha and beta builds reach testers, feedback is triaged into issues, and each regression found has a test plus a fix or a waiver with an owner and an expiry.
   - **Allowed paths:** `tests/`, `docs/`, `.github/`
   - **References:** `docs/TESTING.md`, `docs/PERFORMANCE.md`, `docs/HARDENING.md`
   - **Needs:** T154, T155.
 - [ ] T157 [REL] Signed release SBOM and recovery evidence (`REL-005`)
-  - Deliver signed release sbom and recovery evidence within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** The v1.0 ZIP is signed and ships with an SBOM and checksums, the release notes name irreversible migrations, and a restore from backup is demonstrated on the reference host.
   - **Allowed paths:** `tests/`, `docs/`, `.github/`
   - **References:** `docs/TESTING.md`, `docs/PERFORMANCE.md`, `docs/HARDENING.md`
   - **Needs:** T156.
 - [ ] T158 [I18N] Pseudo-localization and completeness gate (`I18N-011`)
-  - CI renders every default message under pseudo-localization at 40% width expansion; default-locale completeness is enforced at 100%; RTL snapshots and hreflang reciprocity run automatically.
+  - **Done when:** CI renders every default message under pseudo-localization at 40% width expansion; default-locale completeness is enforced at 100%; RTL snapshots and hreflang reciprocity run automatically.
   - **Allowed paths:** `.github/`, `resources/lang/`, `tools/`, `tests/`
   - **References:** `docs/I18N.md`, `docs/adr/0001-localization.md`
   - **Needs:** T153.
   - **Builds on:** 004/T100.
 - [ ] T159 [SEO] SEO regression and structured-data validation suite (`SEO-009`)
-  - CI validates sitemaps against the XSD and feeds against RFC 4287; JSON-LD shape and visible-content checks run per page type; OG and Markdown snapshots are asserted; leakage tests prove drafts and private content never reach an artifact.
+  - **Done when:** CI validates sitemaps against the XSD and feeds against RFC 4287; JSON-LD shape and visible-content checks run per page type; OG and Markdown snapshots are asserted; leakage tests prove drafts and private content never reach an artifact.
   - **Allowed paths:** `tests/`, `tools/`, `.github/`
   - **References:** `docs/SEO.md`, `docs/adr/0002-seo-and-agent-representations.md`
   - **Needs:** T153.

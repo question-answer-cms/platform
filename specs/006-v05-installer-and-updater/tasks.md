@@ -2,69 +2,69 @@
 # v0.5 — Browser Installer & Signed Atomic Updater — Tasks
 
 - [ ] T128 [INS] Hosting feasibility and private paths (`INS-001`)
-  - Deliver hosting feasibility and private paths within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** A preflight page and bin/qa doctor check PHP version, required and optional extensions, memory, writable private storage, and whether storage/, config/ and .env answer over HTTP (by a request to itself); installation stops while a private path is public and says how to fix it; tests cover each failing check.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/HARDENING.md`
   - **Builds on:** 001/T005, 002/T030, 003/T051.
 - [ ] T129 [INS] Browser setup and ownership proof (`INS-002`)
-  - Deliver browser setup and ownership proof within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** The browser installer runs only after the owner proves control of the files: it writes a one-time setup token into storage/ that must be entered, expires it after a short time and after use, and locks out other visitors once a session starts; tests cover a missing, wrong, expired and reused token and a second visitor racing the owner.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/HARDENING.md`
   - **Needs:** T128.
 - [ ] T130 [INS] Database and admin creation (`INS-003`)
-  - Deliver database and admin creation within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** The installer tests the database connection, runs migrations, creates the first administrator under the password policy with an MFA prompt, generates the app key and writes configuration with 0600 permissions; a failure leaves a state the installer can resume; tests cover bad credentials and resuming.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/HARDENING.md`
   - **Needs:** T129.
 - [ ] T131 [INS] Subdirectory and rewrite fallback (`INS-004`)
-  - Deliver subdirectory and rewrite fallback within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** The application runs from a subdirectory and without URL rewriting (an index.php fallback) with correct canonical URLs, cookie paths and asset URLs; tests cover both modes.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/HARDENING.md`
   - **Needs:** T128.
 - [ ] T132 [INS] Lock and health checks (`INS-005`)
-  - Deliver lock and health checks within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** After installation a lock makes the installer routes return 404, and a health endpoint reports status without disclosing versions to anonymous callers; tests cover the lock and the health output.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/HARDENING.md`
   - **Needs:** T131.
 - [ ] T133 [INS] Release ZIP and hosting tests (`INS-006`)
-  - Deliver release zip and hosting tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** CI builds a release ZIP with production dependencies, compiled artifacts and a classmap-authoritative autoloader, without tests, tools or development files, plus a SHA-256 checksum and a signature; installing from the ZIP passes on the reference host profile in CI.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/HARDENING.md`
   - **Needs:** T131, T132.
   - **Builds on:** 002/T048.
 - [ ] T134 [UPD] Signed metadata and trusted keys (`UPD-001`)
-  - Deliver signed metadata and trusted keys within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Release metadata (version, minimum versions, SHA-256, size, expiry) is signed with Ed25519; the updater pins trusted public keys, supports a documented key rotation, and refuses an unknown key, a bad signature and expired metadata; tests cover each refusal (SEC-G-01).
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Builds on:** 002/T017, 003/T053.
 - [ ] T135 [UPD] Archive validation and staging (`UPD-002`)
-  - Deliver archive validation and staging within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Downloads are size-bounded and hash-checked against the signed metadata, then extracted entry by entry into a staging directory, refusing .., absolute paths, symlinks and hard links; an older version is refused; a traversal fixture suite passes (SEC-G-02, SEC-G-03).
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Needs:** T134.
 - [ ] T136 [UPD] Backup and restore (`UPD-003`)
-  - Deliver backup and restore within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Before an update the application makes a verified backup of the database and the files it will change into private storage, in bounded resumable steps, and a restore command brings it back; tests restore a backup and compare checksums.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Builds on:** 002/T030.
 - [ ] T137 [UPD] Maintenance lock and journal (`UPD-004`)
-  - Deliver maintenance lock and journal within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** A maintenance lock and a journal record each update step so an interrupted update resumes or rolls back, and only one update runs at a time; tests stop the process after each step and resume.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Needs:** T136.
 - [ ] T138 [UPD] Resumable migration and recovery (`UPD-005`)
-  - Deliver resumable migration and recovery within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Migrations run in bounded batches across requests under the journal; a failed migration restores the backup and reports clearly; tests cover a failing migration and the recovery.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Needs:** T136, T137.
 - [ ] T139 [UPD] Admin UI and manual fallback (`UPD-006`)
-  - Deliver admin ui and manual fallback within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** Administrators see available updates, release notes and preflight results and start an update after step-up re-authentication; a manual upload of a signed ZIP is the fallback; the documented recovery steps work without the admin UI; tests cover authorisation and the manual path.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Needs:** T138.
   - **Builds on:** 004/T093.
 - [ ] T140 [UPD] Interrupted update and rotation tests (`UPD-007`)
-  - Deliver interrupted update and rotation tests within approved contracts; add positive and failure tests; document public interfaces and report actual test results and security/performance/hosting impact.
+  - **Done when:** An end-to-end suite runs interrupted updates, a signing-key rotation, a downgrade attempt and a full disk on the reference host profile and recovers every time.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Needs:** T139.
