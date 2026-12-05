@@ -138,4 +138,4 @@ Report vulnerabilities privately through [SECURITY.md](SECURITY.md) — never in
 
 ## License
 
-Apache-2.0 is the proposed project license; confirm before accepting contributions. See [LICENSE](LICENSE).
+QuestionAnswer is licensed under the **Apache License 2.0 (`Apache-2.0`)**. See [LICENSE](LICENSE). Contributions require DCO 1.1 sign-off as described in [CONTRIBUTING.md](CONTRIBUTING.md).
