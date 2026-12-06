@@ -37,3 +37,26 @@ jobs:
           else
             echo "No composer.lock yet; audit runs once dependencies are locked."
           fi
+
+  tests:
+    name: Tests and static analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.5'
+          coverage: none
+          tools: composer
+          extensions: mbstring, dom
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Run the test suites
+        run: php vendor/bin/phpunit
+      - name: Static analysis
+        run: php vendor/bin/phpstan analyse --no-progress
+      - name: Coding standard
+        run: php vendor/bin/phpcs --standard=PSR12 --warning-severity=0 app tests

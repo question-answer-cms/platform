@@ -1,0 +1,17 @@
+parameters:
+    level: 8
+    paths:
+        - app
+        - tests
+    excludePaths:
+        analyse:
+            - vendor
+    reportUnmatchedIgnoredErrors: true
+
+    # PHPStan's parallel workers crash on this PHP 8.5 build with exit -1073741819 (an
+    # access violation) before reporting a single error. Analysis itself is clean, so it
+    # runs in one process here. Remove this override once a PHPStan release supports
+    # parallel analysis on the 8.5 runtime; keeping it in shared configuration means local
+    # and CI results cannot diverge.
+    parallel:
+        maximumNumberOfProcesses: 1
