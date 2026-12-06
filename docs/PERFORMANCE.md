@@ -1,9 +1,37 @@
 # Performance budgets
-Proposed reference targets: Lighthouse 100 performance/accessibility/best practices/SEO for default public feed, detail, search and category pages. Not guaranteed across hosts, content or extensions. LCP ≤1.5s, INP ≤100ms (field measurements when available), CLS ≤0.02, TBT ≤50ms; compressed initial JS ≤30KB, CSS ≤20KB, default text page ≤100KB, no mandatory third-party requests. On a real shared host the acceptance budget is wall time at p95: cached ≤ 20 ms and uncached ≤ 150 ms of PHP processing. The tighter CPU figures in the stage table below are reference-environment targets used to find regressions, not promises about any host. Record PHP/database versions, dataset, hardware, network, cache state and multiple runs. Measure regression against baseline; no fabricated scores. Private responses must never enter shared caches. Use lazy images, explicit dimensions, asset hashes, system fonts, minimal JS and query budgets. Test actual shared hosting separately.
+
+Proposed reference targets: Lighthouse 100 performance/accessibility/best practices/SEO for the default public feed, detail, search and category pages. Not guaranteed across hosts, content or extensions. LCP ≤ 1.5 s, INP ≤ 100 ms (field measurements when available), CLS ≤ 0.02, TBT ≤ 50 ms. Compressed initial JS ≤ 30 KB, CSS ≤ 20 KB, a default text page ≤ 100 KB, and no mandatory third-party request. Private responses never enter a shared cache. Use lazy images, explicit dimensions, asset hashes, system fonts, minimal JS and declared query budgets.
+
+**This page owns every budget number.** [Framework performance](FRAMEWORK_PERFORMANCE.md) explains the mechanisms that meet them and must not state a different set.
+
+## The budget contract
+
+Two different numbers, deliberately kept apart. One catches regressions early; the other is the promise to a real host.
+
+| Budget | Cached hit | Uncached text page | What it governs |
+| --- | --- | --- | --- |
+| **Reference CPU** | ≤ 1.5 ms | ≤ 20 ms | Regression detection in the benchmark harness, measured on the reference environment below. It says nothing about any particular host. |
+| **Shared-host wall time, p95** | ≤ 20 ms | ≤ 150 ms | Acceptance on the shared-hosting baseline: PHP processing time for the request, excluding network and browser. |
+
+A change that keeps reference CPU inside budget while pushing a real host past its wall-time budget is still a regression. The harness is the proxy; the wall-time budget is the commitment. Report both, labelled, or report neither.
+
+## Reference environment
+
+CPU targets mean nothing without the machine that produced them. `PERF-006` fixes the harness to this environment and commits each result beside the settings that produced it:
+
+- **CPU:** 2 vCPU, x86-64, no dedicated core, no frequency pinning.
+- **Memory:** 2 GB available to PHP.
+- **PHP:** 8.5 with OPcache on, `opcache.validate_timestamps=0`, `opcache.memory_consumption=256`, `opcache.max_accelerated_files=20000`, `opcache.interned_strings_buffer=32`, JIT off. No preloading.
+- **Database:** MySQL 8.4 LTS on the same host, InnoDB, warm buffer pool.
+- **Storage and cache:** local SSD-backed filesystem, file cache only. No APCu, no Redis, no CDN.
+- **Dataset:** 10,000 published documents, one locale, one theme, anonymous `GET`, warm page cache for the cached column.
+- **Method:** 20 discarded warm-up requests, then 200 measured requests; report p50/p95/p99, never a single average.
+
+This is the environment the project measures on. It is not a claim about anyone's shared host, and results are never compared across machines: when the environment changes, the baselines are re-recorded.
 
 ## Stage budgets
 
-The total is a contract; the stages are how it is met and how a regression is located.
+The total is a contract; the stages are how it is met and how a regression is located. These are **reference CPU** numbers — the first row of the contract above — not wall-time promises.
 
 | Stage | Cached hit | Uncached text page |
 | --- | --- | --- |
@@ -16,7 +44,7 @@ The total is a contract; the stages are how it is met and how a regression is lo
 | Serialize + headers | ≤ 0.5 ms | ≤ 1 ms |
 | **Total CPU** | **≤ 1.5 ms** | **≤ 20 ms** |
 
-Memory ≤ 8 MB per request and zero queries on a cached path. Targets apply to the documented reference environment and are reported as p50/p95/p99, never as a single average. See [framework performance](FRAMEWORK_PERFORMANCE.md) for the mechanisms and [ADR 0003](adr/0003-performance-architecture.md) for the decisions.
+Memory ≤ 8 MB per request, and zero queries on a cached path. Targets apply to the reference environment and are reported as p50/p95/p99, never as a single average. See [framework performance](FRAMEWORK_PERFORMANCE.md) for the mechanisms and [ADR 0003](adr/0003-performance-architecture.md) for the decisions.
 
 ## Measurement
 

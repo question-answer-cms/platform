@@ -17,7 +17,9 @@ A cached page should never reach PHP, and an uncached one should be dominated by
 | Serialize + headers | ≤ 0.5 ms | ≤ 1 ms | Streamed output, small head |
 | **Total CPU** | **≤ 1.5 ms** | **≤ 20 ms** | Wall time depends on host and DB |
 
-These are targets for a documented reference environment, not guarantees (see [PERFORMANCE](PERFORMANCE.md)). Measure p50/p95/p99; a single average hides the regressions that matter.
+These stage numbers are **reference CPU** targets measured on the environment documented in [PERFORMANCE](PERFORMANCE.md#reference-environment). That page owns every budget; this one explains the mechanisms that meet them and must not disagree with it.
+
+They are also not the promise to a real host. Acceptance on the shared-hosting baseline is **wall time at p95: ≤ 20 ms cached and ≤ 150 ms uncached** of PHP processing. Keep the two apart: a change that passes the reference-CPU budget while pushing a shared host past its wall-time budget is still a regression. Measure p50/p95/p99; a single average hides the regressions that matter.
 
 ## Ten rules the core follows
 
