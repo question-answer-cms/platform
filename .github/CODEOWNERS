@@ -1,15 +1,43 @@
-# CODEOWNERS — review routing. Enforcement requires branch protection with
-# "Require review from Code Owners" enabled (see docs/GITHUB_SETUP.md).
-# Replace the placeholder owner with maintainer accounts as the team grows.
+# CODEOWNERS — review routing for QuestionAnswer.
+#
+# This file is the authoritative record of who reviews what. Keep it in step
+# with GOVERNANCE.md: appointing or removing a maintainer changes both files in
+# the same pull request.
+#
+# Enforcement requires branch protection with "Require review from Code Owners"
+# enabled — see docs/GITHUB_SETUP.md. GitHub never counts an author's own
+# approval, so the "no self-approval" rule holds here too.
+#
+# The last matching pattern wins, so general rules come first and the most
+# specific surfaces come last.
 
-*                            @recklessfx0
+# Everything not listed below: the maintainers.
+*                                @softzer0 @recklessfx0
 
-# Security-relevant surfaces: never self-approved, always reviewed.
-/.github/                    @recklessfx0
-/SECURITY.md                 @recklessfx0
-/docs/THREAT_MODEL.md        @recklessfx0
-/docs/HARDENING.md           @recklessfx0
-/docs/SECURITY_REQUIREMENTS.md @recklessfx0
-/tools/                      @recklessfx0
-/composer.json               @recklessfx0
-/LICENSE                     @recklessfx0
+# --- Documentation and governance -------------------------------------------
+/docs/                           @softzer0 @recklessfx0
+/GOVERNANCE.md                   @softzer0 @recklessfx0
+/CONTRIBUTING.md                 @softzer0 @recklessfx0
+/AGENTS.md                       @softzer0 @recklessfx0
+/CLAUDE.md                       @softzer0 @recklessfx0
+/README.md                       @softzer0 @recklessfx0
+
+# --- Public framework contracts ---------------------------------------------
+# app/Contracts/ is the project's published surface. A change there alters what
+# Core, Modules and Extensions may depend on, so it needs the architecture
+# authority rather than only the author.
+/app/Contracts/                  @softzer0 @recklessfx0
+/docs/adr/                       @softzer0 @recklessfx0
+
+# --- Security, CI and release surfaces --------------------------------------
+# These paths stay human-reviewed and are never self-approved (SEC-H-03).
+/.github/                        @softzer0 @recklessfx0
+/SECURITY.md                     @softzer0 @recklessfx0
+/docs/SECURITY_REQUIREMENTS.md   @softzer0 @recklessfx0
+/docs/THREAT_MODEL.md            @softzer0 @recklessfx0
+/docs/HARDENING.md               @softzer0 @recklessfx0
+/tools/                          @softzer0 @recklessfx0
+
+# Release and license decisions belong to the founder (see GOVERNANCE.md).
+/LICENSE                         @softzer0
+/composer.json                   @softzer0 @recklessfx0
