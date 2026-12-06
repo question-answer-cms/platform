@@ -20,6 +20,7 @@ STRICT_RE = re.compile(r'declare\s*\(\s*strict_types\s*=\s*1\s*\)\s*;')
 NAMESPACE_RE = re.compile(r'^\s*namespace\s+([A-Za-z0-9_\\]+)\s*;', re.MULTILINE)
 USE_RE = re.compile(r'^\s*use\s+(?:function\s+|const\s+)?\\?([A-Za-z0-9_\\]+)', re.MULTILINE)
 FQCN_RE = re.compile(r'(?<![A-Za-z0-9_\\])\\([A-Za-z_][A-Za-z0-9_]*(?:\\[A-Za-z_][A-Za-z0-9_]*)+)')
+STRING_LITERAL_RE = re.compile(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"", re.DOTALL)
 BLOCK_COMMENT_RE = re.compile(r'/\*.*?\*/', re.DOTALL)
 LINE_COMMENT_RE = re.compile(r'(^|[^:])//[^\n]*', re.MULTILINE)
 
@@ -35,10 +36,11 @@ def strip_comments(source: str) -> str:
 
 
 def collect_references(code: str) -> list[str]:
+    without_strings = STRING_LITERAL_RE.sub('', code)
     refs: list[str] = []
-    for match in USE_RE.finditer(code):
+    for match in USE_RE.finditer(without_strings):
         refs.append(match.group(1).lstrip('\\'))
-    for match in FQCN_RE.finditer(code):
+    for match in FQCN_RE.finditer(without_strings):
         refs.append(match.group(1).lstrip('\\'))
     return refs
 
@@ -139,6 +141,8 @@ SOURCE_SELF_TEST_CASES: list[tuple[str, tuple[str, ...], str, bool]] = [
      '<?php declare(strict_types=1); $log = new \\Monolog\\Logger("app");', True),
     ('Inline Psr FQCN and global built-in stay clean', ('app', 'Core', 'Sample.php'),
      '<?php declare(strict_types=1); $now = new \\DateTimeImmutable(); $c = \\Psr\\Log\\LogLevel::INFO;', False),
+    ('String literal escape sequences do not false-positive as FQCNs', ('app', 'Contracts', 'Sample.php'),
+     '<?php declare(strict_types=1); $a = "\\r\\n\\x00"; $b = "/[\\x00-\\x1F\\x7F]/";', False),
 ]
 
 
