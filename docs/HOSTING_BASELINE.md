@@ -97,9 +97,9 @@ The browser installer runs exactly these checks and reports each as pass, warn o
 
 Optional extensions are deliberately **not** declared as Composer requirements: they must degrade, not block, and a Composer requirement would turn an optional capability into an install failure.
 
-## HOST-001 verification slots (pending #12)
+## HOST-001 verification status
 
-`HOST-001` (#12) cannot run until this baseline exists, and the baseline must not claim measurements it does not have. These are the exact slots `#12` fills; when it does, this table becomes the evidence and any value that fails a floor above reopens the decision here.
+`HOST-001` (#12) has now run against two reproducible container stacks; the measured values, the blockers and the remaining gaps are in [HOST-001 results](HOST-001-SHARED-HOSTING.md). This table stays as the index of what is proven and what a real panel host must still confirm.
 
 | Slot | Measurement | Method | Provenance |
 | --- | --- | --- | --- |
@@ -114,7 +114,9 @@ Optional extensions are deliberately **not** declared as Composer requirements: 
 | V9 | Ceiling for `memory_limit` and `max_execution_time` an operator can raise to | panel inspection | One host |
 | V10 | Whether an outbound connection on 465/587 is permitted, for SMTP | connection attempt | Two hosts |
 
-Recommended hosts for `#12`, per its own description: a cPanel/LiteSpeed stack and a Plesk/Apache/PHP-FPM stack. No slot may be filled with a number from a development machine.
+**Measured:** V1, V3, V4, V5 (negative case only), V6, V7, V8, and V10 from the measurement network rather than a host. **Open:** V2 and V9 are panel settings a container cannot impose; V5's positive case needs PHP-FPM or LiteSpeed, which neither stack provides. The remaining work is one cPanel and one Plesk installation — see [Still unmeasured](HOST-001-SHARED-HOSTING.md#still-unmeasured).
+
+Three of these results changed the emphasis of the baseline above rather than its content: `pdo_mysql` is genuinely absent from an unconfigured host, so the preflight failure is the common case; the finish-request fallback is the default under mod_php rather than a rare path; and stock `opcache.max_accelerated_files` (10000) is half the recommended value, which is why the larger settings are documented as uplifts.
 
 ## Change control
 
