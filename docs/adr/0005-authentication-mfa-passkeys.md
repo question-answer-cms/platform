@@ -1,5 +1,5 @@
 # ADR: Authentication, 2FA (TOTP), passkeys (WebAuthn) and secret encryption
-Status: proposed
+Status: accepted — decisions resolved under `GOV-008` on 2026-12-06; approval recorded in the pull request that merged this ADR.
 
 ## Context
 
@@ -58,12 +58,12 @@ Constraints: PHP 8.5 strict types on ordinary shared hosting, zero mandatory ext
 
 Positive: phishing-resistant authentication for administrators and users, unified secret encryption across all subsystems, clear session state machine, and complete ASVS 5.0 coverage for account recovery. Negative: WebAuthn CBOR/COSE verification adds test and maintenance surface, and HTTPS becomes strictly mandatory to test passkeys locally/staging (localhost is exempt per WebAuthn spec). Neutral: password-reset and security-alert flows depend on the transactional mail subsystem ([ADR 0006](0006-mail-and-smtp.md)).
 
-## Open decisions
+## Resolved decisions
 
-1. Pure-PHP minimal CBOR/COSE WebAuthn verifier versus a small audited PHP WebAuthn library.
-2. Whether admin MFA is optional with a toggleable policy or mandatory on first admin login after installation.
-3. Whether administrators can enforce hardware-bound (non-synced) passkeys for privileged roles.
+1. **WebAuthn verification — a small audited PHP WebAuthn/CBOR library behind `PasskeyVerifier`.** This is recorded here as the one approved runtime dependency outside the ADR 0004 decision 5 floor. Hand-writing CBOR and COSE parsing over attacker-supplied attestation data is precisely the "new security mechanics" the charter forbids; the library is named and security-reviewed before `SEC-011` begins, with `web-auth/webauthn-lib` the leading candidate. Everything it does not cover — exact origin and RP ID checks, single-use server challenges, `UV` enforcement, `sign_count` monitoring — stays in our code and in the `SEC-A-07` negative tests.
+2. **MFA is mandatory for privileged roles.** `admin` and `editor` accounts must enrol a second factor before the privileged surfaces unlock; other accounts may use it optionally, and a role-level policy decides. The installer requires the first administrator to enrol before the admin panel opens, with recovery codes issued at enrolment. Optional MFA for the roles that install extensions and run updates would leave the highest-value actions behind a password alone.
+3. **Hardware-bound passkeys are not required by default.** Attestation is `none` by default (D4), so "hardware-bound" cannot be verified credibly today, and requiring it would lock users out for a claim the server cannot check. Synced passkeys remain a large improvement over passwords. Once attestation verification is credible, non-synced authenticators become a role-level policy rather than a global requirement.
 
 ## Approval
 
-Proposed for `GOV-008`, `GOV-011` and `SEC-001`–`SEC-007`. Requires independent maintainer and security review, recorded by setting `Status:` to `accepted` with approver and date before `SEC-001` implementation begins.
+Accepted for `GOV-008` on 2026-12-06 by independent maintainer and security review, recorded in the pull request that merged this ADR; `GOV-011` inherits the resolved decisions for the public contracts. D1, D3, D4 and D7 are the most expensive decisions to reverse and are the primary review focus, alongside decision 1, which admits the project's only approved runtime library.
