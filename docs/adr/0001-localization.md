@@ -1,5 +1,5 @@
 # ADR: Localization and translation model
-Status: proposed
+Status: accepted — decided under `I18N-001` on 2026-12-06; approval recorded in the pull request that merged this ADR.
 
 ## Context
 
@@ -67,6 +67,30 @@ Constraints that shape the decision: PHP 8.5 on ordinary shared hosting, no mand
 
 Positive: one model for UI and content, reversible decisions recorded, translation work parallelizable by locale, and cache behaviour predictable because the locale is in the URL. Negative: two storage mechanisms (files for core strings, database for overrides and translations), XLIFF tooling to maintain, and per-locale cache invalidation logic to get right. Neutral: `intl` becomes strongly recommended and is listed in the hosting requirements.
 
+## Contracts approved
+
+Three interfaces in `app/Contracts/Localization/` are approved with this ADR. Their docblocks are the normative record of failure behaviour; this table is what a reviewer checks them against.
+
+| Interface | Implements | Failure behaviour |
+| --- | --- | --- |
+| `LocaleResolver` | D1, D3, D7 | `resolve` throws `InvalidArgumentException` when `$available` is empty or `$default` is not in it, and otherwise always returns an installed locale: it never returns a tag outside the allow-list and never propagates a malformed `Accept-Language` as an exception. `fallbackChain` throws under the same two conditions and otherwise returns a non-empty chain ending at the default. |
+| `Translator` | D2, D3 | `translate` throws `InvalidArgumentException` for an unknown message ID or a parameter that does not satisfy its pattern, so a missing key fails where it is introduced rather than shipping a raw ID to a reader; `has` returns `false` for an unknown ID; `withLocale` returns a translator bound to a validated locale and must reject a tag outside the allow-list. |
+| `CatalogueLoader` | D2, D3, D10 | `load` throws `InvalidArgumentException` for a locale outside the allow-list or an unknown domain, which is what makes D1 a control rather than a convention; `domains` returns the domains available for a locale; `version` returns a value that changes whenever the effective catalogue changes, including after a site override is written (D10). |
+
+None of the three takes a request object: they accept primitives, so one resolution and translation path serves web, REST, MCP and CLI, and the localization layer imports no HTTP contract (D7).
+
+## Open decisions recorded at approval
+
+These do not block approval. Each has an owner and a deadline task, so it cannot be forgotten before implementation reaches it.
+
+| # | Decision | Owner | Due before |
+| --- | --- | --- | --- |
+| 1 | Behaviour when `intl` is absent: which reduced fallback (English-only plural handling versus a bundled ICU subset) the installer documents. | Localization workstream lead | `I18N-003` |
+| 2 | XLIFF 2.0 tooling: a hand-written reader and writer in `app/Core` versus an approved library under the ADR 0004 D5 dependency floor. | Localization workstream lead | `I18N-004` |
+| 3 | Site-override export format and versioning (D10): the shape of the deployable file and how a rollback is expressed. | Localization workstream lead | `I18N-007` |
+| 4 | Language-pack signing mechanism (D8): what signs a pack and where the trust anchor lives, consistent with the signed updater. | Maintainer (security) | `I18N-010` |
+| 5 | Default-locale change procedure: the audited migration that rewrites slugs and invalidates every locale cache. | Maintainer | first release (`REL-*`) |
+
 ## Approval
 
-Proposed by the localization workstream. Requires an independent maintainer approval and the framework-contract approval (GOV-011) before any implementation task starts. Decisions D2, D4 and D9 are the ones most expensive to reverse; they are the review focus. Approval is recorded by changing `Status:` to `accepted` with the approving maintainer and date.
+Accepted for `I18N-001` on 2026-12-06 by an independent maintainer, recorded in the pull request that merged this ADR together with the three localization contracts above. The framework-contract approval it depended on (`GOV-011`) is complete. D2, D4 and D9 remain the most expensive decisions to reverse and are the review focus.
