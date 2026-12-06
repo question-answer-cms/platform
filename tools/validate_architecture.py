@@ -1,4 +1,15 @@
-"""Validate PSR-4 namespaces, strict_types, and four-layer architecture boundaries (ADR 0004 D1)."""
+"""Validate PSR-4 namespaces, strict_types, four-layer boundaries and the dependency floor.
+
+Rules come from ADR 0004: D1 for the four unidirectional layers and D5 for the runtime
+dependency floor (PHP built-ins and approved PSR interfaces only). Both are enforced here
+because a rule that only exists in prose is not enforced at all.
+
+`--self-test` runs one deliberately broken sample per rule and one clean sample, so the
+rules are proven to fire rather than assumed to. It reads no files and is safe to run in CI
+before the real scan.
+
+Exit codes: 0 clean, 1 violations or a failed self-test.
+"""
 from pathlib import Path
 import re
 import sys
@@ -11,6 +22,11 @@ USE_RE = re.compile(r'^\s*use\s+(?:function\s+|const\s+)?\\?([A-Za-z0-9_\\]+)', 
 FQCN_RE = re.compile(r'\\(QuestionAnswer\\[A-Za-z0-9_\\]+)')
 BLOCK_COMMENT_RE = re.compile(r'/\*.*?\*/', re.DOTALL)
 LINE_COMMENT_RE = re.compile(r'(^|[^:])//[^\n]*', re.MULTILINE)
+
+# ADR 0004 D5: the only namespaces app/ and extensions/ may import by name.
+APPROVED_NAMESPACE_PREFIXES = ('QuestionAnswer\\', 'PSR\\')
+
+INTERNAL_LAYERS = ('QuestionAnswer\\Core', 'QuestionAnswer\\Modules', 'QuestionAnswer\\Extensions')
 
 
 def strip_comments(source: str) -> str:
@@ -27,7 +43,15 @@ def collect_references(code: str) -> list[str]:
     return refs
 
 
+def is_internal(reference: str) -> bool:
+    return any(
+        reference == internal or reference.startswith(internal + '\\')
+        for internal in INTERNAL_LAYERS
+    )
+
+
 def check_layer_rules(rel_parts: tuple[str, ...], refs: list[str]) -> list[str]:
+    """Return the ADR 0004 violations for one file's path parts and referenced namespaces."""
     violations: list[str] = []
     if len(rel_parts) < 2:
         return violations
@@ -36,23 +60,31 @@ def check_layer_rules(rel_parts: tuple[str, ...], refs: list[str]) -> list[str]:
     layer = rel_parts[1] if top == 'app' else top
 
     for ref in refs:
+        # A global name (no separator) is a PHP built-in class and always allowed.
+        if '\\' not in ref:
+            continue
+
         if not ref.startswith('QuestionAnswer\\'):
+            if not ref.startswith(APPROVED_NAMESPACE_PREFIXES):
+                violations.append(
+                    f'must not depend on {ref}: only QuestionAnswer\\ and PSR\\ namespaces are '
+                    f'approved (ADR 0004 D5)'
+                )
             continue
 
         if top == 'app' and layer == 'Contracts':
-            if ref.startswith(('QuestionAnswer\\Core\\', 'QuestionAnswer\\Core', 'QuestionAnswer\\Modules\\', 'QuestionAnswer\\Modules', 'QuestionAnswer\\Extensions\\', 'QuestionAnswer\\Extensions')):
-                if ref == 'QuestionAnswer\\Core' or ref.startswith('QuestionAnswer\\Core\\') or ref == 'QuestionAnswer\\Modules' or ref.startswith('QuestionAnswer\\Modules\\') or ref == 'QuestionAnswer\\Extensions' or ref.startswith('QuestionAnswer\\Extensions\\'):
-                    violations.append(f'Contracts must not depend on {ref}')
+            if is_internal(ref) and ref.startswith(('QuestionAnswer\\Core', 'QuestionAnswer\\Modules', 'QuestionAnswer\\Extensions')):
+                violations.append(f'Contracts must not depend on {ref}')
 
         elif top == 'app' and layer == 'Core':
-            if ref == 'QuestionAnswer\\Modules' or ref.startswith('QuestionAnswer\\Modules\\') or ref == 'QuestionAnswer\\Extensions' or ref.startswith('QuestionAnswer\\Extensions\\'):
+            if ref.startswith(('QuestionAnswer\\Modules', 'QuestionAnswer\\Extensions')):
                 violations.append(f'Core must not depend on {ref}')
 
         elif top == 'app' and layer == 'Modules':
             own_module = rel_parts[2] if len(rel_parts) >= 3 else ''
-            if ref == 'QuestionAnswer\\Core' or ref.startswith('QuestionAnswer\\Core\\'):
+            if ref.startswith(('QuestionAnswer\\Core',)):
                 violations.append(f'Module {own_module} must not depend on Core concrete class {ref}')
-            elif ref == 'QuestionAnswer\\Extensions' or ref.startswith('QuestionAnswer\\Extensions\\'):
+            elif ref.startswith(('QuestionAnswer\\Extensions',)):
                 violations.append(f'Module {own_module} must not depend on extension {ref}')
             elif ref.startswith('QuestionAnswer\\Modules\\'):
                 target_parts = ref.split('\\')
@@ -60,13 +92,66 @@ def check_layer_rules(rel_parts: tuple[str, ...], refs: list[str]) -> list[str]:
                     violations.append(f'Module {own_module} must not depend on sibling module {target_parts[2]} ({ref})')
 
         elif top == 'extensions':
-            if ref == 'QuestionAnswer\\Core' or ref.startswith('QuestionAnswer\\Core\\') or ref == 'QuestionAnswer\\Modules' or ref.startswith('QuestionAnswer\\Modules\\'):
+            if ref.startswith(('QuestionAnswer\\Core', 'QuestionAnswer\\Modules')):
                 violations.append(f'Extension must not depend on internal {ref}')
 
     return violations
 
 
+# One deliberately broken sample per rule, plus one clean sample. Every entry states
+# whether a violation is expected, so a rule that silently stops firing fails the test.
+SELF_TEST_CASES: list[tuple[str, tuple[str, ...], list[str], bool]] = [
+    ('Contracts importing Core', ('app', 'Contracts', 'Sample.php'),
+     ['QuestionAnswer\\Core\\Kernel'], True),
+    ('Contracts importing a module', ('app', 'Contracts', 'Sample.php'),
+     ['QuestionAnswer\\Modules\\Content\\ContentService'], True),
+    ('Core importing Modules', ('app', 'Core', 'Sample.php'),
+     ['QuestionAnswer\\Modules\\Questions\\Question'], True),
+    ('Core importing an extension', ('app', 'Core', 'Sample.php'),
+     ['QuestionAnswer\\Extensions\\Acme\\Widget'], True),
+    ('Module importing a Core concrete class', ('app', 'Modules', 'Questions', 'Sample.php'),
+     ['QuestionAnswer\\Core\\Container\\CompiledContainer'], True),
+    ('Module importing a sibling module', ('app', 'Modules', 'Questions', 'Sample.php'),
+     ['QuestionAnswer\\Modules\\Answers\\Answer'], True),
+    ('Extension importing internal code', ('extensions', 'acme', 'Sample.php'),
+     ['QuestionAnswer\\Modules\\Content\\ContentService'], True),
+    ('Vendor library outside the dependency floor', ('app', 'Core', 'Sample.php'),
+     ['Monolog\\Logger'], True),
+    ('Clean file using contracts, PSR interfaces and a built-in global',
+     ('app', 'Modules', 'Questions', 'Sample.php'),
+     ['QuestionAnswer\\Contracts\\Content\\ContentService', 'PSR\\Log\\LoggerInterface', 'DateTime'], False),
+    ('Clean Core file using contracts and a PSR interface only',
+     ('app', 'Core', 'Sample.php'),
+     ['QuestionAnswer\\Contracts\\Cache\\CacheStore', 'PSR\\Container\\ContainerInterface'], False),
+]
+
+
+def run_self_test() -> None:
+    failures: list[str] = []
+    for name, parts, refs, expect_violation in SELF_TEST_CASES:
+        violations = check_layer_rules(parts, refs)
+        if expect_violation and not violations:
+            failures.append(f'{name}: expected a violation, got none')
+        elif not expect_violation and violations:
+            failures.append(f'{name}: expected a clean result, got {violations}')
+
+    if failures:
+        for failure in failures:
+            print(f'ERROR: self-test {failure}', file=sys.stderr)
+        raise SystemExit(1)
+
+    print(f'Self-test passed: {len(SELF_TEST_CASES)} cases cover every layer rule and the dependency floor.')
+
+
 def main() -> None:
+    if '--self-test' in sys.argv[1:]:
+        unknown = [a for a in sys.argv[1:] if a != '--self-test']
+        if unknown:
+            print(f'ERROR: unknown argument(s): {", ".join(unknown)}', file=sys.stderr)
+            raise SystemExit(1)
+        run_self_test()
+        return
+
     errors: list[str] = []
     checked_php = 0
 
@@ -104,7 +189,7 @@ def main() -> None:
             print(f'ERROR: {err}', file=sys.stderr)
         raise SystemExit(1)
 
-    print(f'Validated {checked_php} PHP files; PSR-4 namespaces, strict_types and four-layer boundaries are clean.')
+    print(f'Validated {checked_php} PHP files; PSR-4 namespaces, strict_types, four-layer boundaries and the dependency floor are clean.')
 
 
 if __name__ == '__main__':
