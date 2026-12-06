@@ -4,6 +4,10 @@
   "type": "project",
   "license": "Apache-2.0",
   "require": {
+    "ext-mbstring": "*",
+    "ext-openssl": "*",
+    "ext-pdo_mysql": "*",
+    "ext-sodium": "*",
     "php": "~8.5.0"
   },
   "autoload": {
@@ -17,6 +21,9 @@
     }
   },
   "config": {
+    "platform": {
+      "php": "8.5.0"
+    },
     "sort-packages": true
   },
   "require-dev": {
