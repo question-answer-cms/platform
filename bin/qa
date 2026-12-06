@@ -1,0 +1,46 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Command-line entry point.
+ *
+ * Boots the same kernel as the front controller from the same compiled artifacts.
+ * When they are missing it fails with a message on STDERR and a non-zero status
+ * instead of rendering HTML, because a CLI caller parses neither.
+ *
+ * Unlike the front controller this channel may name the absolute artifact path:
+ * STDERR belongs to the operator, not to an anonymous visitor.
+ */
+
+use QuestionAnswer\Core\Bootstrap\CompiledArtifactMissing;
+use QuestionAnswer\Core\Bootstrap\Kernel;
+
+$root = dirname(__DIR__);
+
+$autoload = $root . '/vendor/autoload.php';
+
+if (!is_file($autoload)) {
+    fwrite(STDERR, "QuestionAnswer is not installed: the dependency autoloader is missing at vendor/autoload.php.\n");
+    fwrite(STDERR, "Run `composer install` in the project root, then retry.\n");
+
+    exit(1);
+}
+
+require $autoload;
+
+try {
+    $kernel = Kernel::fromCompiledArtifacts($root . '/storage/compiled');
+} catch (CompiledArtifactMissing $missing) {
+    fwrite(STDERR, 'QuestionAnswer is not installed: ' . $missing->getMessage() . "\n");
+    fwrite(STDERR, "Run the browser installer, or the build step for a source checkout, then retry.\n");
+
+    exit(1);
+}
+
+$kernel->boot();
+
+fwrite(STDOUT, "QuestionAnswer kernel booted from compiled configuration.\n");
+
+exit(0);
