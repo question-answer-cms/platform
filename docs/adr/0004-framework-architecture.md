@@ -1,5 +1,5 @@
 # ADR: Core framework architecture and module boundaries
-Status: proposed
+Status: accepted — decisions resolved under `GOV-004` on 2026-12-06; approval recorded in the pull request that merged this ADR.
 
 ## Context
 
@@ -29,7 +29,9 @@ Constraints: PHP 8.5 strict types on ordinary shared hosting, no mandatory Node/
 
 **D9 — Bounded opportunistic job execution.** Background work (sitemaps, feeds, IndexNow, cleanup, updates) queues in a database-backed `jobs` table and runs via optional cron or a strictly time-boxed, single-flight opportunistic runner on hosts without cron.
 
-**D10 — PSR interoperability baseline.** Adopt PSR-4 (autoloading), PSR-3 (logging), PSR-11 (container), PSR-14 (events), PSR-16 (cache base extended with tags/locks) and PSR-20 (clock). HTTP message contract choice (native PSR-7/15 vs. lean PHP 8.5 `readonly` types with an optional PSR-7 bridge) is recorded as an explicit open decision for `GOV-011`.
+**D10 — PSR interoperability baseline.** Adopt PSR-4 (autoloading), PSR-3 (logging), PSR-11 (container), PSR-14 (events), PSR-16 (cache base extended with tags/locks) and PSR-20 (clock) as **interfaces only**. HTTP messages are lean PHP 8.5 `readonly` types in `app/Contracts/Http` with an optional PSR-7 bridge (resolved decision 1). No PSR implementation package is a runtime dependency (resolved decision 5).
+
+**D11 — Single content (thread) module.** `Questions`, `Answers`, `Clarifications` and `Comments` are sub-namespaces of one `app/Modules/Content` module, not four modules that may not import each other (resolved decision 6). The four share one node table, one thread invariant and transactions that span them, so a module boundary between them would be fiction enforced by ceremony.
 
 ## Alternatives
 
@@ -63,17 +65,17 @@ Constraints: PHP 8.5 strict types on ordinary shared hosting, no mandatory Node/
 
 Positive: clear ownership for parallel `v0.1`–`v0.6` workstreams, enforceable framework/CMS separation, one authorization and projection spine across Web/REST/MCP, shared-hosting viability without sacrificing sub-20ms uncached budgets, and safe-mode recovery for extensions. Negative: upfront investment in `ArtifactCompiler` and architecture boundary tests, and stricter discipline when modules need cross-cutting data. Neutral: dev mode needs an ergonomic auto-recompile trigger so the compile step does not slow contributors down.
 
-## Open decisions for approval
+## Resolved decisions
 
-To be resolved when accepting this ADR under `GOV-004` and `GOV-011`:
+Each open decision is answered below with the constraint that settled it. `GOV-004` records these; `GOV-011` inherits them for the public contracts.
 
-1. **HTTP messages:** Minimal PSR-7/PSR-15 directly in `app/Contracts/Http` vs. lean PHP 8.5 `readonly` `Request`/`Response` with an optional PSR-7 bridge.
-2. **Template engine:** Restricted PHP template dialect with static checks vs. lightweight custom auto-escaping template compiler.
-3. **Document blocks:** Validated JSON block storage (+ plain-text search column) vs. strict CommonMark parsed to cached blocks on write.
-4. **Dev compilation:** Always run compiled artifacts (auto-recompiled in dev) vs. dynamic uncompiled container in dev.
-5. **Runtime dependencies:** PSR interface packages + PHP 8.5 built-ins only vs. allowing specific audited libraries (e.g., CommonMark or HTML sanitizer).
-6. **Content module granularity:** four content modules (`Questions`, `Answers`, `Clarifications`, `Comments`) that may not import each other vs. one content (thread) module with sub-namespaces. Engineering recommendation from the 2026-12-02 review: one module, because the four share one node table, one thread invariant and cross-type transactions.
+1. **HTTP messages — lean PHP 8.5 `readonly` `Request`/`Response` in `app/Contracts/Http`, with an optional PSR-7 bridge.** The hot path must not allocate mutable stream objects or run reflection, and D2 already compiles wiring ahead of time. A PSR-7 bridge is available for extensions that already speak PSR-7, so interoperability is preserved without paying its cost on every request; the bridge is the seam that keeps this decision reversible.
+2. **Template engine — restricted PHP template dialect with compile-time and static checks.** Templates compile to PHP that OPcache serves like any other artifact (D2), and output escaping is already explicit through `Escaper` and typed `SafeHtml` (D7). A bespoke auto-escaping template compiler would add a new parser and a new security surface to audit; the restricted dialect plus static rules that reject unescaped output outside the approved sinks reaches the same guarantee with less novel code.
+3. **Document blocks — validated JSON block schema plus a plain-text search column.** Blocks are the single authoritative representation; HTML, Markdown, JSON-LD, feeds, sitemaps and `llms.txt` are renderings of the same blocks (see [SEO](../SEO.md)). Markdown stays an *output* representation, not an input format, so no CommonMark parser sits on the write path and no second source of truth can drift. This follows from decision 5.
+4. **Development compilation — always execute compiled artifacts, with automatic recompilation in development.** Development and production then run the same container, route table, event map and templates, which removes the "works in development, breaks compiled" class of defect the charter's evidence rule exists to prevent. The cost is one ergonomic trigger: a file watcher or request-time staleness check in development only.
+5. **Runtime dependency floor — PHP 8.5 built-ins and PSR interface packages only.** Approved PSR interfaces (PSR-4, PSR-3, PSR-11, PSR-14, PSR-16, PSR-20) are contracts, not implementations. SQL, HTTP, templates, crypto and mail are written against `app/Contracts` or PHP built-ins (`PDO`, `sodium`, `password_hash`, `intl`, `XMLWriter`). This keeps the release ZIP small, keeps the audited surface small, and leaves the target host free of Composer. Any additional library requires an ADR amendment naming the library and its security review.
+6. **Content granularity — one content (thread) module with `Questions`, `Answers`, `Clarifications` and `Comments` as sub-namespaces** (D11). The four share one node table, one thread invariant (parent types, `root_id`, depth) and transactions that span them; splitting them into modules that may not import each other would force those invariants through `app/Contracts` or duplicate them. This follows the 2026-12-02 review recommendation.
 
 ## Approval
 
-Proposed for `GOV-004` (architecture and module boundaries) and `GOV-011` (public framework contracts). Requires independent maintainer approval, recorded by changing `Status:` to `accepted` with approver and date, and resolution of the six open decisions above before `CORE-001` begins. D1, D2 and D5 are the most expensive decisions to reverse and are the primary review focus.
+Accepted for `GOV-004` (architecture and module boundaries) on 2026-12-06 by the independent maintainer, recorded in the pull request that merged this ADR; `GOV-011` inherits the six resolved decisions for the public contracts. D1, D2 and D5 remain the most expensive decisions to reverse and are the primary review focus, alongside decisions 1 and 5, which this comparison table makes jointly load-bearing.

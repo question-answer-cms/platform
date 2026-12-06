@@ -1,6 +1,6 @@
 # Framework architecture
 
-How the QuestionAnswer core framework is structured, layered, compiled and kept separate from CMS domain modules: dependency boundaries, build-time versus request-time lifecycles, the pre-boot cache fast path, the deterministic middleware pipeline, the multi-surface application spine, core subsystems, and the public contract map. Provisional until [ADR 0004](adr/0004-framework-architecture.md) is approved; tracked under `GOV-004`, `GOV-011` and `CORE-001` through `CORE-013`. Security gates are in [security requirements](SECURITY_REQUIREMENTS.md) and [threat model](THREAT_MODEL.md); performance mechanisms are in [framework performance](FRAMEWORK_PERFORMANCE.md); localization and SEO models are in [I18N](I18N.md) and [SEO](SEO.md).
+How the QuestionAnswer core framework is structured, layered, compiled and kept separate from CMS domain modules: dependency boundaries, build-time versus request-time lifecycles, the pre-boot cache fast path, the deterministic middleware pipeline, the multi-surface application spine, core subsystems, and the public contract map. Certified by [ADR 0004](adr/0004-framework-architecture.md), accepted on 2026-12-06; tracked under `GOV-004`, `GOV-011` and `CORE-001` through `CORE-013`. Security gates are in [security requirements](SECURITY_REQUIREMENTS.md) and [threat model](THREAT_MODEL.md); performance mechanisms are in [framework performance](FRAMEWORK_PERFORMANCE.md); localization and SEO models are in [I18N](I18N.md) and [SEO](SEO.md).
 
 ## Architectural style
 
@@ -31,7 +31,7 @@ public/index.php, bin/qa  (Thin entry adapters)
 | Layer | May depend on | Must never depend on | Stability |
 | --- | --- | --- | --- |
 | `app/Contracts` | PHP 8.5 stdlib, approved PSR interfaces | `app/Core`, `app/Modules`, `extensions/` | Semver public API |
-| `app/Core` | `app/Contracts`, audited minimal vendor primitives | `app/Modules`, `extensions/` | `@internal` |
+| `app/Core` | `app/Contracts`, PHP 8.5 built-ins, approved PSR interfaces | `app/Modules`, `extensions/` | `@internal` |
 | `app/Modules/*` | `app/Contracts` | `app/Core` concrete classes, other `app/Modules/*` internals | `@internal` |
 | `extensions/*` | `app/Contracts` | `app/Core`, `app/Modules` internals | External |
 
@@ -133,7 +133,8 @@ app/
     Module/                    # ModuleRegistry
 
   Modules/                     # CMS domain & delivery modules (depend ONLY on app/Contracts)
-    Users/ Questions/ Answers/ Clarifications/ Comments/ Taxonomy/
+    Users/ Content/                # Content holds Questions, Answers, Clarifications, Comments
+    Taxonomy/
     Search/ Seo/ Web/ Admin/ Api/ Mcp/ Ai/ Extensions/ Installer/
 ```
 
@@ -182,18 +183,18 @@ All 17 foundational contract packages are drafted under `app/Contracts/` (zero i
 
 ## Testing and architectural gates
 
-- **Layer boundary checks:** Static architecture tests (e.g., Deptrac or PHPStan rules) fail CI if `app/Contracts` imports anything internal, `app/Core` imports `app/Modules`, or any module imports another module's internals.
+- **Layer boundary checks:** `tools/validate_architecture.py` fails CI if `app/Contracts` imports anything internal, `app/Core` imports `app/Modules` or `extensions/`, a module imports `app/Core` concrete classes or a sibling module's internals, or an extension imports internal code. Its fixture suite proves each rule fires on a deliberately broken sample and stays silent on a clean one.
 - **Contract tests:** Every interface in `app/Contracts/` ships a reusable test suite that both core implementations and extension adapters pass.
 - **Compiler determinism tests:** Compiling identical inputs twice produces byte-identical artifacts; cyclic container definitions, duplicate routes and unknown service references fail compilation with explicit errors.
 - **Security negative tests (`SEC-J-01`):** Every core security primitive (authz, CSRF, headers, contextual escaping, SSRF guard, log redaction, upload guard, visibility invalidation) carries fail-closed negative tests.
 
-## Open decisions
+## Resolved decisions
 
-Recorded in [ADR 0004](adr/0004-framework-architecture.md) for maintainer sign-off under `GOV-004` and `GOV-011`:
+Answered in [ADR 0004](adr/0004-framework-architecture.md) under `GOV-004`; `GOV-011` inherits them for the public contracts.
 
-1. **HTTP message contract:** Minimal PSR-7/PSR-15 directly in `app/Contracts/Http` versus lean PHP 8.5 `readonly` QuestionAnswer-native `Request`/`Response` with an optional PSR-7 bridge.
-2. **Template dialect:** Restricted PHP templates with compile/static checks versus a lightweight custom template compiler with context-aware auto-escaping.
-3. **Document block storage:** Validated JSON block schema plus plain-text search column versus strict CommonMark parsed to cached blocks on write.
-4. **Development compilation mode:** Always execute compiled artifacts (with auto-recompile in dev) versus an uncompiled dynamic container in dev.
-5. **Runtime dependency floor:** PSR interface packages + PHP 8.5 built-ins only (`PDO`, `sodium`, `password_hash`, `intl`, `XMLWriter`) versus specific audited runtime libraries (e.g., CommonMark or HTML sanitizer).
-6. **Content module granularity:** `Questions`, `Answers`, `Clarifications` and `Comments` as four modules that may not import each other, versus one content (thread) module with those as sub-namespaces. All four share one node table, one thread invariant (parent types, `root_id`, depth) and transactions that span them (accepting an answer, answer counters), and every `QA-*` task currently lists all four as allowed paths.
+1. **HTTP message contract:** lean PHP 8.5 `readonly` `Request`/`Response` in `app/Contracts/Http`, with an optional PSR-7 bridge for extensions that already speak PSR-7.
+2. **Template dialect:** restricted PHP templates with compile-time and static checks, reusing the explicit `Escaper`/`SafeHtml` sinks rather than adding a bespoke auto-escaping compiler.
+3. **Document block storage:** validated JSON block schema plus a plain-text search column. HTML, Markdown, JSON-LD, feeds and `llms.txt` are renderings of those blocks, so Markdown is an output representation and never a second source of truth.
+4. **Development compilation mode:** always execute compiled artifacts, with an automatic recompile in development, so development and production share one lifecycle.
+5. **Runtime dependency floor:** PHP 8.5 built-ins and PSR interface packages only. Any additional library needs an ADR amendment naming the library and its security review.
+6. **Content module granularity:** one `app/Modules/Content` module with `Questions`, `Answers`, `Clarifications` and `Comments` as sub-namespaces (ADR 0004 D11), because the four share one node table, one thread invariant and cross-type transactions.
