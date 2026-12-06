@@ -42,6 +42,24 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 
+def check_export() -> None:
+    """Fail when a committed tasks.md differs from what tools/export_specs.py generates."""
+    sys.dont_write_bytecode = True
+    import export_specs
+
+    stale: list[str] = []
+    rendered = export_specs.render_all()
+    for path, content in rendered.items():
+        rel = path.relative_to(ROOT).as_posix()
+        current = path.read_text(encoding='utf-8') if path.is_file() else None
+        if current != content:
+            stale.append(rel)
+    if stale:
+        fail('the Spec Kit export is out of date; run python3 tools/export_specs.py. '
+             'Stale files: ' + ', '.join(stale))
+    print(f'Spec Kit export is current: {len(rendered)} files match the generated output.')
+
+
 def load_backlog() -> dict[str, dict]:
     if not BACKLOG_FILE.is_file():
         fail(f'{BACKLOG_FILE.relative_to(ROOT)} does not exist')
@@ -232,6 +250,9 @@ def main() -> None:
         f'earlier milestones; backlog and specs agree on {len(backlog_ids)} task ids, their dependencies '
         f'and milestones.'
     )
+
+    if '--check' in sys.argv[1:]:
+        check_export()
 
 
 if __name__ == '__main__':
