@@ -8,7 +8,7 @@
    - Restrict release creation, tags and signing keys to a protected environment with required reviewers.
    - Set workflow permissions to read-only by default. Every action is pinned to a full commit SHA; the `policy` job fails the build on a floating tag, so never merge one.
    - Enable code scanning (CodeQL) when the first PHP or Python application code lands — there is nothing to analyse in the planning starter.
-   - Grant CODEOWNERS review enforcement only after replacing the placeholder owner in `.github/CODEOWNERS`.
+   - Grant CODEOWNERS review enforcement: real owners are listed in `.github/CODEOWNERS` for `docs/`, `app/Contracts/`, `.github/` and the security paths. Re-check that file whenever the maintainer group changes — see [GOVERNANCE.md](../GOVERNANCE.md).
 4. Optional, only if you also want GitHub issues for the backlog (Colnera's import does not need them): authenticate GitHub CLI locally. `python3 tools/import_issues.py --repo OWNER/QuestionAnswer --milestone M0` previews; add `--apply` to create. Remove milestone filter for entire backlog. Script skips existing IDs found among up to 1000 issues; run sequentially, not concurrently. It does not create GitHub milestone objects, labels, issue dependencies or projects; dependency IDs and milestone names are in issue bodies. Configure these manually or via verified integration. Use a maintainer token scoped to issues on this repository, never a production credential.
 5. **Connect to Colnera:**
    - Install the Colnera GitHub App on the repository (it observes pull requests, CI checks and basic repository details) and link the repository to your Colnera project.
