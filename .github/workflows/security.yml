@@ -133,7 +133,7 @@ jobs:
               echo
               echo "The dependency-review API answered \`${status}\`. Enable **Settings → Code security and analysis → Dependency graph** (and GitHub Advanced Security if the repository ever becomes private) to turn this check on."
               echo
-              echo 'Until then, the dependency vulnerability gate is `composer audit --locked`, which runs in **Foundation checks** and fails the build on a known advisory.'
+              echo 'Until then, the dependency vulnerability gate is composer audit --locked, which runs in **Foundation checks** and fails the build on a known advisory.'
             } >> "$GITHUB_STEP_SUMMARY"
             echo "::warning title=Dependency review unavailable::API answered ${status}. Enable the dependency graph in Settings → Code security and analysis."
           fi
