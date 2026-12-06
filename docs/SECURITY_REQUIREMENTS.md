@@ -1,6 +1,6 @@
 # Security requirements
 
-Target OWASP ASVS 5.0 Level 2, with selected Level 3 controls for high-risk workflows. Requirement IDs are the project's own vocabulary; the ASVS mapping is produced and evidenced during each release audit, not asserted here. A requirement is met only when the evidence column exists and the negative test fails closed. Threat boundaries are in the [threat model](THREAT_MODEL.md); operator settings in [hardening](HARDENING.md).
+Target OWASP ASVS 5.0 Level 2, with selected Level 3 controls for high-risk workflows. Requirement IDs are the project's own vocabulary; the ASVS mapping is produced and evidenced during each release audit, not asserted here. A requirement is met only when the evidence column exists and the negative test fails closed. Threat boundaries are in the [threat model](THREAT_MODEL.md); the requirement-to-task mapping is in [security traceability](SECURITY_TRACEABILITY.md); operator settings in [hardening](HARDENING.md).
 
 Gates: **Merge** — required before code lands on `main`. **Release** — required before any published release. **Milestone** — required at the named milestone gate.
 

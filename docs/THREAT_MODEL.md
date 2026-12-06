@@ -1,6 +1,6 @@
 # Threat model
 
-Living document. Required before implementation of any security-relevant feature; reviewed at every milestone gate (M0, v0.2, v0.4, v0.5, v0.6, v1.0) and after any change to a trust boundary. A pull request that adds an entry point, a credential, an outbound request, a file write outside `storage/` or a new trust boundary updates this file in the same change. Controls are enumerated in [security requirements](SECURITY_REQUIREMENTS.md); the operator baseline is [hardening](HARDENING.md).
+Living document. Required before implementation of any security-relevant feature; reviewed at every milestone gate (M0, v0.2, v0.4, v0.5, v0.6, v1.0) and after any change to a trust boundary. A pull request that adds an entry point, a credential, an outbound request, a file write outside `storage/` or a new trust boundary updates this file in the same change. Controls are enumerated in [security requirements](SECURITY_REQUIREMENTS.md); every abuse case below maps to at least one of those requirements, and every requirement to a planned task, in [security traceability](SECURITY_TRACEABILITY.md). The operator baseline is [hardening](HARDENING.md).
 
 ## Assets
 

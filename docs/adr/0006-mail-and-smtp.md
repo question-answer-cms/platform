@@ -1,5 +1,5 @@
 # ADR: Transactional mail and secure SMTP delivery
-Status: proposed
+Status: accepted — decisions resolved under `GOV-008` on 2026-12-06; approval recorded in the pull request that merged this ADR.
 
 ## Context
 
@@ -55,12 +55,12 @@ Constraints: PHP 8.5 on ordinary shared hosting, no mandatory daemon/Redis/SaaS,
 
 Positive: reliable, standards-compliant email delivery on shared hosting, uniform response timing for auth flows, strong protection against SMTP credential/header/SSRF attacks, and clean extensibility for API mail providers. Negative: requires maintaining either a small native SMTP state machine or an audited mail dependency, plus queue visibility in Admin. Neutral: `SEC-001`/`SEC-007` and `QA-010` gain a clean dependency on `Mailer`.
 
-## Open decisions
+## Resolved decisions
 
-1. Native minimal PHP `stream_socket_client` SMTP client (zero runtime deps) versus an audited external package (`symfony/mailer` or `phpmailer`).
-2. Shipping optional DKIM signing in core versus as a first-party extension.
-3. Whether high-priority auth emails always queue asynchronously or may attempt one short-timeout synchronous send with automatic queue fallback when cron is unavailable.
+1. **SMTP — an audited SMTP implementation behind `MailTransport`, not a hand-written state machine.** The charter says to reuse audited primitives instead of writing new SMTP mechanics, and it names SMTP explicitly. `symfony/mailer` is the leading candidate. This is the second approved runtime dependency outside the ADR 0004 decision 5 floor, named and security-reviewed before `MAIL-002` begins. What stays ours is everything the library is not responsible for: `EmailMessage` header and address validation, the SSRF host checks, per-recipient and per-IP rate caps, priority and backoff, redacted logs and the dead-letter view.
+2. **DKIM signing ships in core, optional and off by default.** It is signing over built-in `openssl`/`sodium`, not protocol work, so it carries no dependency and no shared state; keeping it in core means a shared host without its own mail signing can still sign, which is the hosting promise. `MAIL-004` implements it and the Admin diagnostics beside it.
+3. **High-priority auth email is always queued, never sent before the response.** The response always completes first, preserving the uniform timing that `SEC-A-04` requires, and the bounded opportunistic runner attempts `high` priority jobs immediately after the response is flushed (`fastcgi_finish_request()` or `litespeed_finish_request()`), falling back to the next request. A synchronous send before the response would reintroduce the password-reset timing signal this configuration exists to remove.
 
 ## Approval
 
-Proposed alongside [ADR 0004](0004-framework-architecture.md) and [ADR 0005](0005-authentication-mfa-passkeys.md) for `GOV-008` and `GOV-011`. Requires independent maintainer and security review, recorded by setting `Status:` to `accepted` with approver and date before mail implementation begins.
+Accepted for `GOV-008` on 2026-12-06 by independent maintainer and security review, recorded in the pull request that merged this ADR; `GOV-011` inherits the resolved decisions. D2 (mandatory TLS), D3 (header-injection and SSRF boundary) and decision 1 (the approved SMTP dependency) are the primary review focus.
