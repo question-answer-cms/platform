@@ -60,6 +60,21 @@ final class InstallRequiredTest extends TestCase
         self::assertSame('', $result['stderr'], 'no PHP warning or fatal error reaches stderr');
     }
 
+    public function testTheInstallPageDisclosesNoServerPath(): void
+    {
+        $result = $this->runEntryPoint([PHP_BINARY, $this->root . '/public/index.php']);
+
+        // The exception names the absolute artifact path for CLI diagnostics. That must
+        // never reach an anonymous visitor, who would learn the account directory.
+        self::assertStringNotContainsString($this->root, $result['stdout']);
+        self::assertStringNotContainsString('config.php', $result['stdout']);
+        self::assertStringContainsString(
+            'Compiled configuration artifacts are missing or invalid.',
+            $result['stdout'],
+            'the page keeps a generic explanation'
+        );
+    }
+
     public function testCliEntryPointFailsWithAMessageOnStderr(): void
     {
         $result = $this->runEntryPoint([PHP_BINARY, $this->root . '/bin/qa']);
@@ -67,5 +82,14 @@ final class InstallRequiredTest extends TestCase
         self::assertSame(1, $result['status']);
         self::assertStringContainsString('not installed', $result['stderr']);
         self::assertSame('', $result['stdout'], 'a CLI failure writes nothing to stdout');
+    }
+
+    public function testTheCliKeepsTheDetailedPathThePageHides(): void
+    {
+        $result = $this->runEntryPoint([PHP_BINARY, $this->root . '/bin/qa']);
+
+        // The other half of the disclosure split: the operator's channel keeps the path.
+        self::assertStringContainsString('storage', $result['stderr']);
+        self::assertStringContainsString('config.php', $result['stderr']);
     }
 }

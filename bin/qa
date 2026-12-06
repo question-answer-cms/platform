@@ -9,14 +9,15 @@ declare(strict_types=1);
  * Boots the same kernel as the front controller from the same compiled artifacts.
  * When they are missing it fails with a message on STDERR and a non-zero status
  * instead of rendering HTML, because a CLI caller parses neither.
+ *
+ * Unlike the front controller this channel may name the absolute artifact path:
+ * STDERR belongs to the operator, not to an anonymous visitor.
  */
 
 use QuestionAnswer\Core\Bootstrap\CompiledArtifactMissing;
 use QuestionAnswer\Core\Bootstrap\Kernel;
 
 $root = dirname(__DIR__);
-
-require_once $root . '/app/Core/Bootstrap/install-required.php';
 
 $autoload = $root . '/vendor/autoload.php';
 
