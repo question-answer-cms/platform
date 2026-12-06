@@ -11,16 +11,37 @@ Before modifying any file, read:
 
 ## 2. Colnera MCP workflow
 
-Tasks live on the Colnera project board and are coordinated through Colnera's MCP server using a project-scoped or task-scoped token:
+Tasks live on the Colnera project board and are coordinated through Colnera's MCP server using a project-scoped or task-scoped token. This is the same flow [CONTRIBUTING.md](CONTRIBUTING.md) sets out for people, and the [pull request template](.github/pull_request_template.md) asks for the same evidence.
 
-1. Orient: call `get_project`, `list_briefs`, and `list_tasks` (or `list_pull_requests` to check in-flight work).
-2. Inspect: call `get_task` to read the full specification: **Done when** (acceptance criteria), **Allowed paths**, **References**, **Needs** (tasks in the same milestone, linked on the board) and **Builds on** (tasks in earlier milestones), plus earlier submissions, review feedback and discussions. Do not start a task whose Needs or Builds on tasks are not done.
-3. Claim: call `claim_task` before writing code. Work on one claimed task at a time in an isolated branch `task/<id>-<slug>` created from `main`.
-4. Implement: stay strictly within the task's scope and allowed paths. Write positive and negative tests, update relevant docs/ADRs, and run every local check below.
-5. Submit: push your branch, open a GitHub pull request with the PR template evidence filled out, wait for GitHub Actions CI checks to pass, then call `submit_work` with the PR URL and summary.
-6. Escalate cleanly: if blocked by conflicting ownership, missing prerequisites, or an unapproved contract/dependency change, stop and call `release_task` (or document the blocker) rather than retrying blindly.
+1. **Claim one ready task.** Orient with `get_project`, `list_briefs` and `list_tasks` (or `list_pull_requests` for work already in flight). Then read the task with `get_task`: **Done when** (acceptance criteria), **Allowed paths**, **References**, **Needs** (tasks in the same milestone, linked on the board) and **Builds on** (tasks in earlier milestones), plus earlier submissions, review feedback and discussions. Do not start a task whose Needs or Builds on tasks are not done. Call `claim_task` before writing any code.
+2. **Branch from `main`** as `task/<id>-<slug>`, in an isolated checkout. Stay strictly inside the task's allowed paths.
+3. **Implement and verify.** Write positive and negative tests, update the docs or ADR the change needs, and run every local check in section 4.
+4. **Open a pull request** with the template evidence filled out, and wait for GitHub Actions CI checks to pass.
+5. **Submit for independent review** with `submit_work`. The reviewer is a maintainer who did not write the work; Colnera's GitHub App gives them the pull request, the CI results and basic repository metadata. Never merge your own PR.
 
-Colnera's GitHub App observes pull requests, CI check results, and basic repository metadata so reviewers can verify green checks before accepting work. Never merge your own PR.
+If you are blocked by conflicting ownership, missing prerequisites, or an unapproved contract or dependency change, stop and call `release_task` with a handover note rather than retrying blindly.
+
+### One task at a time
+
+Hold one claim at a time, from `claim_task` until the task is accepted or you `release_task` it. Claiming ahead does not make the queue faster; it hides work from the people who could do it.
+
+### Disclose the agent
+
+Say in the pull request body who wrote the change: a person, a person working with an agent, or an agent acting for a person. Name the agent and model, and name the person who read the diff and answers for it. That person provides the `Signed-off-by` DCO trailer; an agent never signs in its own name.
+
+### An agent may never
+
+An agent may claim a task, implement it, and submit it for review. It may never:
+
+- claim more than one task at a time, or claim a task whose `Needs` or `Builds on` are unfinished;
+- approve, accept, decline or score work, including its own submission;
+- merge a pull request, publish a release, or create a tag;
+- change roles, permissions, branch protection, or any repository setting;
+- read, print or commit production secrets, credentials, or signing keys;
+- edit outside the claimed task's allowed paths, or disable or weaken a check to make a build pass;
+- present its output as a person's own words, decisions or approval.
+
+The person who connected the agent answers for what the agent does.
 
 ## 3. Repository architecture and coding conventions
 

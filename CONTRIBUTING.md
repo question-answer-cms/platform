@@ -1,14 +1,47 @@
 # Contributing
 
-Read [PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md), [ARCHITECTURE.md](docs/ARCHITECTURE.md), [FRAMEWORK_ARCHITECTURE.md](docs/FRAMEWORK_ARCHITECTURE.md), [AGENTS.md](AGENTS.md), and [COLNERA.md](docs/COLNERA.md).
+Read [PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md), [ARCHITECTURE.md](docs/ARCHITECTURE.md), [FRAMEWORK_ARCHITECTURE.md](docs/FRAMEWORK_ARCHITECTURE.md), [GOVERNANCE.md](GOVERNANCE.md), [AGENTS.md](AGENTS.md), and [COLNERA.md](docs/COLNERA.md).
 
-## Workflow
+## The contribution flow
 
-1. **Claim a ready task in Colnera:** Inspect the project board (or via Colnera MCP: `get_project`, `list_tasks`, `get_task`, `claim_task`) and confirm every task under its `Needs` and `Builds on` lines is complete. New here? Start with a task marked **Good first task** (listed in the [README](README.md#good-first-tasks)).
-2. **Branch cleanly:** Create `task/<id>-<slug>` from `main`. Stay strictly within the task's scope and allowed paths.
-3. **Implement and verify locally:** Write positive and negative tests, update relevant docs/ADRs, and run local checks (`php -l`, `composer validate --strict`, `python3 tools/validate_backlog.py`, `python3 tools/validate_specs.py`, and test suites as they land).
-4. **Submit via PR:** Open a GitHub pull request with real test commands/outputs and impact notes, wait for GitHub Actions CI checks to pass, then submit the PR in Colnera (`submit_work`). Reviewers verify CI status and acceptance criteria before approving.
-5. **No self-merge:** Do not merge your own PR. Propose public contract or schema changes through ADRs first. Follow respectful conduct and disclose generated code provenance where required.
+Everyone follows this one flow — a person alone, a person working with an agent, and an agent acting for a person. [AGENTS.md](AGENTS.md#2-colnera-mcp-workflow) states the same flow for coding agents, and the [pull request template](.github/pull_request_template.md) asks for the same evidence.
+
+1. **Claim one ready task in Colnera.** Read it with `get_task` and confirm every task under its `Needs` and `Builds on` lines is done, then call `claim_task`. A task is ready when it is `open`. New here? Start with one marked **Good first task** in the [README](README.md#good-first-tasks).
+2. **Branch from `main`** as `task/<id>-<slug>`, in an isolated checkout. Stay strictly inside the task's allowed paths.
+3. **Implement and verify locally.** Write positive and negative tests, update the docs or ADR the change needs, and run the checks listed in [AGENTS.md](AGENTS.md#4-how-to-run-tests-and-checks-locally). Report the real commands with their real output; never invent a passing test.
+4. **Open a pull request** with the template filled in, and wait for GitHub Actions CI to pass.
+5. **Submit for independent review** with `submit_work`. The reviewer is a maintainer who did not write the work: they check the acceptance criteria and the CI results, then accept, request changes, or decline. Nobody merges their own pull request.
+
+If you are blocked by conflicting ownership, a missing prerequisite, or an unapproved contract or dependency change, stop and call `release_task` with a handover note instead of retrying blindly.
+
+## One task at a time
+
+Hold one claim at a time, from `claim_task` until the task is accepted or you `release_task` it. Claiming ahead reserves work you are not doing yet and hides it from everyone else on the board. If you have to stop, release the task with a handover note rather than letting the claim lapse.
+
+## AI-assisted and agent-authored contributions
+
+An agent is welcome, and the person who connected it answers for what it submits. Disclose the assistance in the pull request body:
+
+- **Authorship:** who wrote the change — a person, a person with an agent, or an agent acting for a person.
+- **Agent and model:** the agent and the model used, as precisely as you know them.
+- **Accountable person:** the person who read the diff and answers for it. Their `Signed-off-by` trailer is the DCO sign-off described below.
+
+Disclosing an agent lowers no bar: the same tests, the same review, and the same acceptance criteria apply to assisted work.
+
+## What an agent may never do
+
+An agent may claim a task, implement it, and submit it for review. It may never:
+
+- claim more than one task at a time, or claim a task whose `Needs` or `Builds on` are unfinished;
+- approve, accept, decline or score anyone's work, including the work it submitted itself;
+- merge a pull request, publish a release, or create a tag;
+- change roles, permissions, branch protection, or any repository setting;
+- read, print or commit production secrets, credentials, or signing keys;
+- edit outside the claimed task's allowed paths, or disable or weaken a check to make a build pass;
+- sign off the DCO in its own name — the accountable person signs;
+- present its output as a person's own words, decisions or approval.
+
+The person who connected the agent answers for anything on that list that the agent does.
 
 ## Licensing and Developer Certificate of Origin (DCO)
 
@@ -28,7 +61,7 @@ This appends a trailer in the form:
 Signed-off-by: Your Name <your.email@example.com>
 ```
 
-Use your real name or consistent contributor identity and a reachable email address. For AI-assisted or agent-authored commits, the responsible human contributor reviews the diff and provides the `Signed-off-by` sign-off.
+Use your real name or a consistent contributor identity and a reachable email address. For AI-assisted or agent-authored commits, the accountable person named in the pull request reviews the diff and provides the `Signed-off-by` sign-off; see [AI-assisted and agent-authored contributions](#ai-assisted-and-agent-authored-contributions).
 
 ## Security rules
 
