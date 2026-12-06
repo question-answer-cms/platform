@@ -118,9 +118,9 @@ Three rules follow from approving these contracts:
 | `Security` | `RateLimiter` | SEC-005 | `hit` returns the counters (allowed, remaining, reset) and never throws; when the store is unavailable it fails closed (denied) rather than open; `reset` returns void. |
 | `Security` | `SecretBox` | SEC-010, ADR 0005 D7 | `encrypt` returns an envelope; `decrypt` throws `DecryptionFailed` for tampered ciphertext, a wrong AAD or an unknown key id, and never returns partial plaintext; `needsReencrypt` returns `false` for an unparseable envelope. |
 | `Security` | `TotpVerifier` | SEC-007 | `generateSecret` returns a 160-bit seed; `provisioningUri` throws for an empty issuer; `verify` returns `false` for a wrong, replayed or out-of-window code and never throws. |
-| `Seo` | `MarkdownRepresentation` | SEO-007 | `render` returns an empty string for content the actor may not see, so a draft cannot leak through this path. |
+| `Seo` | `MarkdownRepresentation` | SEO-007 | `render` throws `InvalidArgumentException` for an unknown type, a resource that is not publicly visible, or a locale the site does not serve, so a draft is refused rather than redacted; output is deterministic per content revision so it can be cached by `ETag`. |
 | `Seo` | `SitemapSource` | SEO-005 | `name` is pure; `entries` yields an empty iterable for a locale with no public content and never throws for a cursor past the end; `lastModified` returns `null` when nothing is published. |
-| `Seo` | `StructuredData` | SEO-003 | `graph` returns an array, and an empty array rather than an exception for a resource the actor may not see. |
+| `Seo` | `StructuredData` | SEO-003 | `graph` throws `InvalidArgumentException` for an unknown type or a resource that is not publicly visible, and returns a JSON-serializable array without serializing it, because the framework owns the encoding boundary that prevents a JSON-LD breakout. |
 | `Validation` | `Rule` | CORE-007 | `validate` returns the first error message, or `null` when the value passes; it never throws for bad input. |
 | `Validation` | `Validator` | CORE-007 | `validate` returns a `ValidationResult` carrying errors and never throws for invalid input; malformed rule definitions throw `InvalidRule`, which is a programming error, not user input. |
 
