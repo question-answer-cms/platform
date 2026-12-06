@@ -1,5 +1,5 @@
 # ADR: Performance architecture
-Status: proposed
+Status: accepted — decided under `PERF-001` on 2026-12-06; approval recorded in the pull request that merged this ADR.
 
 ## Context
 
@@ -73,6 +73,54 @@ Negative: a build step and its failure modes, more artifacts to version and inva
 
 Neutral: more class files and a `storage/compiled/` directory; more test surface.
 
+## Stage budgets approved
+
+The numbers are owned by [PERFORMANCE](../PERFORMANCE.md), approved under `GOV-007`; this ADR does not restate them, because two copies of a budget is how budgets drift. What is approved here is the mechanism that meets them:
+
+| Budget | Cached hit | Uncached text page |
+| --- | --- | --- |
+| Reference CPU, measured in the harness | ≤ 1.5 ms | ≤ 20 ms |
+| Shared-host wall time, p95 acceptance | ≤ 20 ms | ≤ 150 ms of PHP processing |
+
+plus ≤ 8 queries per uncached page and ≤ 8 MB peak memory. The reference environment, the per-stage split and the rule that a reference-CPU pass with a wall-time miss is still a regression are all in that document.
+
+## Performance workstream approved
+
+| Task | Owns | Enforces which decision |
+| --- | --- | --- |
+| `PERF-002` | Deploy-time compiled container, routes and templates | D1, D2 |
+| `PERF-003` | OPcache baseline and preload capability detection | D7 |
+| `PERF-004` | Read-model projection shared across representations | D3 |
+| `PERF-005` | Invalidation bus and artifact registry | D5 |
+| `PERF-006` | Benchmark harness and performance gate | D9 |
+| `PERF-007` | Query budget and N+1 detection | D8 |
+| `PERF-008` | Extension cost model and compiled artifacts | D10 |
+| `PERF-009` | Conditional requests, fragments, stale-while-revalidate | D4, D6 |
+
+The workstream is approved as a set: a decision in this ADR without the task that enforces it is the exact gap the Context names.
+
+## Projection layer and compiled artifacts
+
+The two decisions most expensive to reverse, recorded explicitly as approved:
+
+- **Compiled artifacts (D1).** Container, route table, templates, configuration and classmap are build outputs. Production runs `--classmap-authoritative`; no reflection, directory scan, config parse or environment read happens on the request path. Enforced by `PERF-002` and asserted in `CORE-001`'s boot test, which fails on a directory scan or reflection during boot.
+- **One projection per resource (D3).** HTML, Markdown, JSON-LD, feed entries, sitemap entries and `llms.txt` links render from one cached projection per resource and locale, keyed by revision hash and visibility so a publish changes the key instead of requiring a flush. Enforced by `PERF-004`; the invalidation side is `PERF-005` and D5.
+
+Both are recorded because either one failing turns the other into decoration: a projection that is still assembled per representation pays the work six times, and a compiled container that still hydrates entities per page has nothing to serve.
+
+## Open decisions recorded at approval
+
+These do not block approval. Each has an owner and a deadline task.
+
+| # | Decision | Owner | Due before |
+| --- | --- | --- | --- |
+| 1 | Cache format-version bump policy across framework upgrades, so an upgrade cannot read entries serialized by an older version. | Performance workstream lead | `PERF-009` |
+| 2 | Whether an HTTP/CDN tier (L0) belongs to the reference environment or is documented as an uplift only. | Performance workstream lead | `PERF-006` |
+| 3 | Stale-while-revalidate window per cache layer, and the rule that a stale artifact never serves content that has become private. | Performance workstream lead | `PERF-009` |
+| 4 | Single-flight lock fallback: when acquisition fails, compute without the lock rather than fail the request. | Performance workstream lead | `CACHE-004` |
+| 5 | Benchmark fixture corpus: how the empty/1k/10k/100k sets are generated and stored, given that results must never embed real content. | Performance workstream lead | `PERF-006` |
+| 6 | Artifact build failure during install or update: serve the previous artifact versus block, and how the operator is told. | Maintainer | `UPD-004` |
+
 ## Approval
 
-Proposed by the performance workstream. Requires independent maintainer approval together with the performance budgets (`GOV-007`) and is recorded by setting `Status:` to `accepted` with the approver and date. D1, D3 and D5 are the decisions most expensive to reverse and are the review focus. Implementation tasks are blocked until approval; `PERF-001` is the gate.
+Accepted for `PERF-001` on 2026-12-06 by an independent maintainer, recorded in the pull request that merged this ADR, together with the performance budgets it implements (`GOV-007`, complete) and the framework architecture it elaborates (ADR 0004, accepted). D1, D3 and D5 remain the most expensive decisions to reverse and are the review focus. `PERF-001` was the gate: no performance implementation task starts before this approval.
