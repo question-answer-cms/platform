@@ -1,21 +1,67 @@
 # Quality gates
-PHP 8.5 lint, PHPUnit unit/integration, PHPStan, coding style, Composer audit, secret scanning, browser tests (Playwright), axe and manual accessibility, Lighthouse CI, load tests, architecture boundary checks, OpenAPI and MCP contract tests, OWASP ZAP in authorized test environment. Test both database engines and shared-host install/upgrade/recovery. Release requires passing tests, no unresolved high/critical security findings, documented performance evidence, accessibility validation, signed artifact, SBOM, tested backups and maintainer approval.
+
+This page is the gate register: every quality gate, the tool that enforces it, the milestone at which it becomes a required check, and who owns it. PHP 8.5 lint, PHPUnit, PHPStan, a coding standard, Composer audit, secret scanning, architecture boundaries, browser tests, axe, Lighthouse CI, load tests, OpenAPI and MCP contract tests, and OWASP ZAP all appear below with a milestone, so a gate is never "someday".
+
+Two rules make the register usable:
+
+- **A gate is required only when its job runs on every pull request.** [ADR 0007](adr/0007-colnera-and-spec-kit-tooling.md) D4 forbids requiring a check that can be skipped: a conditional job that never reports blocks honest work, and a green check that did nothing is worse than no check.
+- **A number is only reported with the environment and dataset that produced it**, and a control without a negative test is unimplemented regardless of the code present.
+
+## Gate register
+
+`M0` is the current milestone (`001-m0-governance-and-contracts`); later milestones are the folders under [`specs/`](../specs/).
+
+| Gate | Tool | Required from | Owner |
+| --- | --- | --- | --- |
+| Backlog dependency graph | `tools/validate_backlog.py` | M0 — now | Maintainer |
+| Spec Kit parity with the ledger | `tools/validate_specs.py` | M0 — now | Maintainer |
+| Layer boundaries, PSR-4, `strict_types` | `tools/validate_architecture.py` | M0 — now | Maintainer (architecture) |
+| PHP syntax | `php -l` | M0 — now | Maintainer |
+| Composer manifest | `composer validate --strict` | M0 — now | Maintainer |
+| Secret scanning | gitleaks | M0 — now | Maintainer (security) |
+| Workflow lint | actionlint | M0 — now | Maintainer (CI) |
+| Repository policy (pinned actions, no committed env files) | `policy` job in `security.yml` | M0 — now | Maintainer (CI) |
+| Python static analysis | bandit, medium and above | M0 — now | Maintainer |
+| Composer dependency audit | `composer audit --locked` | v0.1, once `composer.lock` exists | Maintainer |
+| Dependency review | `actions/dependency-review-action` | v0.1, once `composer.lock` exists | Maintainer |
+| PHP unit and integration tests | PHPUnit | v0.1 — `TEST-001` (#17) | Maintainer |
+| PHP static analysis | PHPStan | v0.1 — `TEST-001` (#17) | Maintainer |
+| Coding standard | PHP_CodeSniffer (`phpcs`) with the PSR-12 standard | v0.1 — `TEST-001` (#17) | Maintainer |
+| Contract test suites | PHPUnit under `tests/Contract/` | v0.1 | Contracts workstream lead |
+| Compiler determinism and cycle detection | PHPUnit | v0.1 — `PERF-002` | Core workstream lead |
+| Benchmark harness and query budgets | benchmark harness | v0.1 — `PERF-006` | Performance workstream lead |
+| Security negative tests (`SEC-J-01`) | PHPUnit | v0.2 | Security workstream lead |
+| Localization and pseudo-locale rendering | PHPUnit plus render checks | v0.2 | Localization workstream lead |
+| SEO artifacts (sitemaps, feeds, JSON-LD, Markdown, `llms.txt`) | XSD/RFC validators and snapshots | v0.3 | SEO workstream lead |
+| Accessibility | axe plus keyboard and RTL snapshots | v0.3 | UI workstream lead |
+| Asset budgets and Lighthouse | Lighthouse CI | v0.3 — `UI-008` | UI workstream lead |
+| Browser end-to-end | Playwright | v0.3 | UI workstream lead |
+| REST/OpenAPI contracts | contract tests | v0.4 | API workstream lead |
+| MCP tool and resource contracts | contract tests | v0.6 | API workstream lead |
+| Installer, updater and recovery | PHPUnit plus fixture hosts | v0.5 | Installer workstream lead |
+| Load tests | load-test harness (`PERF-006`) | v1.0 | Performance workstream lead |
+| OWASP ZAP baseline | ZAP, authorized test environment only | v1.0 | Security workstream lead |
+| SBOM and signed artifact | release tooling | v1.0 | Founder (release policy) |
+
+**The coding-standard choice is PHP_CodeSniffer with PSR-12**, settled here because `TEST-001` (#17) needs a named tool. PSR-12 is itself a PSR, so it matches the PSR-first interoperability baseline in [ADR 0004](adr/0004-framework-architecture.md) D10, and one tool covers both the standard and, later, the PSR-4 and namespace checks that `validate_architecture.py` currently approximates. It is a development dependency only; the runtime dependency floor is unaffected.
 
 ## What CI runs now
 
-`Foundation checks` validates the backlog dependency graph (`tools/validate_backlog.py`), validates the GitHub Spec Kit milestones including one-to-one parity with the backlog (`tools/validate_specs.py`), validates PSR-4 namespaces, `strict_types` and four-layer architecture boundaries (`tools/validate_architecture.py`), lints any PHP present and validates the Composer manifest. `Security checks` runs the secret scan (gitleaks), workflow lint (actionlint), the repository policy job (commit-pinned actions, no committed environment files), Python static analysis (bandit, medium and above) and, on pull requests, dependency review once a dependency lockfile exists. None of these are required status checks until branch protection is configured per [GitHub setup](GITHUB_SETUP.md); without that, a red gate is advisory.
+`Foundation checks` runs one `validate` job: backlog graph, Spec Kit parity, architecture boundaries, PHP syntax and the Composer manifest. `Security checks` runs five jobs: `Secret scan` (gitleaks), `Workflow lint` (actionlint), `Repository policy` (commit-pinned actions and no committed environment files), `Python static analysis` (bandit) and `Dependency review`.
+
+Every one of those jobs runs on every pull request, which is what lets [GitHub setup](GITHUB_SETUP.md) require them. `Dependency review` and the Composer audit do nothing until `composer.lock` exists: their green means "no lockfile yet", not "dependencies were reviewed". None of these gates is a required check until branch protection is configured per [GitHub setup](GITHUB_SETUP.md); without that, a red gate is advisory.
 
 ## Architecture gates
 
-Static boundary checks fail CI if `app/Contracts` imports anything internal, `app/Core` imports `app/Modules`, or any module imports another module's internal classes. Every interface in `app/Contracts/` ships a contract test suite, and `ArtifactCompiler` determinism and cycle-detection tests run on every build. See [framework architecture](FRAMEWORK_ARCHITECTURE.md) and [ADR 0004](adr/0004-framework-architecture.md).
+Static boundary checks fail CI if `app/Contracts` imports anything internal, `app/Core` imports `app/Modules` or `extensions/`, a module imports `app/Core` concrete classes or a sibling module's internals, or an extension imports internal code. Every interface in `app/Contracts/` ships a contract test suite, and `ArtifactCompiler` determinism and cycle-detection tests run on every build. See [framework architecture](FRAMEWORK_ARCHITECTURE.md) and [ADR 0004](adr/0004-framework-architecture.md).
 
 ## Performance gates
 
-CI runs the benchmark harness on fixed fixtures and fails on a regression beyond tolerance (p95 wall time, query count, peak memory, response bytes). Every page declares a query budget and a cached path must issue zero queries. Stage budgets and the shared-hosting baseline are in [framework performance](FRAMEWORK_PERFORMANCE.md); extensions are measured with the same gate when enabled. A number is only reported with the environment and dataset that produced it. See `PERF-006` and `PERF-007`.
+CI runs the benchmark harness on fixed fixtures and fails on a regression beyond tolerance (p95 wall time, query count, peak memory, response bytes). Every page declares a query budget and a cached path must issue zero queries. Stage budgets and the shared-hosting baseline are in [framework performance](FRAMEWORK_PERFORMANCE.md); extensions are measured with the same gate when enabled. See `PERF-006` and `PERF-007`.
 
 ## Security evidence
 
-Every control in [security requirements](SECURITY_REQUIREMENTS.md) needs a negative test that fails closed — a test that only proves the happy path does not satisfy SEC-J-01. Security tests belong beside the behaviour they guard, name the control ID they cover, and are listed in a mapping table that the release checklist checks. A control without a negative test is unimplemented regardless of the code present.
+Every control in [security requirements](SECURITY_REQUIREMENTS.md) needs a negative test that fails closed — a test that only proves the happy path does not satisfy SEC-J-01. Security tests belong beside the behaviour they guard, name the control ID they cover, and are listed in a mapping table that the release checklist checks.
 
 ## Authentication and mail gates
 
@@ -25,9 +71,10 @@ Contract and negative tests cover `SecretBox` (tampered ciphertext, mismatched A
 
 CI validates sitemaps against the sitemaps.org XSD and feeds against RFC 4287; JSON-LD parses and its required properties match visible content; Open Graph and Twitter tags are asserted per page type; Markdown snapshots are deterministic with absolute links and no raw HTML; `llms.txt` format and links are checked; canonical and `hreflang` reciprocity plus `noindex` placement are asserted. Leakage tests prove drafts, private questions and permission-gated content never appear in any artifact. See [SEO](SEO.md) and SEO-002 through SEO-009.
 
-
 ## Localization gates
 
 Contract tests cover `Translator`, `LocaleResolver` and `CatalogueLoader`; per-locale unit tests cover plural categories, selects, number and date patterns and the fallback chain. Negative tests cover unknown and disabled locales, malformed and oversized `Accept-Language`, CRLF injection, missing keys, malformed ICU patterns and bidi controls in input. CI renders every default message under pseudo-localization at 40% expansion, enforces 100% default-locale completeness, and runs RTL snapshots plus hreflang reciprocity. See [localization](I18N.md) and I18N-002 through I18N-011.
 
-The starter validates planning files and PHP syntax only. Implementation teams add the real suites and make the checks required; a release with a waived control records the reason, owner and expiry in the release checklist.
+## Release gate
+
+A release requires every gate required at its milestone to pass, no unresolved high or critical security finding, documented performance evidence from a named environment, accessibility validation, a signed artifact, an SBOM, tested backups and maintainer approval. A release with a waived control records the reason, owner and expiry in the release checklist. Release policy belongs to the founder ([GOVERNANCE.md](../GOVERNANCE.md)).

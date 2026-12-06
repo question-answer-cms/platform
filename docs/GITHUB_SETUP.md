@@ -4,7 +4,14 @@
 3. Configure security settings before the first external contributor:
    - Enable private vulnerability reporting (Settings → Security → Advisories) and confirm the advisory link in [SECURITY.md](../SECURITY.md) resolves.
    - Enable secret scanning with push protection, dependency alerts and Dependabot security updates. Enable the dependency graph — dependency review cannot run without it. Leave the Dependabot version-update config (`.github/dependabot.yml`) enabled — it is the only mechanism that may move a pinned action SHA.
-   - Protect `main`: pull request required, independent approval, review from Code Owners, no force push, no branch deletion, no self-merge. Make `Foundation checks / validate` and every `Security checks` job required status checks.
+   - Protect `main`: pull request required, independent approval, review from Code Owners, no force push, no branch deletion, no self-merge. Required status checks are exactly the jobs that run on every pull request ([ADR 0007](adr/0007-colnera-and-spec-kit-tooling.md) D4):
+     - `Foundation checks / validate`
+     - `Security checks / Secret scan`
+     - `Security checks / Workflow lint`
+     - `Security checks / Repository policy`
+     - `Security checks / Python static analysis`
+     - `Security checks / Dependency review` — runs on every pull request, but scans nothing until `composer.lock` exists; read its green before v0.1 as "no lockfile yet", not as "dependencies reviewed".
+     Never require a job that an `if:` condition can skip, and update this list in the same pull request that splits or renames a job. Gate-to-milestone mapping is in [TESTING.md](TESTING.md).
    - Restrict release creation, tags and signing keys to a protected environment with required reviewers.
    - Set workflow permissions to read-only by default. Every action is pinned to a full commit SHA; the `policy` job fails the build on a floating tag, so never merge one.
    - Enable code scanning (CodeQL) when the first PHP or Python application code lands — there is nothing to analyse in the planning starter.
