@@ -1,5 +1,5 @@
 # ADR: SEO and agent representations
-Status: proposed
+Status: accepted — decided under `SEO-001` on 2026-12-06; approval recorded in the pull request that merged this ADR.
 
 ## Context
 
@@ -70,6 +70,29 @@ Constraints: PHP 8.5 on shared hosting, server-rendered HTML with progressive en
 
 Positive: search and agent output are consistent by construction, one implementation serves five formats, leakage is testable in one place, and the site is useful to answer engines without a separate product. Negative: the content model must be blocks before Markdown is exact, image generation adds a hosting dependency, and artifact caching needs careful invalidation. Neutral: more routes and more tests, offset by fewer plugin integrations.
 
+## Contracts approved
+
+Three interfaces in `app/Contracts/Seo/` are approved with this ADR. Their docblocks are the normative record of failure behaviour; this table is what a reviewer checks them against.
+
+| Interface | Implements | Failure behaviour |
+| --- | --- | --- |
+| `MarkdownRepresentation` | D1, D8 | `render` throws `InvalidArgumentException` for an unknown resource type, a resource that is not publicly visible, or a locale the site does not serve. A draft or private resource is **refused, not rendered with redactions**, which is the leakage control behind D8 and `SEC-D-04`. Output is deterministic for one content revision, so an agent can cache it by `ETag`. |
+| `SitemapSource` | D4 | `name` is pure; `entries` returns an iterable of `{loc, lastmod}` ordered stably by an opaque cursor, an empty result marks the end of the shard, and it must not load or sort the whole table; `lastModified` returns `null` when the shard is empty for the locale. `lastmod` is anchored to the content revision, never the generation time. |
+| `StructuredData` | D6 | `graph` throws `InvalidArgumentException` for an unknown type or a resource that is not publicly visible, so it cannot describe hidden content; it returns a JSON-serializable array and **must not serialize it itself**, because the framework owns the encoding boundary that prevents a JSON-LD breakout. Values are plain text, never pre-escaped entities. |
+
+## Open decisions recorded at approval
+
+These do not block approval. Each has an owner and a deadline task, so it cannot be forgotten before implementation reaches it.
+
+| # | Decision | Owner | Due before |
+| --- | --- | --- | --- |
+| 1 | `FAQPage`: whether to emit it at all, and re-checking Google's rich-result policy before any dependency on it (D6). | SEO workstream lead | `SEO-003` |
+| 2 | Social card rendering: GD versus Imagick, the bundled font strategy, and the reduced-capability fallback when neither is present (D7). | SEO workstream lead | `SEO-004` |
+| 3 | Additional schema types beyond `QAPage` (`Article` and others) and when they are added (D6). | SEO workstream lead | `SEO-009` |
+| 4 | IndexNow key file location, generation and rotation, given the `/{key}.txt` route at the root (D10). | Maintainer (security) | `SEO-008` |
+| 5 | Which routes opt in to `Accept: text/markdown` negotiation and therefore send `Vary: Accept` (D9). | SEO workstream lead | `SEO-007` |
+| 6 | Default AI-crawler policy across the three classes — search indexing, user-triggered fetch, model training — and how it is presented to the operator (D10). | Maintainer | first release (`REL-*`) |
+
 ## Approval
 
-Proposed by the SEO workstream. Requires independent maintainer approval, recorded by changing `Status:` to `accepted` with the approving maintainer and date, together with the contracts in `app/Contracts/Seo/`. D1, D6 and D8 are the decisions most expensive to reverse and are the review focus. Until approved, no implementation task starts.
+Accepted for `SEO-001` on 2026-12-06 by an independent maintainer, recorded in the pull request that merged this ADR together with the three SEO contracts above. The framework-contract approval it depends on (`GOV-011`) is complete, and the locale model it builds on is accepted as ADR 0001. D1, D6 and D8 remain the most expensive decisions to reverse and are the review focus.
