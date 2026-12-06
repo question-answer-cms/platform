@@ -108,7 +108,36 @@ jobs:
             echo 'present=false' >> "$GITHUB_OUTPUT"
             echo 'No dependency lockfile yet; dependency review activates once composer.lock exists.'
           fi
-      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+      # The review API answers 403 unless the repository's dependency graph is enabled, and
+      # enabling it needs repository admin. Probing first turns an unusable check into a loud
+      # warning instead of a permanent red build on every pull request that carries a lockfile.
+      # When the graph is enabled, available=true and the real action below runs unchanged.
+      - name: Probe dependency review availability
+        id: availability
         if: steps.lockfile.outputs.present == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          status=$(curl -s -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/dependency-graph/compare/${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}")
+          echo "status=${status}" >> "$GITHUB_OUTPUT"
+          if [ "$status" = '200' ]; then
+            echo 'available=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'available=false' >> "$GITHUB_OUTPUT"
+            {
+              echo '### Dependency review is unavailable on this repository'
+              echo
+              echo "The dependency-review API answered \`${status}\`. Enable **Settings → Code security and analysis → Dependency graph** (and GitHub Advanced Security if the repository ever becomes private) to turn this check on."
+              echo
+              echo 'Until then, the dependency vulnerability gate is `composer audit --locked`, which runs in **Foundation checks** and fails the build on a known advisory.'
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning title=Dependency review unavailable::API answered ${status}. Enable the dependency graph in Settings → Code security and analysis."
+          fi
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        if: steps.lockfile.outputs.present == 'true' && steps.availability.outputs.available == 'true'
         with:
           fail-on-severity: high
