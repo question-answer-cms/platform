@@ -113,17 +113,21 @@ Each `specs/NNN-name/` folder becomes a Colnera milestone and each unticked `- [
 
 Every pull request runs two GitHub Actions workflows with read-only default permissions and full 40-character commit-SHA action pins:
 
-- **Foundation checks** ([ci.yml](.github/workflows/ci.yml)): backlog dependency validation (`tools/validate_backlog.py`), Spec Kit milestone & dependency validation (`tools/validate_specs.py`), four-layer architecture & PSR-4 boundary validation (`tools/validate_architecture.py`), PHP 8.5 syntax lint (`php -l`), and strict Composer validation/audit.
-- **Security checks** ([security.yml](.github/workflows/security.yml)): `gitleaks` secret scanning, `actionlint` workflow linting, commit-SHA pinning & no-`.env` policy checks, `bandit` static analysis on `tools/`, and lockfile-gated dependency review.
+- **Foundation checks** ([ci.yml](.github/workflows/ci.yml)): backlog dependency validation (`tools/validate_backlog.py`), Spec Kit milestone & dependency validation (`tools/validate_specs.py`), four-layer architecture & PSR-4 boundary validation (`tools/validate_architecture.py`), PHP 8.5 syntax lint (`php -l`), and strict Composer validation/audit. A second job, **Tests and static analysis**, installs the locked dependencies and runs the PHPUnit suites, PHPStan at level 8 and PHP_CodeSniffer against the PSR-12 standard.
+- **Security checks** ([security.yml](.github/workflows/security.yml)): `gitleaks` secret scanning, `actionlint` workflow linting, commit-SHA pinning & no-`.env` policy checks, `bandit` static analysis on `tools/`, and lockfile-gated dependency review. Dependency review needs the repository's **dependency graph** setting; when that is off, the job probes the API, emits a warning naming the setting, and leaves `composer audit --locked` in Foundation checks as the dependency vulnerability gate. Enabling the setting in Settings → Code security and analysis restores the full review with no code change.
 
 Run the local checks before opening a PR:
 
 ```bash
+composer install
 find . -type f -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -r -n1 php -l
 composer validate --strict
 python3 tools/validate_backlog.py
 python3 tools/validate_specs.py
 python3 tools/validate_architecture.py
+php vendor/bin/phpunit
+php vendor/bin/phpstan analyse
+php vendor/bin/phpcs --standard=PSR12 --warning-severity=0 app tests
 ```
 
 ---

@@ -60,12 +60,15 @@ The person who connected the agent answers for what the agent does.
 Run every applicable check locally before opening a PR and report the exact commands and observed outputs (never invent passing tests):
 
 ```bash
+# 0. Install the development toolchain (once, and after composer.json changes)
+composer install
+
 # 1. Lint all PHP 8.5 files
 find . -type f -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -r -n1 php -l
 
-# 2. Validate Composer manifest (and audit once composer.lock exists)
+# 2. Validate Composer manifest and audit the locked dependencies
 composer validate --strict
-test -f composer.lock && composer audit --locked
+composer audit --locked
 
 # 3. Validate planning backlog, Spec Kit task graphs, and architecture boundaries
 python3 tools/validate_backlog.py
@@ -75,20 +78,27 @@ python3 tools/validate_architecture.py
 # 4. Run Python static analysis on maintainer tooling (matches CI security.yml)
 bandit -q -ll -r tools
 
-# 5. Once test suites land in v0.1+, also run:
-# vendor/bin/phpunit
-# vendor/bin/phpstan analyse
+# 5. Run the PHP test suites, static analysis and the coding standard
+php vendor/bin/phpunit
+php vendor/bin/phpstan analyse
+php vendor/bin/phpcs --standard=PSR12 --warning-severity=0 app tests
 ```
 
 On Windows PowerShell:
 
 ```powershell
+composer install
 Get-ChildItem -Recurse -Filter '*.php' -File | Where-Object { $_.FullName -notmatch '\\vendor\\' } | ForEach-Object { php -l $_.FullName }
 composer validate --strict
 python tools/validate_backlog.py
 python tools/validate_specs.py
 python tools/validate_architecture.py
+php vendor/bin/phpunit
+php vendor/bin/phpstan analyse
+php vendor/bin/phpcs --standard=PSR12 --warning-severity=0 app tests
 ```
+
+**Windows and line endings.** The repository stores LF. A working copy checked out with CRLF (`core.autocrlf=true`, the Git for Windows default) makes PHPCS report an invalid-EOL error on every file even though the content is correct. Run `git config core.autocrlf input` in this repository before relying on a local PHPCS result.
 
 ## 5. Security rules for agents
 
