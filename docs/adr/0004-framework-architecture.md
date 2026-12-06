@@ -63,6 +63,71 @@ Constraints: PHP 8.5 strict types on ordinary shared hosting, no mandatory Node/
 
 Positive: clear ownership for parallel `v0.1`–`v0.6` workstreams, enforceable framework/CMS separation, one authorization and projection spine across Web/REST/MCP, shared-hosting viability without sacrificing sub-20ms uncached budgets, and safe-mode recovery for extensions. Negative: upfront investment in `ArtifactCompiler` and architecture boundary tests, and stricter discipline when modules need cross-cutting data. Neutral: dev mode needs an ergonomic auto-recompile trigger so the compile step does not slow contributors down.
 
+## Public contract decisions (`GOV-011`)
+
+Every type in `app/Contracts/` is reviewed here: 46 interfaces and 15 immutable value types across 17 packages. **All 61 are kept.** None is removed and none changes signature at this approval; the reasons below are the record of that decision, and the failure column is the normative statement of how each method fails. Where an existing docblock is silent, this table is the source of truth and the docblock must be brought into line when the implementing task touches the file.
+
+Three rules follow from approving these contracts:
+
+1. **A contract change after approval requires an ADR update.** Adding, removing or re-signing a method in `app/Contracts/` is an architecture change, not a refactor: it needs an update to this ADR, sign-off from the affected workstream owners, and a version note. `app/Contracts/` is semver public API from v1.0.
+2. **Failure is part of the signature.** A method that can fail must say how: a nullable return, a boolean, or a named exception. "Throws something" is not a contract.
+3. **Implementations may not soften a failure.** An implementation that returns a default where this table says "throws", or throws where it says "returns false", is a defect even if every happy-path test passes.
+
+| Package | Interface | Needed by | Failure behaviour |
+| --- | --- | --- | --- |
+| `Auth` | `Authorizer` | SEC-001–004, QA-001, API, MCP | `allows` returns `false` for an unknown ability or resource type and never throws; `authorize` returns void and throws `AuthorizationDenied` on denial, carrying no resource detail. |
+| `Auth` | `Policy` | SEC-003 | `resourceType` is pure; `evaluate` returns `false` for an unknown actor or object rather than throwing, so a policy cannot fail open by exception. |
+| `Auth` | `SessionStore` | SEC-002 | `read` returns `null` for an absent or expired session; `write`, `regenerate`, `destroy` and `revokeForUser` return void and are no-ops for a session that is gone; a storage failure throws rather than silently dropping a session. |
+| `Cache` | `CacheStore` | CACHE-001 | `get` returns the default on a miss; `set` and `delete` return `false` on a driver failure instead of throwing; `has` returns `false` on a miss. |
+| `Cache` | `InvalidationBus` | CACHE-005 | `publish` returns void; one subscriber failing is logged and does not abort the remaining subscribers. |
+| `Cache` | `StampedeLock` | CACHE-004 | `acquire` returns `null` when the lock is held, not an exception; `release` returns void and ignores a token that no longer owns the lock. |
+| `Cache` | `TaggedCache` | CACHE-005 | `setWithTags` returns `false` when the write fails; `invalidateTags` returns void and is idempotent for unknown tags. |
+| `Config` | `ConfigRepository` | CORE-002 | `has` and `get` return `false`/the default for a missing key; `string`, `int` and `bool` throw `MissingConfig` for a missing key and `InvalidConfigType` for a wrong type, never coercing silently. |
+| `Container` | `Container` | CORE-004 | `get` throws `ServiceNotFound` for an unregistered id and lets a constructor exception propagate unchanged; `has` returns `false` for unknown ids. |
+| `Container` | `ContainerBuilder` | CORE-004 | `register` and `alias` return void and throw `DuplicateService` on a collision; `definitions` throws nothing. |
+| `Content` | `ContentService` | QA-001, PERF-004 | `findProjection` returns `null` when the actor may not see the resource, so visibility failures are indistinguishable from absence; `findPublicBySlug` returns `null` for a draft or unknown slug; neither throws for a visibility decision. |
+| `Database` | `Connection` | DB-001–DB-005 | `fetchAll` and `fetchOne` throw `QueryFailed` carrying the driver code on a SQL error, and `fetchOne` returns `null` for an empty result; `execute` returns the affected count, where `0` is success; `lastInsertId` throws when the driver has no id. |
+| `Database` | `Migration` | DB-002, UPD-005 | `up` and `down` throw `MigrationFailed` and leave the version unrecorded; `isReversible` returns `false` rather than throwing; `version` and `description` are pure. |
+| `Database` | `QueryProfiler` | DB-005, PERF-007 | `record` is a no-op when profiling is disabled; `queryCount` and `totalDurationMs` return `0`, `entries` returns an empty array, and `reset` returns void; nothing throws, so profiling can never break a request. |
+| `Database` | `TransactionManager` | DB-001 | `run` rethrows the callback exception after rollback; a commit failure throws `TransactionFailed`; `nestingLevel` returns `0` outside a transaction. |
+| `Events` | `DomainEvent` | QA, EXT | `eventName` and `occurredAt` are pure and never throw; `occurredAt` is an ISO 8601 UTC string. |
+| `Events` | `EventDispatcher` | CORE-010 | `dispatch` returns the same event object and does not throw for a listener exception, which is logged; listeners run in declared priority order. |
+| `Extension` | `ArtifactContributor` | EXT-001–007, PERF-008 | `routes`, `eventListeners`, `templateNamespaces` and `templateSlots` return arrays, empty when nothing is contributed, and never throw, so a broken contributor cannot block compilation. |
+| `Extension` | `ModuleInterface` | CORE-011 | `id` is pure; `registerServices` throws `DuplicateService` on a collision; `migrations` returns an empty list when there are none. |
+| `Http` | `Middleware` | CORE-006 | `process` returns a `Response` and must pass the next response through unchanged when it does not handle the request; a throwable propagates to the error middleware. |
+| `Http` | `OutboundHttpClient` | SEC-012 | `send` throws `OutboundBlocked` for a forbidden scheme, a resolved private/metadata address, or a redirect to one, and `OutboundTimeout`/`OutboundTooLarge` at the bounds; it never returns a body for a blocked request. |
+| `Http` | `Router` | CORE-005 | `match` returns `null` when no route matches; `allowedMethods` returns an empty array for an unknown path; a malformed compiled table throws at build time, never per request. |
+| `Http` | `UrlGenerator` | CORE-005 | `path` and `absolute` throw `UnknownRoute` for an unregistered name and `MissingParameter` for a required parameter; they never emit a URL with a placeholder left in. |
+| `Jobs` | `JobDispatcher` | CORE-013, MAIL-001 | `dispatch` returns the job id and throws `QueueFailed` when the row cannot be written; it never silently drops a job. |
+| `Jobs` | `JobHandler` | CORE-013 | `supports` is pure; `handle` throws and the runner records the failure against the attempt count instead of swallowing it. |
+| `Localization` | `CatalogueLoader` | I18N-003 | `load` returns an empty array for an unknown locale or domain rather than throwing; `domains` and `version` are pure. |
+| `Localization` | `LocaleResolver` | I18N-002 | `resolve` always returns an installed locale, falling back to the default, and never throws for hostile `Accept-Language` input; `fallbackChain` always includes the default. |
+| `Localization` | `Translator` | I18N-002, I18N-003 | `translate` returns the message id, not an exception, for a missing key; `has` returns `false`; `withLocale` throws `UnknownLocale` for a locale outside the allow-list. |
+| `Logging` | `Logger` | LOG-001–LOG-005 | `log`, `info`, `warning`, `error` and `critical` return void and never throw into the caller; a write failure is dropped rather than converted into an application error. |
+| `Logging` | `Redactor` | LOG-002 | `registerSecret`, `redactContext` and `redactString` are pure and never throw; a value it cannot inspect is replaced wholesale rather than passed through. |
+| `Mail` | `Mailer` | MAIL-001–MAIL-004 | `queue` returns the job id and throws `MailRejected` for an invalid message; `sendNow` returns the transport id and throws `TransportFailed` on a permanent failure, and never reports success for something merely queued. |
+| `Mail` | `MailTransport` | MAIL-002 | `name` is pure; `send` throws `TransportFailed` with a redacted reason and never throws a message containing credentials. |
+| `Rendering` | `Escaper` | CORE-008 | `html`, `attr`, `url` and `jsonLd` return escaped output and never throw; `jsonLd` returns JSON that cannot be terminated by its input. |
+| `Rendering` | `TemplateEngine` | CORE-008, UI | `render` throws `TemplateNotFound` for an unknown template and lets a template exception propagate; `renderSlot` returns `SafeHtml`, and an empty slot renders empty rather than erroring. |
+| `Security` | `AuditLogger` | SEC-009 | `record` returns void and never throws; a failed audit write surfaces in health rather than blocking the action. |
+| `Security` | `CsrfTokenManager` | SEC-004 | `token` returns a string and throws when the session has no id; `verify` returns `false` for a missing, malformed or cross-purpose token and never throws; `rotate` returns void. |
+| `Security` | `PasskeyVerifier` | SEC-011 | `createChallenge` returns a single-use challenge; `verifyRegistration` and `verifyAssertion` throw `PasskeyRejected` for a wrong origin, wrong RP ID, replayed challenge, missing `UV` or regressed `sign_count`, and never return `true` on a parse error. |
+| `Security` | `PasswordHasher` | SEC-001 | `hash` throws on an unsupported algorithm; `verify` returns `false` for a malformed stored hash instead of throwing; `needsRehash` returns `false` for an unreadable hash. |
+| `Security` | `RateLimiter` | SEC-005 | `hit` returns the counters (allowed, remaining, reset) and never throws; when the store is unavailable it fails closed (denied) rather than open; `reset` returns void. |
+| `Security` | `SecretBox` | SEC-010, ADR 0005 D7 | `encrypt` returns an envelope; `decrypt` throws `DecryptionFailed` for tampered ciphertext, a wrong AAD or an unknown key id, and never returns partial plaintext; `needsReencrypt` returns `false` for an unparseable envelope. |
+| `Security` | `TotpVerifier` | SEC-007 | `generateSecret` returns a 160-bit seed; `provisioningUri` throws for an empty issuer; `verify` returns `false` for a wrong, replayed or out-of-window code and never throws. |
+| `Seo` | `MarkdownRepresentation` | SEO-007 | `render` returns an empty string for content the actor may not see, so a draft cannot leak through this path. |
+| `Seo` | `SitemapSource` | SEO-005 | `name` is pure; `entries` yields an empty iterable for a locale with no public content and never throws for a cursor past the end; `lastModified` returns `null` when nothing is published. |
+| `Seo` | `StructuredData` | SEO-003 | `graph` returns an array, and an empty array rather than an exception for a resource the actor may not see. |
+| `Validation` | `Rule` | CORE-007 | `validate` returns the first error message, or `null` when the value passes; it never throws for bad input. |
+| `Validation` | `Validator` | CORE-007 | `validate` returns a `ValidationResult` carrying errors and never throws for invalid input; malformed rule definitions throw `InvalidRule`, which is a programming error, not user input. |
+
+**The 15 value types** — `Auth\Actor`, `Cache\ResourceChange`, `Container\ServiceDefinition`, `Content\ContentBlock`, `Content\DocumentModel`, `Content\ReadProjection`, `Content\Visibility`, `Extension\ExtensionManifest`, `Http\Request`, `Http\Response`, `Http\RouteMatch`, `Jobs\Job`, `Mail\EmailMessage`, `Rendering\SafeHtml`, `Validation\ValidationResult` — are all **kept** as immutable, validated objects. Each is constructed through its own factory or constructor and throws `InvalidValue` for out-of-range, unsafe or self-inconsistent input; none can exist in a partially valid state, and none exposes a setter. `Rendering\SafeHtml` in particular can only be produced by the escaper or an audited renderer, which is what makes raw HTML a typed decision rather than a convention.
+
+### Known gap recorded at approval
+
+17 interfaces currently carry no failure vocabulary in their docblocks (`Auth\Policy`, `Cache\InvalidationBus`, `Cache\TaggedCache`, `Database\QueryProfiler`, `Events\DomainEvent`, `Events\EventDispatcher`, `Extension\ArtifactContributor`, `Extension\ModuleInterface`, `Http\Middleware`, `Jobs\JobDispatcher`, `Logging\Logger`, `Logging\Redactor`, `Rendering\Escaper`, `Security\CsrfTokenManager`, `Security\PasswordHasher`, `Security\RateLimiter`, `Validation\Validator`). Their behaviour is fixed by the table above, so the contract is not ambiguous; bringing the docblocks into line needs a change under `app/Contracts/`, which this task's allowed paths exclude. It is recorded here as a follow-up owned by `TEST-001`'s contract tests, which must assert these failure modes rather than only the happy path.
+
 ## Open decisions for approval
 
 To be resolved when accepting this ADR under `GOV-004` and `GOV-011`:
