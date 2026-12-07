@@ -48,7 +48,28 @@ final class RequestFactory
         /** @var array<string, mixed> $query */
         $query = $_GET;
 
-        $body = @file_get_contents('php://input');
+        // Refuse a declared oversize before reading anything. CONTENT_LENGTH is the
+        // client's claim, so it never replaces the real check in build(), but it costs
+        // one comparison and stops the common oversized POST from being buffered at all.
+        $declared = $server['CONTENT_LENGTH'] ?? null;
+
+        if (is_numeric($declared) && (int) $declared > $this->limits->maxBodyBytes) {
+            throw new HttpRequestRejected(413, 'The request body is too large.');
+        }
+
+        // Read at most one byte past the ceiling, so the buffer is bounded while build()
+        // can still tell "exactly at the limit" from "over it". An unbounded read would
+        // exhaust memory on a small shared host before the size check ever ran.
+        /** @var int<0, max> $readBytes */
+        $readBytes = $this->limits->maxBodyBytes + 1;
+
+        $body = file_get_contents(
+            'php://input',
+            false,
+            null,
+            0,
+            $readBytes
+        );
 
         return $this->build($server, $query, is_string($body) ? $body : '');
     }
@@ -176,21 +197,85 @@ final class RequestFactory
     }
 
     /**
-     * Lowercase, drop the port and a trailing dot, so "Example.com:8443." matches "example.com".
+     * Parse a Host header strictly, rejecting anything that is not a bare host plus an
+     * optional valid port.
+     *
+     * Stripping "everything after the last colon" is the bug this replaces: it turns
+     * `example.com:80@evil.com` into `example.com`, and `example.com...` into a trusted
+     * host. A Host header is attacker-controlled, so it is parsed rather than trimmed —
+     * any character that is not part of a hostname or a valid port is a rejection.
      */
-    private function normalizeHost(string $host): string
+    private function normalizeHost(string $raw): string
     {
-        $host = strtolower(trim($host));
+        $host = strtolower(trim($raw));
 
-        if (str_starts_with($host, '[')) {
-            // IPv6 literal: keep the address, drop the port.
-            $end = strpos($host, ']');
-            $host = $end === false ? $host : substr($host, 0, $end + 1);
-        } elseif (($colon = strrpos($host, ':')) !== false) {
-            $host = substr($host, 0, $colon);
+        if ($host === '') {
+            throw new HttpRequestRejected(400, 'The Host header is empty.');
         }
 
-        return rtrim($host, '.');
+        // Userinfo can never appear in a Host header; "@" is the giveaway for
+        // "example.com:80@evil.com" where the real destination is evil.com.
+        if (str_contains($host, '@')) {
+            throw new HttpRequestRejected(400, 'The Host header contains userinfo.');
+        }
+
+        if (str_starts_with($host, '[')) {
+            $end = strpos($host, ']');
+
+            if ($end === false) {
+                throw new HttpRequestRejected(400, 'The Host header has an unterminated IPv6 literal.');
+            }
+
+            $address = substr($host, 0, $end + 1);
+            $rest = substr($host, $end + 1);
+
+            if ($rest !== '') {
+                if (preg_match('/^:(\d{1,5})$/', $rest, $matches) !== 1) {
+                    throw new HttpRequestRejected(400, 'The Host header has an invalid port.');
+                }
+
+                $this->assertPortRange((int) $matches[1]);
+            }
+
+            return $address;
+        }
+
+        if (substr_count($host, ':') > 1) {
+            throw new HttpRequestRejected(400, 'The Host header has more than one port separator.');
+        }
+
+        if (($colon = strpos($host, ':')) !== false) {
+            $port = substr($host, $colon + 1);
+            $host = substr($host, 0, $colon);
+
+            if (preg_match('/^\d{1,5}$/', $port) !== 1) {
+                throw new HttpRequestRejected(400, 'The Host header has an invalid port.');
+            }
+
+            $this->assertPortRange((int) $port);
+        }
+
+        // A fully-qualified name may end in exactly one dot; a second one is malformed.
+        if (str_ends_with($host, '.')) {
+            $host = substr($host, 0, -1);
+        }
+
+        if ($host === '') {
+            throw new HttpRequestRejected(400, 'The Host header is empty.');
+        }
+
+        if (preg_match('/^[a-z0-9]([a-z0-9._-]*[a-z0-9])?$/', $host) !== 1) {
+            throw new HttpRequestRejected(400, 'The Host header contains disallowed characters.');
+        }
+
+        return $host;
+    }
+
+    private function assertPortRange(int $port): void
+    {
+        if ($port < 1 || $port > 65535) {
+            throw new HttpRequestRejected(400, 'The Host header has an out-of-range port.');
+        }
     }
 
     /**

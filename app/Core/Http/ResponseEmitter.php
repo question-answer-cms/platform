@@ -26,11 +26,23 @@ final class ResponseEmitter
     public function prepare(Response $response, bool $headRequest = false): EmittedResponse
     {
         $headers = [];
+        $seen = [];
 
         foreach ($response->headers as $name => $values) {
-            foreach (is_array($values) ? $values : [$values] as $value) {
+            $lower = strtolower($name);
+            // PHP's header() replaces by default, so a repeated header such as
+            // Set-Cookie would silently overwrite the earlier value. The first
+            // occurrence replaces; every later one appends.
+            $replace = !isset($seen[$lower]);
+            $seen[$lower] = true;
+
+            foreach (is_array($values) ? $values : [$values] as $index => $value) {
                 self::assertSafeHeader($name, $value);
-                $headers[] = ['name' => $name, 'value' => $value];
+                $headers[] = [
+                    'name' => $name,
+                    'value' => $value,
+                    'replace' => $replace && $index === 0,
+                ];
             }
         }
 
@@ -58,7 +70,7 @@ final class ResponseEmitter
             http_response_code($emitted->status);
 
             foreach ($emitted->headers as $header) {
-                header($header['name'] . ': ' . $header['value']);
+                header($header['name'] . ': ' . $header['value'], $header['replace']);
             }
         }
 

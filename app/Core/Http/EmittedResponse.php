@@ -14,7 +14,8 @@ namespace QuestionAnswer\Core\Http;
 final readonly class EmittedResponse
 {
     /**
-     * @param list<array{name: string, value: string}> $headers
+     * @param list<array{name: string, value: string, replace: bool}> $headers `replace` is
+     *                                                                             false for a repeated header name, so the emitter appends instead of overwriting
      */
     public function __construct(
         public int $status,

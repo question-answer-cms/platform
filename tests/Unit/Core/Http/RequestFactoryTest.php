@@ -85,9 +85,52 @@ final class RequestFactoryTest extends TestCase
 
     public function testAcceptsAHostThatCarriesAPortOrATrailingDot(): void
     {
-        $request = $this->factory()->build($this->server(['HTTP_HOST' => 'Example.COM:8443.']), [], '');
+        // The trailing dot belongs to the hostname, so it comes before the port.
+        $request = $this->factory()->build($this->server(['HTTP_HOST' => 'Example.COM.:8443']), [], '');
 
         self::assertSame('example.com', $request->host);
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function malformedHosts(): iterable
+    {
+        // The original normalisation stripped everything after the last colon, so this
+        // first vector resolved to the trusted "example.com" while pointing at evil.com.
+        yield 'userinfo after a port' => ['example.com:80@evil.com'];
+        yield 'non-numeric port' => ['example.com:notaport'];
+        yield 'trailing garbage after an IPv6 literal' => ['[::1]evil.com'];
+        yield 'several trailing dots' => ['example.com...'];
+        yield 'out-of-range port' => ['example.com:70000'];
+        yield 'zero port' => ['example.com:0'];
+        yield 'negative port' => ['example.com:-1'];
+        yield 'two port separators' => ['example.com:80:90'];
+        yield 'empty port' => ['example.com:'];
+        yield 'leading dot' => ['.example.com'];
+        yield 'underscore at the start' => ['_.example.com'];
+    }
+
+    #[DataProvider('malformedHosts')]
+    public function testRefusesAMalformedHostEvenWhenItContainsATrustedName(string $host): void
+    {
+        $this->expectException(HttpRequestRejected::class);
+
+        $this->factory()->build($this->server(['HTTP_HOST' => $host]), [], '');
+    }
+
+    public function testAcceptsAnIpv6LiteralWithAPort(): void
+    {
+        $request = $this->factory(['[::1]'])->build($this->server(['HTTP_HOST' => '[::1]:8080']), [], '');
+
+        self::assertSame('[::1]', $request->host);
+    }
+
+    public function testRefusesAnIpv6LiteralWithTrailingGarbage(): void
+    {
+        $this->expectException(HttpRequestRejected::class);
+
+        $this->factory(['[::1]'])->build($this->server(['HTTP_HOST' => '[::1]x']), [], '');
     }
 
     public function testRefusesAnUnknownHost(): void
@@ -199,6 +242,23 @@ final class RequestFactoryTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
 
         new RequestFactory([]);
+    }
+
+    public function testADeclaredOversizeBodyIsRefusedBeforeReadingTheStream(): void
+    {
+        // The declared length is the client's claim, but a header-only refusal stops the
+        // common oversized POST from ever being buffered.
+        $_SERVER['CONTENT_LENGTH'] = '999999999';
+        $_SERVER['HTTP_HOST'] = 'example.com';
+
+        try {
+            $this->expectException(HttpRequestRejected::class);
+            $this->expectExceptionMessage('too large');
+
+            $this->factory(limits: new RequestLimits(maxBodyBytes: 16))->fromGlobals();
+        } finally {
+            unset($_SERVER['CONTENT_LENGTH'], $_SERVER['HTTP_HOST']);
+        }
     }
 
     public function testTheFactoryDoesNotTrustAForwardedProtocolHeader(): void

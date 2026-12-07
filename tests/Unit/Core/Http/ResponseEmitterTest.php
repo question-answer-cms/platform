@@ -38,12 +38,23 @@ final class ResponseEmitterTest extends TestCase
         self::assertSame('created', $emitted->body);
         self::assertSame(
             [
-                ['name' => 'Content-Type', 'value' => 'text/html; charset=utf-8'],
-                ['name' => 'Set-Cookie', 'value' => 'a=1; Path=/'],
-                ['name' => 'Set-Cookie', 'value' => 'b=2; Path=/'],
+                ['name' => 'Content-Type', 'value' => 'text/html; charset=utf-8', 'replace' => true],
+                ['name' => 'Set-Cookie', 'value' => 'a=1; Path=/', 'replace' => true],
+                ['name' => 'Set-Cookie', 'value' => 'b=2; Path=/', 'replace' => false],
             ],
             $emitted->headers
         );
+    }
+
+    public function testARepeatedHeaderAppendsInsteadOfReplacing(): void
+    {
+        // PHP's header() replaces by default; without this flag the second Set-Cookie
+        // would silently drop the first, logging the user out of whichever cookie lost.
+        $emitted = $this->emitter()->prepare(new Response(200, '', [
+            'Set-Cookie' => ['a=1', 'b=2', 'c=3'],
+        ]));
+
+        self::assertSame([true, false, false], array_column($emitted->headers, 'replace'));
     }
 
     public function testAHeadRequestKeepsHeadersAndDropsTheBody(): void
@@ -103,6 +114,6 @@ final class ResponseEmitterTest extends TestCase
         $emitted = $this->emitter()->prepare(new Response(418, 'teapot', ['X-Reason' => 'RFC 2324']));
 
         self::assertSame(418, $emitted->status);
-        self::assertSame([['name' => 'X-Reason', 'value' => 'RFC 2324']], $emitted->headers);
+        self::assertSame([['name' => 'X-Reason', 'value' => 'RFC 2324', 'replace' => true]], $emitted->headers);
     }
 }
