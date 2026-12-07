@@ -38,11 +38,21 @@ final class CompiledEventDispatcherTest extends TestCase
 
         $built = [];
         $container = $this->container([
-            'listener.low' => fn (): object => $this->recordingListener('low', $trace),
-            'listener.default.first' => fn (): object => $this->recordingListener('default-1', $trace),
-            'listener.high' => fn (): object => $this->recordingListener('high', $trace),
-            'listener.default.second' => fn (): object => $this->recordingListener('default-2', $trace),
-            'listener.medium' => fn (): object => $this->recordingListener('medium', $trace),
+            'listener.low' => function () use (&$trace): object {
+                return $this->recordingListener('low', $trace);
+            },
+            'listener.default.first' => function () use (&$trace): object {
+                return $this->recordingListener('default-1', $trace);
+            },
+            'listener.high' => function () use (&$trace): object {
+                return $this->recordingListener('high', $trace);
+            },
+            'listener.default.second' => function () use (&$trace): object {
+                return $this->recordingListener('default-2', $trace);
+            },
+            'listener.medium' => function () use (&$trace): object {
+                return $this->recordingListener('medium', $trace);
+            },
         ], $built);
 
         $dispatcher = new CompiledEventDispatcher($builder->compile(), $container);
@@ -64,8 +74,12 @@ final class CompiledEventDispatcherTest extends TestCase
 
         $built = [];
         $container = $this->container([
-            'listener.sample' => fn (): object => $this->recordingListener('sample', $trace),
-            'listener.other' => fn (): object => $this->recordingListener('other', $trace),
+            'listener.sample' => function () use (&$trace): object {
+                return $this->recordingListener('sample', $trace);
+            },
+            'listener.other' => function () use (&$trace): object {
+                return $this->recordingListener('other', $trace);
+            },
         ], $built);
 
         $dispatcher = new CompiledEventDispatcher($builder->compile(), $container);
@@ -113,7 +127,9 @@ final class CompiledEventDispatcherTest extends TestCase
                     }
                 };
             },
-            'listener.never' => fn (): object => $this->recordingListener('never', $trace),
+            'listener.never' => function () use (&$trace): object {
+                return $this->recordingListener('never', $trace);
+            },
         ], $built);
 
         $dispatcher = new CompiledEventDispatcher($builder->compile(), $container);
@@ -140,7 +156,9 @@ final class CompiledEventDispatcherTest extends TestCase
 
         $built = [];
         $container = $this->container([
-            'listener.one' => fn (): object => $this->recordingListener('one', $trace),
+            'listener.one' => function () use (&$trace): object {
+                return $this->recordingListener('one', $trace);
+            },
         ], $built);
 
         $dispatcher = new CompiledEventDispatcher($builder->compile(), $container);
@@ -162,7 +180,9 @@ final class CompiledEventDispatcherTest extends TestCase
 
         $built = [];
         $container = $this->container([
-            'listener.by_class' => fn (): object => $this->recordingListener('by-class', $trace),
+            'listener.by_class' => function () use (&$trace): object {
+                return $this->recordingListener('by-class', $trace);
+            },
             'listener.by_name' => static function () use (&$trace): object {
                 return new class ($trace) {
                     /** @var list<string> */
@@ -209,7 +229,9 @@ final class CompiledEventDispatcherTest extends TestCase
                     throw new RuntimeException('Downstream sink unavailable');
                 }
             },
-            'listener.survivor' => fn (): object => $this->recordingListener('survivor', $trace),
+            'listener.survivor' => function () use (&$trace): object {
+                return $this->recordingListener('survivor', $trace);
+            },
         ], $built);
 
         $dispatcher = new CompiledEventDispatcher($builder->compile(), $container, $logger);
@@ -237,7 +259,9 @@ final class CompiledEventDispatcherTest extends TestCase
         $built = [];
         $container = $this->container([
             'listener.not_callable' => static fn (): object => new stdClass(),
-            'listener.ok' => fn (): object => $this->recordingListener('ok', $trace),
+            'listener.ok' => function () use (&$trace): object {
+                return $this->recordingListener('ok', $trace);
+            },
         ], $built);
 
         $dispatcher = new CompiledEventDispatcher($builder->compile(), $container, $logger);
