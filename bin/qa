@@ -12,10 +12,19 @@ declare(strict_types=1);
  *
  * Unlike the front controller this channel may name the absolute artifact path:
  * STDERR belongs to the operator, not to an anonymous visitor.
+ *
+ * `qa migrate` and `qa migrate:rollback` run the same MigrationRunner the browser
+ * installer uses, so an upgrade applied from the shell and one applied from the
+ * installer are the same sequence.
  */
 
 use QuestionAnswer\Core\Bootstrap\CompiledArtifactMissing;
 use QuestionAnswer\Core\Bootstrap\Kernel;
+use QuestionAnswer\Core\Database\MigrationLock;
+use QuestionAnswer\Core\Database\MigrateCommand;
+use QuestionAnswer\Core\Database\MigrationRunner;
+use QuestionAnswer\Core\Database\PdoConnection;
+use QuestionAnswer\Core\Database\PdoTransactionManager;
 
 $root = dirname(__DIR__);
 
@@ -29,6 +38,12 @@ if (!is_file($autoload)) {
 }
 
 require $autoload;
+
+$command = $argv[1] ?? null;
+
+if ($command === 'migrate' || $command === 'migrate:rollback') {
+    exit(runMigrations($root, $command === 'migrate:rollback'));
+}
 
 try {
     $kernel = Kernel::fromCompiledArtifacts($root . '/storage/compiled');
@@ -44,3 +59,58 @@ $kernel->boot();
 fwrite(STDOUT, "QuestionAnswer kernel booted from compiled configuration.\n");
 
 exit(0);
+
+/**
+ * Run the shared migration command against the configured database.
+ *
+ * The connection comes from QA_DB_DSN (a PDO DSN) with QA_DB_USER and QA_DB_PASSWORD.
+ * The installer will pass its own connection to the same runner instead; that shared
+ * runner is what keeps the two sequences identical.
+ */
+function runMigrations(string $root, bool $down): int
+{
+    $dsn = getenv('QA_DB_DSN');
+
+    if (!is_string($dsn) || $dsn === '') {
+        fwrite(STDERR, "No database configured: set QA_DB_DSN, for example\n");
+        fwrite(STDERR, "  QA_DB_DSN='mysql:host=127.0.0.1;dbname=questionanswer' bin/qa migrate\n");
+
+        return 1;
+    }
+
+    try {
+        $pdo = new PDO($dsn, (string) getenv('QA_DB_USER'), (string) getenv('QA_DB_PASSWORD'), [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]);
+
+        /** @var list<class-string> $classes */
+        $classes = require $root . '/database/migrations.php';
+
+        $migrations = [];
+
+        foreach ($classes as $class) {
+            $migrations[] = new $class();
+        }
+
+        $runner = new MigrationRunner(
+            new PdoConnection($pdo),
+            new PdoTransactionManager($pdo),
+            new MigrationLock($pdo),
+        );
+
+        $command = new MigrateCommand(
+            $runner,
+            $migrations,
+            static function (string $line): void {
+                fwrite(STDOUT, $line . "\n");
+            },
+        );
+
+        return $command->run($down);
+    } catch (Throwable $exception) {
+        fwrite(STDERR, 'Migration aborted: ' . $exception->getMessage() . "\n");
+
+        return 1;
+    }
+}
