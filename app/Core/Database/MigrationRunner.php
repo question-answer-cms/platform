@@ -166,14 +166,20 @@ final class MigrationRunner
         $checksum = self::checksum($migration);
 
         try {
-            $this->transactions->run(function () use ($migration, $version, $checksum): void {
+            // The version is recorded after the migration's statements complete, not inside the
+            // same transaction: both supported engines commit DDL implicitly, so a transaction
+            // cannot span a `CREATE TABLE` and a row insert. DATA_MODEL states this — a
+            // migration is not atomic — and the journal is what makes a partial run visible.
+            $this->transactions->run(function () use ($migration): mixed {
                 $migration->up($this->connection);
 
-                $this->connection->execute(
-                    'INSERT INTO ' . self::TABLE . ' (version, description, checksum, applied_at) VALUES (?, ?, ?, ?)',
-                    [$version, $migration->description(), $checksum, gmdate('Y-m-d\TH:i:s\Z')]
-                );
+                return null;
             });
+
+            $this->connection->execute(
+                'INSERT INTO ' . self::TABLE . ' (version, description, checksum, applied_at) VALUES (?, ?, ?, ?)',
+                [$version, $migration->description(), $checksum, gmdate('Y-m-d\TH:i:s\Z')]
+            );
         } catch (MigrationFailed $failure) {
             throw $failure;
         } catch (Throwable $exception) {
@@ -186,11 +192,13 @@ final class MigrationRunner
         $version = $migration->version();
 
         try {
-            $this->transactions->run(function () use ($migration, $version): void {
+            $this->transactions->run(function () use ($migration): mixed {
                 $migration->down($this->connection);
 
-                $this->connection->execute('DELETE FROM ' . self::TABLE . ' WHERE version = ?', [$version]);
+                return null;
             });
+
+            $this->connection->execute('DELETE FROM ' . self::TABLE . ' WHERE version = ?', [$version]);
         } catch (Throwable $exception) {
             throw new MigrationFailed($version, $exception->getMessage(), $exception);
         }

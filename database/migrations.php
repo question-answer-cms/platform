@@ -7,7 +7,9 @@
  * list in one file (rather than each module discovering its own) is what lets the installer
  * and `bin/qa migrate` share exactly one sequence.
  *
- * Entries are `Migration` implementation class names.
+ * The classes live under `app/Core/Database/Migrations/`, not `database/migrations/`: the
+ * PSR-4 root maps `QuestionAnswer\` to `app/`, and `composer.json` is outside this task's
+ * paths, so a class outside `app/` would be neither autoloadable nor statically analysable.
  *
  * @return list<class-string>
  */
@@ -15,5 +17,17 @@
 declare(strict_types=1);
 
 return [
-    // Core migrations are added here as the schema tasks land (DB-003 onwards).
+    QuestionAnswer\Core\Database\Migrations\CreateUsers::class,
+    QuestionAnswer\Core\Database\Migrations\CreateRoles::class,
+    QuestionAnswer\Core\Database\Migrations\CreatePermissions::class,
+    QuestionAnswer\Core\Database\Migrations\CreateRoleUser::class,
+    QuestionAnswer\Core\Database\Migrations\CreateRolePermission::class,
+    QuestionAnswer\Core\Database\Migrations\CreateContentNodes::class,
+    QuestionAnswer\Core\Database\Migrations\CreateContentRevisions::class,
+    QuestionAnswer\Core\Database\Migrations\CreateSessions::class,
+    QuestionAnswer\Core\Database\Migrations\CreateTokens::class,
+    QuestionAnswer\Core\Database\Migrations\CreateJobs::class,
+    QuestionAnswer\Core\Database\Migrations\CreateAuditEvents::class,
+    QuestionAnswer\Core\Database\Migrations\CreateSettings::class,
+    QuestionAnswer\Core\Database\Migrations\AddContentNodesCurrentRevisionForeignKey::class,
 ];

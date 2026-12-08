@@ -46,7 +46,9 @@ final class PdoTransactionManager implements TransactionManager
             $this->level--;
 
             if ($this->level === 0) {
-                $this->pdo->rollBack();
+                if ($this->pdo->inTransaction()) {
+                    $this->pdo->rollBack();
+                }
             } else {
                 $this->pdo->exec('ROLLBACK TO SAVEPOINT ' . $savepoint);
             }
@@ -57,7 +59,13 @@ final class PdoTransactionManager implements TransactionManager
         $this->level--;
 
         if ($this->level === 0) {
-            $this->pdo->commit();
+            // A statement that the engine commits implicitly — DDL on MySQL and MariaDB — ends
+            // the transaction underneath us. Committing again would throw "There is no active
+            // transaction", so the close is conditional. This is why a DDL migration is not
+            // atomic on those engines, as DATA_MODEL states.
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->commit();
+            }
         } else {
             $this->pdo->exec('RELEASE SAVEPOINT ' . $savepoint);
         }
