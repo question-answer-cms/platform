@@ -66,6 +66,19 @@ final class PdoConnection implements Connection
     }
 
     /**
+     * Run a statement that takes no parameters, such as DDL.
+     *
+     * Not every supported engine accepts `CREATE TABLE` through the prepared-statement
+     * protocol, and there is nothing to bind in one, so this is the single path that bypasses
+     * `prepare()`. It is not part of the `Connection` contract: schema migrations detect it
+     * with `method_exists()` and fall back to `execute()` when a connection lacks it.
+     */
+    public function exec(string $sql): void
+    {
+        $this->pdo->exec($sql);
+    }
+
+    /**
      * The parameters are typed as mixed on purpose: the public methods promise `scalar|null`,
      * and this guard is what turns a caller who ignores that promise into an exception
      * instead of a driver-level surprise halfway through execution.
