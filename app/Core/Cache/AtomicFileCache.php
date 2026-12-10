@@ -136,8 +136,23 @@ final class AtomicFileCache implements TaggedCache
 
             $path = $this->tagPath($tag);
             $this->ensureDirectory(dirname($path));
-            $this->writeAtomically($path, (string) json_encode(['v' => $this->tagVersion($tag) + 1], JSON_THROW_ON_ERROR));
+
+            // Monotonic: at least one more than what is on disk, and never behind wall-clock time.
+            // Two processes invalidating the same tag can otherwise read the same version and write
+            // the same successor, losing one increment — and an entry written between them would
+            // then survive an invalidation that was supposed to retire it.
+            $next = max($this->tagVersion($tag) + 1, time());
+
+            $this->writeAtomically($path, (string) json_encode(['v' => $next], JSON_THROW_ON_ERROR));
         }
+    }
+
+    /**
+     * The current version of a tag, exposed so operators and tests can watch it advance.
+     */
+    public function tagVersionOf(string $tag): int
+    {
+        return $this->tagVersion($tag);
     }
 
     /**
