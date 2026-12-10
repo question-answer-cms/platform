@@ -41,7 +41,28 @@ final class AtomicFileCache implements TaggedCache
         private readonly string $directory,
         private readonly int $fileMode = 0640,
         private readonly int $directoryMode = 0750,
+        private readonly float $jitterRatio = 0.1,
     ) {
+        if ($this->jitterRatio < 0.0 || $this->jitterRatio > 1.0) {
+            throw new InvalidArgumentException('The jitter ratio must be between 0 and 1.');
+        }
+    }
+
+    /**
+     * The extra seconds added to a TTL, up to the configured share of it.
+     *
+     * Jitter exists to stop a cohort of entries written together - a sitemap rebuild, a deploy that
+     * warms the cache - from expiring in the same second and stampeding the database together. Ten
+     * percent is enough to spread the cohort and small enough that callers still get roughly the TTL
+     * they asked for.
+     */
+    public function jitterSeconds(int $ttlSeconds): int
+    {
+        if ($this->jitterRatio <= 0.0) {
+            return 0;
+        }
+
+        return random_int(0, (int) ceil($ttlSeconds * $this->jitterRatio));
     }
 
     public function get(string $key, mixed $default = null): mixed
@@ -73,10 +94,11 @@ final class AtomicFileCache implements TaggedCache
         }
 
         $now = time();
+        $freshUntil = $now + $ttlSeconds + $this->jitterSeconds($ttlSeconds);
 
         $payload = [
-            'fresh' => $now + $ttlSeconds,
-            'stale' => $now + $ttlSeconds + max(0, $staleSeconds),
+            'fresh' => $freshUntil,
+            'stale' => $freshUntil + max(0, $staleSeconds),
             'tags' => $versions,
             'value' => $value,
         ];
