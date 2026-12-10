@@ -141,6 +141,62 @@ abstract class CacheStoreContractTestCase extends TestCase
         self::assertSame('t', $this->store()->get('page:tag'));
     }
 
+    public function testTwoTagsAreInvalidatedInOneCall(): void
+    {
+        $store = $this->store();
+        $store->setWithTags('page:a', 'a', 60, ['question:42']);
+        $store->setWithTags('page:b', 'b', 60, ['tag:php']);
+
+        $store->invalidateTags(['question:42', 'tag:php']);
+
+        self::assertNull($this->store()->get('page:a'));
+        self::assertNull($this->store()->get('page:b'));
+    }
+
+    public function testAnEntryCarryingTwoTagsIsRetiredByEitherOne(): void
+    {
+        $store = $this->store();
+        $store->setWithTags('page:a', 'a', 60, ['question:42', 'tag:php']);
+
+        $store->invalidateTags(['tag:php']);
+
+        self::assertNull(
+            $this->store()->get('page:a'),
+            'retiring any one of an entry\'s tags must retire the entry'
+        );
+    }
+
+    public function testAHiddenResourceIsNeverServedAfterItsVisibilityTagIsInvalidated(): void
+    {
+        $store = $this->store();
+
+        // The page was rendered for a visitor who could see an unpublished question.
+        $store->setWithTags('page:q42', 'draft-rendering', 3600, ['question:42', 'visibility:private'], 3600);
+
+        self::assertSame('draft-rendering', $this->store()->get('page:q42'));
+
+        // The question is published. The visibility tag retires every rendering made under the old
+        // visibility, so a stale private rendering cannot be served as if it were public.
+        $store->invalidateTags(['visibility:private']);
+
+        self::assertNull(
+            $this->store()->get('page:q42'),
+            'a stale rendering of a hidden resource must never be served'
+        );
+    }
+
+    public function testInvalidatingOneTagLeavesUnrelatedEntriesOnDiskAndReadable(): void
+    {
+        $store = $this->store();
+        $store->setWithTags('page:questions', 'q', 60, ['question:42']);
+        $store->setWithTags('page:tags', 't', 60, ['tag:php']);
+
+        $store->invalidateTags(['question:42']);
+
+        self::assertSame('t', $this->store()->get('page:tags'));
+        self::assertTrue($this->store()->has('page:tags'));
+    }
+
     public function testAnEntryRewrittenAfterInvalidationIsServedAgain(): void
     {
         $store = $this->store();
