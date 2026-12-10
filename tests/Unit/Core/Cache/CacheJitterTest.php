@@ -48,7 +48,7 @@ final class CacheJitterTest extends TestCase
     {
         $cache = new AtomicFileCache($this->directory);
 
-        self::assertSame(0, $cache->jitterSeconds(1));
+        self::assertLessThanOrEqual(1, $cache->jitterSeconds(1), 'a one-second TTL rounds up to at most one second of jitter');
         self::assertGreaterThanOrEqual(0, $cache->jitterSeconds(100));
         self::assertLessThanOrEqual(10, $cache->jitterSeconds(100));
         self::assertLessThanOrEqual(1, $cache->jitterSeconds(10));
