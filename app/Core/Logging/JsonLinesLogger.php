@@ -9,6 +9,7 @@ use DateTimeZone;
 use InvalidArgumentException;
 use JsonException;
 use QuestionAnswer\Contracts\Logging\Logger;
+use QuestionAnswer\Contracts\Logging\Redactor;
 use stdClass;
 
 /**
@@ -36,12 +37,19 @@ final class JsonLinesLogger implements Logger
     public function __construct(
         private readonly string $path,
         private readonly RequestId $requestId,
+        private readonly ?Redactor $redactor = null,
+        private readonly string $channel = 'app',
     ) {
     }
 
     public function withRequestId(RequestId $requestId): self
     {
-        return new self($this->path, $requestId);
+        return new self($this->path, $requestId, $this->redactor, $this->channel);
+    }
+
+    public function withChannel(string $channel): self
+    {
+        return new self($this->path, $this->requestId, $this->redactor, $channel);
     }
 
     public function log(string $level, string $message, array $context = []): void
@@ -52,10 +60,16 @@ final class JsonLinesLogger implements Logger
             throw new InvalidArgumentException(sprintf('"%s" is not a PSR-3 log level.', $level));
         }
 
+        if ($this->redactor !== null) {
+            $message = $this->redactor->redactString($message);
+            $context = $this->redactor->redactContext($context);
+        }
+
         try {
             $line = json_encode([
                 'time' => $this->timestamp(),
                 'level' => $normalized,
+                'channel' => $this->channel,
                 'message' => $message,
                 'request_id' => $this->requestId->value,
                 // An empty context is an object, not an array, so every line has the same shape.
