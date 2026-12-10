@@ -129,6 +129,18 @@ final class AtomicFileCache implements TaggedCache
         return $this->readEntry($key) !== null;
     }
 
+    /**
+     * True when the entry exists but is past its fresh window and inside its stale window.
+     *
+     * The store contract has no staleness signal — `get()` returns stale values on purpose — so
+     * single-flight coordination asks here instead.
+     */
+    public function isStale(string $key): bool
+    {
+        $entry = $this->readEntry($key);
+
+        return $entry !== null && time() > $entry['fresh'];
+    }
     public function invalidateTags(array $tags): void
     {
         foreach ($tags as $tag) {
