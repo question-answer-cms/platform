@@ -58,7 +58,10 @@ final class AtomicFileCacheTest extends CacheStoreContractTestCase
 
     private function cache(): AtomicFileCache
     {
-        return $this->cache ??= new AtomicFileCache($this->directory);
+        // Jitter off: the contract suite asserts that a TTL means a TTL, and jitter has its own
+        // tests in CacheJitterTest. Leaving it on made the expiry test flaky in CI, where the
+        // second-granularity clock plus up to a second of jitter could outlive a two-second sleep.
+        return $this->cache ??= new AtomicFileCache($this->directory, jitterRatio: 0.0);
     }
 
     /**
