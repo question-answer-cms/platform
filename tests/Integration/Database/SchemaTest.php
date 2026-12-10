@@ -212,7 +212,11 @@ final class SchemaTest extends TestCase
     {
         $this->runner()->up($this->migrations);
 
-        self::assertSame(['PRIMARY', 'jobs_dedupe', 'jobs_dequeue'], $this->indexesOn('jobs'));
+        self::assertSame(
+            ['PRIMARY', 'jobs_dedupe', 'jobs_dequeue', 'jobs_type'],
+            $this->indexesOn('jobs'),
+            'jobs_type is added by 0014 for the CORE-013 queue; engine: ' . $this->engine()
+        );
         self::assertSame(
             ['PRIMARY', 'audit_events_actor_fk', 'audit_events_retention', 'audit_events_target'],
             $this->indexesOn('audit_events')

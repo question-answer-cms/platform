@@ -53,3 +53,20 @@ The benchmark harness (`PERF-006`) runs fixed workloads against generated fixtur
 ## Shared hosting
 
 The baseline must pass with stock shared-hosting settings: OPcache enabled, no APCu, no Redis, no preloading, no JIT, no worker process. Those are uplifts detected at install and reported as capabilities, never requirements. Preloading requires a persistent process and php.ini access and is unsupported on Windows; JIT is disabled by default since PHP 8.4 and is not assumed.
+
+### What the installer detects
+
+`PERF-003` adds an inspector the installer runs and the admin health page reports. It separates two questions that are easy to confuse: whether the **baseline** is met, and which **uplifts** are available.
+
+| Setting | Baseline floor (must be met) | Uplift (may be raised) |
+| --- | --- | --- |
+| `opcache.enable` | `1` | - |
+| `opcache.memory_consumption` | 128 MB | 256 MB |
+| `opcache.max_accelerated_files` | 10000 | 20000 |
+| `opcache.interned_strings_buffer` | stock 8 MB | 16 MB |
+| `opcache.validate_timestamps` | `1` (any host) | `0` in production only |
+
+The floors are the stock values HOST-001 measured, so meeting the budget never depends on a setting an ordinary host does not have. `opcache.validate_timestamps=0` is recommended for production only: in development it would hide a changed file until the cache is cleared, and the installer reports it as an uplift rather than a requirement.
+
+`opcache.preload` and `opcache.file_cache` are reported as **capabilities**. Neither changes whether the baseline is met, and the framework must behave identically with both absent — a test asserts that preloading on or off does not alter the baseline verdict.
+
