@@ -25,6 +25,9 @@ use QuestionAnswer\Core\Database\MigrateCommand;
 use QuestionAnswer\Core\Database\MigrationRunner;
 use QuestionAnswer\Core\Database\PdoConnection;
 use QuestionAnswer\Core\Database\PdoTransactionManager;
+use QuestionAnswer\Core\Jobs\DatabaseJobQueue;
+use QuestionAnswer\Core\Jobs\JobRegistry;
+use QuestionAnswer\Core\Jobs\JobRunner;
 
 $root = dirname(__DIR__);
 
@@ -43,6 +46,10 @@ $command = $argv[1] ?? null;
 
 if ($command === 'migrate' || $command === 'migrate:rollback') {
     exit(runMigrations($root, $command === 'migrate:rollback'));
+}
+
+if ($command === 'jobs:run') {
+    exit(runJobs(array_slice($argv, 2)));
 }
 
 try {
@@ -110,6 +117,63 @@ function runMigrations(string $root, bool $down): int
         return $command->run($down);
     } catch (Throwable $exception) {
         fwrite(STDERR, 'Migration aborted: ' . $exception->getMessage() . "\n");
+
+        return 1;
+    }
+}
+/**
+ * Run one bounded batch of queued jobs: `bin/qa jobs:run [--limit=N] [--budget=MS]`.
+ *
+ * No job handlers are registered in this build yet — handler registration arrives with the
+ * modules that own each job type — so a queued job today is dead-lettered with a clear error
+ * rather than silently ignored. The command exists now because the installer and the
+ * opportunistic runner must share one entry point, exactly as `migrate` does.
+ */
+function runJobs(array $arguments): int
+{
+    $dsn = getenv('QA_DB_DSN');
+
+    if (!is_string($dsn) || $dsn === '') {
+        fwrite(STDERR, "No database configured: set QA_DB_DSN before running jobs.\n");
+
+        return 1;
+    }
+
+    $limit = 10;
+    $budget = 500;
+
+    foreach ($arguments as $argument) {
+        if (preg_match('/^--limit=(\d+)$/', $argument, $m) === 1) {
+            $limit = max(1, (int) $m[1]);
+        }
+
+        if (preg_match('/^--budget=(\d+)$/', $argument, $m) === 1) {
+            $budget = max(1, (int) $m[1]);
+        }
+    }
+
+    try {
+        $pdo = new PDO($dsn, (string) getenv('QA_DB_USER'), (string) getenv('QA_DB_PASSWORD'), [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]);
+
+        $queue = new DatabaseJobQueue(new PdoConnection($pdo));
+        $runner = new JobRunner($queue, new JobRegistry(), $limit, $budget);
+
+        $report = $runner->run();
+
+        fwrite(STDOUT, sprintf(
+            "processed=%d failed=%d dead_lettered=%d deferred=%s\n",
+            $report->processed,
+            $report->failed,
+            $report->deadLettered,
+            $report->deferred ? 'yes' : 'no'
+        ));
+
+        return 0;
+    } catch (Throwable $exception) {
+        fwrite(STDERR, 'Job run aborted: ' . $exception->getMessage() . "\n");
 
         return 1;
     }
