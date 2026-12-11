@@ -39,17 +39,18 @@ final class JsonLinesLogger implements Logger
         private readonly RequestId $requestId,
         private readonly ?Redactor $redactor = null,
         private readonly string $channel = 'app',
+        private readonly ?LogWriter $writer = null,
     ) {
     }
 
     public function withRequestId(RequestId $requestId): self
     {
-        return new self($this->path, $requestId, $this->redactor, $this->channel);
+        return new self($this->path, $requestId, $this->redactor, $this->channel, $this->writer);
     }
 
     public function withChannel(string $channel): self
     {
-        return new self($this->path, $this->requestId, $this->redactor, $channel);
+        return new self($this->path, $this->requestId, $this->redactor, $channel, $this->writer);
     }
 
     public function log(string $level, string $message, array $context = []): void
@@ -81,10 +82,13 @@ final class JsonLinesLogger implements Logger
             return;
         }
 
-        $this->ensureDirectory();
+        // A logger must never fail the request it is observing; the writer swallows I/O errors.
+        $this->logWriter()->write($line);
+    }
 
-        // A logger must never fail the request it is observing.
-        @file_put_contents($this->path, $line, FILE_APPEND | LOCK_EX);
+    private function logWriter(): LogWriter
+    {
+        return $this->writer ?? new AppendLogWriter($this->path);
     }
 
     public function info(string $message, array $context = []): void
@@ -156,14 +160,5 @@ final class JsonLinesLogger implements Logger
         return (new DateTimeImmutable(sprintf('@%.6F', microtime(true))))
             ->setTimezone(new DateTimeZone('UTC'))
             ->format('Y-m-d\TH:i:s.v\Z');
-    }
-
-    private function ensureDirectory(): void
-    {
-        $directory = dirname($this->path);
-
-        if (!is_dir($directory)) {
-            @mkdir($directory, 0775, true);
-        }
     }
 }
