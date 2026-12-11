@@ -172,6 +172,7 @@ final class SchemaTest extends TestCase
                 'content_revisions',
                 'jobs',
                 'permissions',
+            'rate_limits',
                 'role_permission',
                 'role_user',
                 'roles',

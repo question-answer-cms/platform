@@ -31,4 +31,5 @@ return [
     QuestionAnswer\Core\Database\Migrations\CreateSettings::class,
     QuestionAnswer\Core\Database\Migrations\AddContentNodesCurrentRevisionForeignKey::class,
     QuestionAnswer\Core\Database\Migrations\AddJobsTypeAndMaxAttempts::class,
+    QuestionAnswer\Core\Database\Migrations\CreateRateLimits::class,
 ];
