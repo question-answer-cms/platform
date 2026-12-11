@@ -1,0 +1,75 @@
+{
+    "environment": {
+        "php": "8.5.12",
+        "os": "Windows",
+        "sapi": "cli",
+        "cpu_count": 1,
+        "recorded_at": "2026-12-11T02:00:08Z"
+    },
+    "options": {
+        "iterations": 200,
+        "warmup": 20
+    },
+    "scenarios": [
+        {
+            "name": "cache.write",
+            "iterations": 200,
+            "p50_ms": 1.1872,
+            "p95_ms": 1.5426,
+            "p99_ms": 1.8686,
+            "queries": 0,
+            "bytes": 1024,
+            "memory_delta_bytes": 0
+        },
+        {
+            "name": "cache.read",
+            "iterations": 200,
+            "p50_ms": 0.0878,
+            "p95_ms": 0.152,
+            "p99_ms": 0.2209,
+            "queries": 0,
+            "bytes": 1024,
+            "memory_delta_bytes": 0
+        },
+        {
+            "name": "key.build",
+            "iterations": 200,
+            "p50_ms": 0.0014,
+            "p95_ms": 0.0015,
+            "p99_ms": 0.0015,
+            "queries": 0,
+            "bytes": 66,
+            "memory_delta_bytes": 0
+        },
+        {
+            "name": "route.match",
+            "iterations": 200,
+            "p50_ms": 0.0143,
+            "p95_ms": 0.0318,
+            "p99_ms": 0.045,
+            "queries": 0,
+            "bytes": 1,
+            "memory_delta_bytes": 0
+        },
+        {
+            "name": "middleware.chain",
+            "iterations": 200,
+            "p50_ms": 0.0023,
+            "p95_ms": 0.0024,
+            "p99_ms": 0.0024,
+            "queries": 0,
+            "bytes": 2,
+            "memory_delta_bytes": 0
+        },
+        {
+            "name": "logger.write",
+            "iterations": 200,
+            "p50_ms": 0.1632,
+            "p95_ms": 0.2553,
+            "p99_ms": 0.3179,
+            "queries": 0,
+            "bytes": 1,
+            "memory_delta_bytes": 0
+        }
+    ]
+}
