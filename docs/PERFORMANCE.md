@@ -70,3 +70,18 @@ The floors are the stock values HOST-001 measured, so meeting the budget never d
 
 `opcache.preload` and `opcache.file_cache` are reported as **capabilities**. Neither changes whether the baseline is met, and the framework must behave identically with both absent — a test asserts that preloading on or off does not alter the baseline verdict.
 
+## The harness and the gate
+
+`PERF-006` adds `tools/benchmark_harness.php`, which runs six fixed scenarios against the real components (cache write and read, key building, route matching, a three-stage middleware chain, and logger writes) and reports p50/p95/p99, query count, produced bytes and memory delta. It needs no database, no server and no fixtures, so it runs anywhere, including CI:
+
+```bash
+php tools/benchmark_harness.php --iterations=200 --warmup=20 --json=benchmarks/run.json
+php tools/benchmark_gate.php --baseline=benchmarks/baseline.json --current=benchmarks/run.json
+```
+
+`benchmarks/baseline.json` is committed with the environment that produced it. The gate treats two kinds of metric differently, and the distinction is the whole design:
+
+- **Deterministic metrics** - query count and produced bytes - mean the same thing on every machine, so CI enforces them on every push with a 5% byte tolerance.
+- **Timings** are only comparable on the machine that recorded the baseline. The gate compares p95 only when the environment fingerprint (PHP version, OS family, CPU count) matches **and** `--timings` is passed; otherwise it reports that timings were skipped.
+
+The CI job therefore runs without `--timings`. A gate that fails because a runner is slower than a developer laptop is a gate somebody disables within a week, and once it is disabled it catches nothing. On the reference host, run with `--timings` after recording a fresh baseline there.

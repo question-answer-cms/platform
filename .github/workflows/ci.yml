@@ -62,3 +62,27 @@ jobs:
         run: php vendor/bin/phpstan analyse --no-progress
       - name: Coding standard
         run: php vendor/bin/phpcs --standard=PSR12 --warning-severity=0 app tests
+
+  benchmark:
+    name: Performance gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.5'
+          coverage: none
+          tools: composer
+          extensions: mbstring, dom
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+      # Only the deterministic metrics are enforced here (query count and produced bytes). The
+      # committed timings come from a different machine, and comparing them on a runner would
+      # produce failures that mean nothing; tools/benchmark_gate.php --timings is for a host that
+      # recorded its own baseline.
+      - name: Record a benchmark run
+        run: php tools/benchmark_harness.php --iterations=200 --warmup=20 --json=/tmp/bench.json
+      - name: Enforce the deterministic baseline
+        run: php tools/benchmark_gate.php --baseline=benchmarks/baseline.json --current=/tmp/bench.json
