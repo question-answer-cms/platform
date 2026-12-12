@@ -33,4 +33,5 @@ return [
     QuestionAnswer\Core\Database\Migrations\AddJobsTypeAndMaxAttempts::class,
     QuestionAnswer\Core\Database\Migrations\CreateRateLimits::class,
     QuestionAnswer\Core\Database\Migrations\AddSessionsIdleExpiry::class,
+    QuestionAnswer\Core\Database\Migrations\AddReplyContentNodeType::class,
 ];
