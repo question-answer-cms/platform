@@ -34,4 +34,5 @@ return [
     QuestionAnswer\Core\Database\Migrations\CreateRateLimits::class,
     QuestionAnswer\Core\Database\Migrations\AddSessionsIdleExpiry::class,
     QuestionAnswer\Core\Database\Migrations\AddReplyContentNodeType::class,
+    QuestionAnswer\Core\Database\Migrations\CreateCsrfTokens::class,
 ];
