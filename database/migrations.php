@@ -35,4 +35,5 @@ return [
     QuestionAnswer\Core\Database\Migrations\AddSessionsIdleExpiry::class,
     QuestionAnswer\Core\Database\Migrations\AddReplyContentNodeType::class,
     QuestionAnswer\Core\Database\Migrations\CreateCsrfTokens::class,
+    QuestionAnswer\Core\Database\Migrations\CreateMfaCredentials::class,
 ];
