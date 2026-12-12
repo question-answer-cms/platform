@@ -32,4 +32,5 @@ return [
     QuestionAnswer\Core\Database\Migrations\AddContentNodesCurrentRevisionForeignKey::class,
     QuestionAnswer\Core\Database\Migrations\AddJobsTypeAndMaxAttempts::class,
     QuestionAnswer\Core\Database\Migrations\CreateRateLimits::class,
+    QuestionAnswer\Core\Database\Migrations\AddSessionsIdleExpiry::class,
 ];
