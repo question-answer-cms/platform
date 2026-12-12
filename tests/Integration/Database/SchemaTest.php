@@ -202,6 +202,7 @@ final class SchemaTest extends TestCase
                 // InnoDB creates an index for a foreign-key column that has none of its own.
                 'content_nodes_current_revision_fk',
                 'content_nodes_list',
+                'content_nodes_locale_slug',
                 'content_nodes_parent',
                 'content_nodes_public',
                 'content_nodes_thread',
