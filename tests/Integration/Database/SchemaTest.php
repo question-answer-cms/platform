@@ -171,6 +171,8 @@ final class SchemaTest extends TestCase
                 'content_nodes',
                 'content_revisions',
                 'jobs',
+                'mfa_credentials',
+                'mfa_recovery_codes',
                 'permissions',
             'rate_limits',
                 'role_permission',
