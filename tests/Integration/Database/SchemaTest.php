@@ -168,6 +168,8 @@ final class SchemaTest extends TestCase
         self::assertSame(
             [
                 'audit_events',
+                'collection_questions',
+                'collections',
                 'content_nodes',
                 'content_revisions',
                 'csrf_tokens',
@@ -175,6 +177,7 @@ final class SchemaTest extends TestCase
                 'mfa_credentials',
                 'mfa_recovery_codes',
                 'permissions',
+                'question_topics',
                 'rate_limits',
                 'role_permission',
                 'role_user',
@@ -184,6 +187,7 @@ final class SchemaTest extends TestCase
                 'sessions',
                 'settings',
                 'tokens',
+                'topics',
                 'users',
             ],
             $this->tables(),
