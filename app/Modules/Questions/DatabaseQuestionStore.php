@@ -55,12 +55,21 @@ final class DatabaseQuestionStore implements QuestionStore
 
         $this->connection->execute(
             'INSERT INTO content_revisions (id, node_id, body_blocks, editor_id, created_at) VALUES (?, ?, ?, ?, ?)',
-            [$id, $nodeId, $encoded, $editorId, gmdate('Y-m-d H:i:s')]
+            [$id, $nodeId, $encoded, $editorId, $this->now()]
         );
 
         return $id;
     }
 
+
+    /**
+     * Microsecond precision matters: two revisions written in the same second would otherwise tie,
+     * and with random ids as the tie-break the "latest" revision could be the older one.
+     */
+    private function now(): string
+    {
+        return (new \DateTimeImmutable())->format('Y-m-d H:i:s.u');
+    }
     public function latestRevision(string $nodeId): ?array
     {
         $row = $this->connection->fetchOne(
