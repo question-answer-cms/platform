@@ -40,4 +40,5 @@ return [
     QuestionAnswer\Core\Database\Migrations\AddAnswerCount::class,
     QuestionAnswer\Core\Database\Migrations\CreateTaxonomyTables::class,
     QuestionAnswer\Core\Database\Migrations\AddModerationAndVerification::class,
+    QuestionAnswer\Core\Database\Migrations\CreateVotesAndAcceptedAnswers::class,
 ];
