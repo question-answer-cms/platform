@@ -37,4 +37,5 @@ return [
     QuestionAnswer\Core\Database\Migrations\CreateCsrfTokens::class,
     QuestionAnswer\Core\Database\Migrations\CreateMfaCredentials::class,
     QuestionAnswer\Core\Database\Migrations\AddQuestionTitleAndSlug::class,
+    QuestionAnswer\Core\Database\Migrations\AddAnswerCount::class,
 ];
