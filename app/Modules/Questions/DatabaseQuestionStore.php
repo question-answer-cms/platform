@@ -77,10 +77,16 @@ final class DatabaseQuestionStore implements QuestionStore
             [$nodeId]
         );
 
-        if ($row === null) {
-            return null;
-        }
+        return $row === null ? null : $this->decodeRevision($row);
+    }
 
+    /**
+     * @param array<string, mixed> $row
+     *
+     * @return array{id: string, blocks: list<array{type: string, data: array<string, mixed>}>}|null
+     */
+    private function decodeRevision(array $row): ?array
+    {
         try {
             /** @var mixed $decoded */
             $decoded = json_decode((string) $row['body_blocks'], true, 64, JSON_THROW_ON_ERROR);
@@ -106,7 +112,19 @@ final class DatabaseQuestionStore implements QuestionStore
 
         return ['id' => (string) $row['id'], 'blocks' => $blocks];
     }
+    public function revision(string $nodeId, string $revisionId): ?array
+    {
+        $row = $this->connection->fetchOne(
+            'SELECT id, body_blocks FROM content_revisions WHERE node_id = ? AND id = ?',
+            [$nodeId, $revisionId]
+        );
 
+        if ($row === null) {
+            return null;
+        }
+
+        return $this->decodeRevision($row);
+    }
     public function titleAndSlug(string $nodeId): ?array
     {
         $row = $this->connection->fetchOne('SELECT title, slug FROM content_nodes WHERE id = ?', [$nodeId]);
