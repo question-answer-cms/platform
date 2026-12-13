@@ -38,4 +38,5 @@ return [
     QuestionAnswer\Core\Database\Migrations\CreateMfaCredentials::class,
     QuestionAnswer\Core\Database\Migrations\AddQuestionTitleAndSlug::class,
     QuestionAnswer\Core\Database\Migrations\AddAnswerCount::class,
+    QuestionAnswer\Core\Database\Migrations\CreateTaxonomyTables::class,
 ];
