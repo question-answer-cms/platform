@@ -189,6 +189,7 @@ final class SchemaTest extends TestCase
                 'tokens',
                 'topics',
                 'users',
+                'votes',
             ],
             $this->tables(),
             'engine: ' . $this->engine()
@@ -202,6 +203,7 @@ final class SchemaTest extends TestCase
         self::assertSame(
             [
                 'PRIMARY',
+                'content_nodes_accepted_answer_fk',
                 'content_nodes_author',
                 // InnoDB creates an index for a foreign-key column that has none of its own.
                 'content_nodes_current_revision_fk',
