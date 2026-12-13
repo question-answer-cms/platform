@@ -68,6 +68,16 @@ final class InMemoryQuestionStore implements QuestionStore
         return $revisions === [] ? null : $revisions[count($revisions) - 1];
     }
 
+    public function revision(string $nodeId, string $revisionId): ?array
+    {
+        foreach ($this->revisions[$nodeId] ?? [] as $revision) {
+            if ($revision['id'] === $revisionId) {
+                return $revision;
+            }
+        }
+
+        return null;
+    }
     public function titleAndSlug(string $nodeId): ?array
     {
         if (!isset($this->questions[$nodeId])) {

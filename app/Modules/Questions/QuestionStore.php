@@ -31,6 +31,13 @@ interface QuestionStore
     public function latestRevision(string $nodeId): ?array;
 
     /**
+     * A specific revision of a node, or null when it does not belong to that node.
+     *
+     * @return array{id: string, blocks: list<array{type: string, data: array<string, mixed>}>}|null
+     */
+    public function revision(string $nodeId, string $revisionId): ?array;
+
+    /**
      * @return array{title: string|null, slug: string|null}|null
      */
     public function titleAndSlug(string $nodeId): ?array;
