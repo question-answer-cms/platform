@@ -41,4 +41,5 @@ return [
     QuestionAnswer\Core\Database\Migrations\CreateTaxonomyTables::class,
     QuestionAnswer\Core\Database\Migrations\AddModerationAndVerification::class,
     QuestionAnswer\Core\Database\Migrations\CreateVotesAndAcceptedAnswers::class,
+    QuestionAnswer\Core\Database\Migrations\AddCanonicalAnswersAndCitations::class,
 ];

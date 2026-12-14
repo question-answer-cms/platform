@@ -168,6 +168,7 @@ final class SchemaTest extends TestCase
         self::assertSame(
             [
                 'audit_events',
+                'citations',
                 'collection_questions',
                 'collections',
                 'content_nodes',
@@ -205,6 +206,7 @@ final class SchemaTest extends TestCase
                 'PRIMARY',
                 'content_nodes_accepted_answer_fk',
                 'content_nodes_author',
+                'content_nodes_canonical_answer_fk',
                 // InnoDB creates an index for a foreign-key column that has none of its own.
                 'content_nodes_current_revision_fk',
                 'content_nodes_list',
