@@ -43,6 +43,7 @@ final class SmtpTransport implements MailTransport
         private readonly AddressGuard $guard = new AddressGuard(),
         ?Closure $resolver = null,
         private readonly ?Logger $logger = null,
+        private readonly ?DkimSigner $dkim = null,
     ) {
         $this->resolver = $resolver ?? static function (string $host): array {
             $addresses = [];
@@ -245,6 +246,12 @@ final class SmtpTransport implements MailTransport
                 . "Content-Type: text/html; charset=utf-8\r\n\r\n"
                 . $message->htmlBody . "\r\n"
                 . '--' . $boundary . "--\r\n";
+        }
+
+        if ($this->dkim !== null) {
+            // The signature covers the final headers and body, so it is computed here rather than
+            // passed in through EmailMessage (whose header allow-list has no DKIM-Signature).
+            $headers[] = $this->dkim->sign($headers, $body);
         }
 
         $data = implode("\r\n", $headers) . "\r\n\r\n" . $this->dotStuff($body);
