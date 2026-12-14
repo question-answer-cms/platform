@@ -168,6 +168,7 @@ final class SchemaTest extends TestCase
         self::assertSame(
             [
                 'audit_events',
+                'bookmarks',
                 'citations',
                 'collection_questions',
                 'collections',
@@ -177,6 +178,8 @@ final class SchemaTest extends TestCase
                 'jobs',
                 'mfa_credentials',
                 'mfa_recovery_codes',
+                'notification_preferences',
+                'notifications',
                 'permissions',
                 'question_topics',
                 'rate_limits',
