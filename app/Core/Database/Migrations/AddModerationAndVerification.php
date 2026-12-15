@@ -41,7 +41,7 @@ final class AddModerationAndVerification extends AbstractSchemaMigration
     public function down(Connection $connection): void
     {
         $this->statements($connection, [
-            'ALTER TABLE content_nodes DROP CHECK content_nodes_verification_check',
+            'ALTER TABLE content_nodes DROP CONSTRAINT content_nodes_verification_check',
             'ALTER TABLE content_nodes DROP COLUMN verification_state',
             'ALTER TABLE content_nodes DROP COLUMN locked_at',
             'ALTER TABLE content_nodes DROP COLUMN moderation_reason',
