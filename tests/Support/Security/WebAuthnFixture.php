@@ -66,8 +66,10 @@ final class WebAuthnFixture
             1 => 2,
             3 => -7,
             -1 => 1,
-            -2 => $details['ec']['x'],
-            -3 => $details['ec']['y'],
+            // COSE requires fixed-width 32-byte coordinates; OpenSSL returns them without leading
+            // zeroes, so a coordinate starting with 0x00 is 31 bytes on some platforms.
+            -2 => str_pad($details['ec']['x'], 32, "\0", STR_PAD_LEFT),
+            -3 => str_pad($details['ec']['y'], 32, "\0", STR_PAD_LEFT),
         ]);
 
         return new self($key, $cose, -7);
