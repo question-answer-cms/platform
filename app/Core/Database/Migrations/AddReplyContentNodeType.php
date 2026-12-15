@@ -31,7 +31,7 @@ final class AddReplyContentNodeType extends AbstractSchemaMigration
     public function up(Connection $connection): void
     {
         $this->statements($connection, [
-            'ALTER TABLE content_nodes DROP CHECK content_nodes_type_check',
+            'ALTER TABLE content_nodes DROP CONSTRAINT content_nodes_type_check',
             "ALTER TABLE content_nodes ADD CONSTRAINT content_nodes_type_check "
             . "CHECK (type IN ('question', 'answer', 'clarification', 'comment', 'reply'))",
         ]);
@@ -40,7 +40,7 @@ final class AddReplyContentNodeType extends AbstractSchemaMigration
     public function down(Connection $connection): void
     {
         $this->statements($connection, [
-            'ALTER TABLE content_nodes DROP CHECK content_nodes_type_check',
+            'ALTER TABLE content_nodes DROP CONSTRAINT content_nodes_type_check',
             "ALTER TABLE content_nodes ADD CONSTRAINT content_nodes_type_check "
             . "CHECK (type IN ('question', 'answer', 'clarification', 'comment'))",
         ]);
