@@ -99,6 +99,14 @@ final class ContentNodeRulesTest extends TestCase
         $this->rules->assertCanAttach(ContentNodeType::Reply, $this->node(ContentNodeType::Question, 0));
     }
 
+    public function testACommentDepthLimitIsEnforced(): void
+    {
+        $this->rules->assertCanAttach(ContentNodeType::Comment, $this->node(ContentNodeType::Reply, 3));
+
+        $this->expectException(ContentNodeRejected::class);
+
+        $this->rules->assertCanAttach(ContentNodeType::Comment, $this->node(ContentNodeType::Reply, 4));
+    }
     public function testANonRootTypeWithoutAParentIsRefused(): void
     {
         $this->expectException(ContentNodeRejected::class);
