@@ -21,7 +21,7 @@ final class ContentNodeRules
      * - an **answer** answers a question;
      * - a **clarification** asks about a question or an answer;
      * - a **comment** may hang anywhere a reader can respond;
-     * - a **reply** is always a reply to a comment.
+     * - a **reply** is always a reply to a comment or a clarification.
      *
      * @var array<string, list<ContentNodeType>>
      */
@@ -30,7 +30,7 @@ final class ContentNodeRules
         'answer' => [ContentNodeType::Question],
         'clarification' => [ContentNodeType::Question, ContentNodeType::Answer, ContentNodeType::Clarification],
         'comment' => [ContentNodeType::Question, ContentNodeType::Answer, ContentNodeType::Clarification, ContentNodeType::Reply],
-        'reply' => [ContentNodeType::Comment],
+        'reply' => [ContentNodeType::Comment, ContentNodeType::Clarification],
     ];
 
     /**
