@@ -89,9 +89,10 @@ final class ContentNodeRulesTest extends TestCase
         self::expectNotToPerformAssertions();
     }
 
-    public function testAReplyHangsOnlyBeneathAComment(): void
+    public function testAReplyHangsBeneathACommentOrAClarification(): void
     {
         $this->rules->assertCanAttach(ContentNodeType::Reply, $this->node(ContentNodeType::Comment, 3));
+        $this->rules->assertCanAttach(ContentNodeType::Reply, $this->node(ContentNodeType::Clarification, 2));
 
         $this->expectException(ContentNodeRejected::class);
 
