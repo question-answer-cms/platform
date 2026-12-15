@@ -45,4 +45,5 @@ return [
     QuestionAnswer\Core\Database\Migrations\CreateBookmarksAndNotifications::class,
     QuestionAnswer\Core\Database\Migrations\CreateImportRecords::class,
     QuestionAnswer\Core\Database\Migrations\AddDuplicateAndFulltext::class,
+    QuestionAnswer\Core\Database\Migrations\CreateTranslationGroups::class,
 ];

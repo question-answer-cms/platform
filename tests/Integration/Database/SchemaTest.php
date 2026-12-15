@@ -193,6 +193,8 @@ final class SchemaTest extends TestCase
                 'settings',
                 'tokens',
                 'topics',
+                'translation_groups',
+                'translation_links',
                 'users',
                 'votes',
             ],
