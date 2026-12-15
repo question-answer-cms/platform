@@ -44,4 +44,5 @@ return [
     QuestionAnswer\Core\Database\Migrations\AddCanonicalAnswersAndCitations::class,
     QuestionAnswer\Core\Database\Migrations\CreateBookmarksAndNotifications::class,
     QuestionAnswer\Core\Database\Migrations\CreateImportRecords::class,
+    QuestionAnswer\Core\Database\Migrations\AddDuplicateAndFulltext::class,
 ];
