@@ -35,6 +35,9 @@ declare(strict_types=1);
  * @var string|null $atomFeedTitle
  * @var string|null $jsonFeedUrl
  * @var string|null $jsonFeedTitle
+ * @var string|null $manifestUrl
+ * @var string|null $themeColor
+ * @var bool|null $enablePwa
  */
 ?>
 <!doctype html>
@@ -67,7 +70,16 @@ declare(strict_types=1);
 <?php if (isset($llmsTxtUrl) && $llmsTxtUrl !== '') : ?>
 <link rel="describedby" href="<?= $e->url($llmsTxtUrl) ?>">
 <?php endif; ?>
+<?php if (isset($manifestUrl) && $manifestUrl !== '') : ?>
+<link rel="manifest" href="<?= $e->url($manifestUrl) ?>">
+<?php endif; ?>
+<?php if (isset($themeColor) && $themeColor !== '') : ?>
+<meta name="theme-color" content="<?= $e->attr($themeColor) ?>">
+<?php endif; ?>
 <link rel="stylesheet" href="<?= $e->url($stylesheetUrl) ?>">
+<?php if (isset($enablePwa) && $enablePwa === true) : ?>
+<script src="/assets/pwa-register.js" defer></script>
+<?php endif; ?>
 <?php if (isset($jsonLdGraph) && $jsonLdGraph !== []) : ?>
 <script type="application/ld+json"><?= $e->jsonLd($jsonLdGraph) ?></script>
 <?php endif; ?>
