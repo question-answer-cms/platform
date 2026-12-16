@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace QuestionAnswer\Modules\Seo;
 
-use Psr\Log\LoggerInterface;
 use QuestionAnswer\Contracts\Http\OutboundHttpClient;
 use QuestionAnswer\Contracts\Jobs\Job;
 use QuestionAnswer\Contracts\Jobs\JobHandler;
+use QuestionAnswer\Contracts\Logging\Logger;
 use RuntimeException;
 
 /**
@@ -23,7 +23,7 @@ final class IndexNowJobHandler implements JobHandler
     public function __construct(
         private readonly IndexNowConfig $config,
         private readonly OutboundHttpClient $httpClient,
-        private readonly ?LoggerInterface $logger = null,
+        private readonly ?Logger $logger = null,
     ) {
     }
 

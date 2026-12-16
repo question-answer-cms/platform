@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace QuestionAnswer\Modules\Seo;
 
-use Psr\Log\LoggerInterface;
 use QuestionAnswer\Contracts\Jobs\Job;
 use QuestionAnswer\Contracts\Jobs\JobDispatcher;
+use QuestionAnswer\Contracts\Logging\Logger;
 use Throwable;
 
 /**
@@ -22,7 +22,7 @@ final class IndexNowPublisher
     public function __construct(
         private readonly IndexNowConfig $config,
         private readonly JobDispatcher $dispatcher,
-        private readonly ?LoggerInterface $logger = null,
+        private readonly ?Logger $logger = null,
     ) {
     }
 
@@ -62,7 +62,9 @@ final class IndexNowPublisher
         $uniqueUrls = array_keys($valid);
         $jobIds = [];
 
-        foreach (array_chunk($uniqueUrls, $this->config->maxUrlsPerBatch) as $batch) {
+        $batchSize = max(1, $this->config->maxUrlsPerBatch);
+
+        foreach (array_chunk($uniqueUrls, $batchSize) as $batch) {
             try {
                 $jobIds[] = $this->dispatcher->dispatch(new Job(
                     type: self::JOB_TYPE,
