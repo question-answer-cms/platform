@@ -149,9 +149,16 @@ final class SettingsAndAppearanceTest extends TestCase
             }
         };
 
-        /** @param list<string> $tags */
         $recordInvalidate = function (array $tags): void {
-            $this->invalidatedTags[] = $tags;
+            $clean = [];
+
+            foreach ($tags as $tag) {
+                if (is_string($tag)) {
+                    $clean[] = $tag;
+                }
+            }
+
+            $this->invalidatedTags[] = $clean;
         };
 
         $cache = new class ($recordInvalidate) implements TaggedCache {
