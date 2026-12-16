@@ -96,7 +96,7 @@ final class SitemapIndexAndStreamedShardsTest extends TestCase
                     }
                 }
             },
-            lastModifiedResolver: static fn (string $locale): ?string => $locale === 'en'
+            lastModifiedResolver: static fn (string $locale): string => $locale === 'en'
                 ? '2026-11-15T12:30:00Z'
                 : '2026-11-12T09:15:00Z',
         );
@@ -193,7 +193,7 @@ final class SitemapIndexAndStreamedShardsTest extends TestCase
                     'visibility' => Visibility::DELETED,
                 ];
             },
-            lastModifiedResolver: static fn (string $locale): ?string => '2026-12-01T10:00:00Z',
+            lastModifiedResolver: static fn (string $locale): string => '2026-12-01T10:00:00Z',
         );
 
         $generator = new StreamingSitemapGenerator(self::BASE_URL, $this->outputDir);
@@ -238,7 +238,7 @@ final class SitemapIndexAndStreamedShardsTest extends TestCase
                     ];
                 }
             },
-            lastModifiedResolver: static fn (string $locale): ?string => '2026-12-01T00:00:00Z',
+            lastModifiedResolver: static fn (string $locale): string => '2026-12-01T00:00:00Z',
         );
 
         $byteCap = 600;
@@ -309,7 +309,7 @@ final class SitemapIndexAndStreamedShardsTest extends TestCase
                 }
             }
 
-            public function lastModified(string $locale): ?string
+            public function lastModified(string $locale): string
             {
                 return '2026-12-16T03:00:00Z';
             }
@@ -365,7 +365,7 @@ final class SitemapIndexAndStreamedShardsTest extends TestCase
                 ];
             }
 
-            public function lastModified(string $locale): ?string
+            public function lastModified(string $locale): string
             {
                 return '2026-12-01T00:00:00Z';
             }

@@ -220,7 +220,7 @@ final class StreamingSitemapGenerator
                 }
             }
 
-            if ($fetchedInPage === 0 || $fetchedInPage < $this->pageSize || $lastLoc === null || $lastLoc === $cursor) {
+            if ($fetchedInPage === 0 || $fetchedInPage < $this->pageSize || $lastLoc === $cursor) {
                 break;
             }
 
