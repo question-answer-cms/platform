@@ -28,7 +28,12 @@ final readonly class SearchQuery
         public string $answered = 'any',
         public int $limit = 20,
         public ?string $cursor = null,
+        public ?string $locale = null,
     ) {
+        if ($this->locale !== null) {
+            LocaleTextNormalizer::canonicalLocale($this->locale);
+        }
+
         if ($this->topic !== null && preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $this->topic) !== 1) {
             throw SearchRejected::because('the topic filter is not a valid slug');
         }

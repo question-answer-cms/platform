@@ -125,6 +125,11 @@ final class SearchService
         ];
         $params = array_merge($relevanceParams, [$text, $actorId]);
 
+        if ($query->locale !== null) {
+            $conditions[] = 'locale = ?';
+            $params[] = LocaleTextNormalizer::canonicalLocale($query->locale);
+        }
+
         if ($query->status !== 'any') {
             $conditions[] = 'status = ?';
             $params[] = $query->status;
