@@ -505,4 +505,62 @@
     color: var(--qa-color-text-muted);
     font-size: var(--qa-text-sm);
   }
+
+  .qa-thread-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--qa-space-3);
+    margin: var(--qa-space-0);
+    padding: var(--qa-space-0);
+    list-style: none;
+  }
+
+  .qa-thread-item[data-depth="1"] {
+    padding-inline-start: var(--qa-thread-indent);
+  }
+
+  .qa-thread-item[data-depth="2"] {
+    padding-inline-start: calc(var(--qa-thread-indent) * 2);
+  }
+
+  .qa-thread-item[data-depth="3"] {
+    padding-inline-start: calc(var(--qa-thread-indent) * 3);
+  }
+
+  .qa-thread-node {
+    padding-block: var(--qa-space-3);
+    padding-inline: var(--qa-space-4);
+    border: 1px solid var(--qa-color-border);
+    border-inline-start-width: 3px;
+    border-radius: var(--qa-radius-md);
+    background-color: var(--qa-color-surface);
+  }
+
+  .qa-thread-node-accepted {
+    border-inline-start-color: var(--qa-color-success);
+  }
+
+  .qa-thread-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--qa-space-3);
+    margin-block-start: var(--qa-space-3);
+  }
+
+  .qa-composer-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--qa-space-3);
+  }
+
+  .qa-composer-textarea {
+    inline-size: 100%;
+    padding-block: var(--qa-space-2);
+    padding-inline: var(--qa-space-3);
+    border: 1px solid var(--qa-color-border);
+    border-radius: var(--qa-radius-md);
+    background-color: var(--qa-color-bg);
+    color: var(--qa-color-text);
+    font: inherit;
+  }
 }
