@@ -29,7 +29,7 @@ final class UsersRolesAndPermissionsTest extends TestCase
     private string $compiledDir = '';
 
     /**
-     * @var array<string, AdminUserRecord>
+     * @var array<int|string, AdminUserRecord>
      */
     private array $users = [];
 
@@ -65,6 +65,13 @@ final class UsersRolesAndPermissionsTest extends TestCase
         if (is_dir($this->compiledDir)) {
             rmdir($this->compiledDir);
         }
+    }
+
+    private function user(string $id): AdminUserRecord
+    {
+        self::assertArrayHasKey($id, $this->users);
+
+        return $this->users[$id];
     }
 
     private function createService(): UserRoleManagementService
@@ -213,7 +220,7 @@ final class UsersRolesAndPermissionsTest extends TestCase
             $service->updateRolesAndPermissions($admin, '1', ['editor']);
             self::fail('Demoting the last active administrator must be refused.');
         } catch (RuntimeException) {
-            self::assertTrue($this->users['1']->isActiveAdmin());
+            self::assertTrue($this->user('1')->isActiveAdmin());
             self::assertSame('last_admin_protected', $this->auditEntries[0]['metadata']['reason']);
         }
 
@@ -222,14 +229,14 @@ final class UsersRolesAndPermissionsTest extends TestCase
             $service->updateRolesAndPermissions($admin, '1', ['admin'], active: false);
             self::fail('Suspending the last active administrator must be refused.');
         } catch (RuntimeException) {
-            self::assertTrue($this->users['1']->active);
+            self::assertTrue($this->user('1')->active);
         }
 
         // Promote a second admin, then demoting the first admin succeeds.
         $service->updateRolesAndPermissions($admin, '2', ['admin']);
         $demoted = $service->updateRolesAndPermissions($admin, '1', ['editor']);
         self::assertSame(['editor'], $demoted->roles);
-        self::assertTrue($this->users['2']->isActiveAdmin());
+        self::assertTrue($this->user('2')->isActiveAdmin());
     }
 
     /**
@@ -276,7 +283,7 @@ final class UsersRolesAndPermissionsTest extends TestCase
             $service->updateRolesAndPermissions($actor, '2', ['admin']);
             self::fail('Unauthorized or non-step-up role change must be denied.');
         } catch (RuntimeException) {
-            self::assertSame(['member'], $this->users['2']->roles);
+            self::assertSame(['member'], $this->user('2')->roles);
             self::assertCount(1, $this->auditEntries);
             self::assertSame('denied', $this->auditEntries[0]['outcome']);
             self::assertSame($expectedReason, $this->auditEntries[0]['metadata']['reason']);
