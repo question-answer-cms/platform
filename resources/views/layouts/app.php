@@ -28,6 +28,7 @@ declare(strict_types=1);
  * @var list<\QuestionAnswer\Modules\Web\HreflangLink>|null $hreflangLinks
  * @var list<\QuestionAnswer\Modules\Web\LanguageSwitchOption>|null $languageSwitcher
  * @var string|null $languageSwitcherLabel
+ * @var array<string, mixed>|null $jsonLdGraph
  */
 ?>
 <!doctype html>
@@ -49,6 +50,9 @@ declare(strict_types=1);
 <?php endforeach; ?>
 <?php endif; ?>
 <link rel="stylesheet" href="<?= $e->url($stylesheetUrl) ?>">
+<?php if (isset($jsonLdGraph) && $jsonLdGraph !== []) : ?>
+<script type="application/ld+json"><?= $e->jsonLd($jsonLdGraph) ?></script>
+<?php endif; ?>
 </head>
 <body>
 <a class="qa-skip-link" href="#main-content"><?= $e->html($skipLabel) ?></a>
