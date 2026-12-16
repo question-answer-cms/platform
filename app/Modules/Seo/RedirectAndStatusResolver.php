@@ -168,7 +168,7 @@ final class RedirectAndStatusResolver
             $path === ''
             || $path[0] !== '/'
             || str_starts_with($path, '//')
-            || str_contains($path, '\\')
+            || str_contains($path, chr(92))
             || preg_match('/[\x00-\x1f\x7f]/', $path) === 1
         ) {
             throw new InvalidArgumentException(sprintf(
