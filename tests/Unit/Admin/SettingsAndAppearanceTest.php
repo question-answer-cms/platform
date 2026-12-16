@@ -244,7 +244,7 @@ final class SettingsAndAppearanceTest extends TestCase
 
     private function adminActor(): Actor
     {
-        return new Actor(userId: '1', roles: ['admin'], authenticated: true, mfaPending: false);
+        return new Actor(userId: '1', state: Actor::STATE_AUTHENTICATED, roles: ['admin']);
     }
 
     public function testAdminUpdatesSettingsEncryptsWriteOnlySecretsAndInvalidatesAffectedCaches(): void
@@ -359,10 +359,10 @@ final class SettingsAndAppearanceTest extends TestCase
     public static function unauthorizedActorProvider(): iterable
     {
         yield 'anonymous' => [Actor::anonymous()];
-        yield 'pending MFA admin' => [new Actor('1', ['admin'], authenticated: true, mfaPending: true)];
-        yield 'bearer token admin' => [new Actor('1', ['admin'], authenticated: true, tokenScopes: ['admin:write'])];
-        yield 'editor role' => [new Actor('2', ['editor'], authenticated: true)];
-        yield 'member role' => [new Actor('3', ['member'], authenticated: true)];
+        yield 'pending MFA admin' => [new Actor(userId: '1', state: Actor::STATE_PENDING_MFA, roles: ['admin'])];
+        yield 'bearer token admin' => [new Actor(userId: '1', state: Actor::STATE_AUTHENTICATED, roles: ['admin'], tokenScopes: ['admin:write'])];
+        yield 'editor role' => [new Actor(userId: '2', state: Actor::STATE_AUTHENTICATED, roles: ['editor'])];
+        yield 'member role' => [new Actor(userId: '3', state: Actor::STATE_AUTHENTICATED, roles: ['member'])];
     }
 
     #[DataProvider('unauthorizedActorProvider')]
