@@ -175,19 +175,19 @@ final class AdminShellAndDashboardTest extends TestCase
             {
                 $this->calls++;
 
-                if ($this->calls === 1) {
-                    return [
+                return match ($this->calls) {
+                    1 => [
                         'published_questions' => '42',
                         'published_answers' => '118',
                         'draft_nodes' => '5',
                         'pending_moderation' => '3',
-                    ];
-                }
-
-                return [
-                    'pending_jobs' => '7',
-                    'failed_jobs' => '0',
-                ];
+                    ],
+                    2 => [
+                        'pending_jobs' => '7',
+                        'failed_jobs' => '0',
+                    ],
+                    default => null,
+                };
             }
 
             public function execute(string $sql, array $params = []): int
