@@ -23,6 +23,10 @@ declare(strict_types=1);
  * @var list<array{label: string, href: string, active: bool}> $navItems
  * @var \QuestionAnswer\Contracts\Rendering\SafeHtml $content
  * @var string $footerText
+ * @var string|null $homeUrl
+ * @var list<\QuestionAnswer\Modules\Web\HreflangLink>|null $hreflangLinks
+ * @var list<\QuestionAnswer\Modules\Web\LanguageSwitchOption>|null $languageSwitcher
+ * @var string|null $languageSwitcherLabel
  */
 ?>
 <!doctype html>
@@ -33,13 +37,27 @@ declare(strict_types=1);
 <meta name="color-scheme" content="light dark">
 <title><?= $e->html($title) ?></title>
 <link rel="canonical" href="<?= $e->url($canonicalUrl) ?>">
+<?php if (isset($hreflangLinks)) : ?>
+<?php foreach ($hreflangLinks as $alternate) : ?>
+<link rel="alternate" hreflang="<?= $e->attr($alternate->hreflang) ?>" href="<?= $e->url($alternate->href) ?>">
+<?php endforeach; ?>
+<?php endif; ?>
 <link rel="stylesheet" href="<?= $e->url($stylesheetUrl) ?>">
 </head>
 <body>
 <a class="qa-skip-link" href="#main-content"><?= $e->html($skipLabel) ?></a>
 <div class="qa-shell">
 <header class="qa-header">
-<a class="qa-brand" href="/"><?= $e->html($siteName) ?></a>
+<a class="qa-brand" href="<?= $e->url($homeUrl ?? '/') ?>"><?= $e->html($siteName) ?></a>
+<?php if (isset($languageSwitcher) && $languageSwitcher !== []) : ?>
+<nav class="qa-lang-switcher" aria-label="<?= $e->attr($languageSwitcherLabel ?? 'Language') ?>">
+<ul class="qa-lang-list">
+<?php foreach ($languageSwitcher as $option) : ?>
+<li><a class="qa-lang-link" href="<?= $e->url($option->href) ?>" hreflang="<?= $e->attr($option->locale) ?>" lang="<?= $e->attr($option->locale) ?>"<?php if ($option->active) : ?> aria-current="true"<?php endif; ?>><?= $e->html($option->label) ?></a></li>
+<?php endforeach; ?>
+</ul>
+</nav>
+<?php endif; ?>
 </header>
 <div class="qa-body">
 <aside class="qa-sidebar">
