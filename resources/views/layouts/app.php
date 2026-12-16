@@ -31,6 +31,10 @@ declare(strict_types=1);
  * @var array<string, mixed>|null $jsonLdGraph
  * @var string|null $markdownAlternateUrl
  * @var string|null $llmsTxtUrl
+ * @var string|null $atomFeedUrl
+ * @var string|null $atomFeedTitle
+ * @var string|null $jsonFeedUrl
+ * @var string|null $jsonFeedTitle
  */
 ?>
 <!doctype html>
@@ -50,6 +54,12 @@ declare(strict_types=1);
 <?php foreach ($hreflangLinks as $alternate) : ?>
 <link rel="alternate" hreflang="<?= $e->attr($alternate->hreflang) ?>" href="<?= $e->url($alternate->href) ?>">
 <?php endforeach; ?>
+<?php endif; ?>
+<?php if (isset($atomFeedUrl) && $atomFeedUrl !== '') : ?>
+<link rel="alternate" type="application/atom+xml" title="<?= $e->attr($atomFeedTitle ?? 'Atom Feed') ?>" href="<?= $e->url($atomFeedUrl) ?>">
+<?php endif; ?>
+<?php if (isset($jsonFeedUrl) && $jsonFeedUrl !== '') : ?>
+<link rel="alternate" type="application/feed+json" title="<?= $e->attr($jsonFeedTitle ?? 'JSON Feed') ?>" href="<?= $e->url($jsonFeedUrl) ?>">
 <?php endif; ?>
 <?php if (isset($markdownAlternateUrl) && $markdownAlternateUrl !== '') : ?>
 <link rel="alternate" type="text/markdown" href="<?= $e->url($markdownAlternateUrl) ?>">
