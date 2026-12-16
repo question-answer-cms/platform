@@ -563,4 +563,77 @@
     color: var(--qa-color-text);
     font: inherit;
   }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgba(13, 18, 20, 0.55);
+  }
+
+  .qa-dialog {
+    padding: var(--qa-space-0);
+    border: 1px solid var(--qa-color-border);
+    border-radius: var(--qa-radius-lg);
+    background-color: var(--qa-color-surface-raised);
+    color: var(--qa-color-text);
+    inline-size: min(32rem, calc(100vw - var(--qa-space-6)));
+    max-block-size: calc(100dvb - var(--qa-space-6));
+    overflow: auto;
+  }
+
+  .qa-dialog-sheet {
+    inset-block-start: auto;
+    inset-block-end: var(--qa-space-0);
+    margin-block-end: var(--qa-space-0);
+    inline-size: 100%;
+    max-inline-size: 36rem;
+    border-end-start-radius: var(--qa-space-0);
+    border-end-end-radius: var(--qa-space-0);
+  }
+
+  .qa-dialog-surface {
+    display: flex;
+    flex-direction: column;
+    gap: var(--qa-space-4);
+    padding-block: var(--qa-space-4);
+    padding-inline: var(--qa-space-5);
+  }
+
+  .qa-dialog-header,
+  .qa-dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--qa-space-3);
+  }
+
+  .qa-theme-switch {
+    display: inline-flex;
+    gap: var(--qa-space-1);
+    padding: var(--qa-space-1);
+    border: 1px solid var(--qa-color-border);
+    border-radius: var(--qa-radius-md);
+    background-color: var(--qa-color-surface);
+  }
+
+  .qa-theme-option {
+    min-block-size: 2.25rem;
+    padding-block: var(--qa-space-1);
+    padding-inline: var(--qa-space-3);
+    border: 1px solid transparent;
+    border-radius: var(--qa-radius-sm);
+    background-color: transparent;
+    color: var(--qa-color-text);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .qa-theme-option[aria-pressed="true"] {
+    background-color: var(--qa-color-brand);
+    color: var(--qa-color-brand-contrast);
+  }
 }
