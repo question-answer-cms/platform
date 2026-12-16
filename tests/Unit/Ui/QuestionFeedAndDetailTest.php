@@ -75,7 +75,7 @@ final class QuestionFeedAndDetailTest extends TestCase
                         'text' => 'Install PHP 8.5 with pdo_mysql, sodium, openssl, and mbstring.',
                     ]),
                 ],
-                visibility: Visibility::Public,
+                visibility: Visibility::PUBLIC,
                 revisionHash: 'rev-' . $id,
                 updatedAt: '2026-12-15T10:00:00Z',
                 authorName: 'Ada Lovelace',
@@ -191,7 +191,7 @@ final class QuestionFeedAndDetailTest extends TestCase
             'question',
             '101',
             'en',
-            Visibility::Public,
+            Visibility::PUBLIC,
             'rev-101',
             static function () use ($uncachedProfiler, $projection): ReadProjection {
                 $uncachedProfiler->record('SELECT id, title, body_text FROM content_nodes WHERE slug = ?', 1.1);
@@ -251,7 +251,7 @@ final class QuestionFeedAndDetailTest extends TestCase
             'question',
             '101',
             'en',
-            Visibility::Public,
+            Visibility::PUBLIC,
             'rev-101',
             static function () use ($warmProfiler, $projection): ReadProjection {
                 $warmProfiler->record('SELECT should_never_run FROM content_nodes', 1.0);
