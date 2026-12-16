@@ -202,6 +202,8 @@ final class AtomAndJsonFeedsTest extends TestCase
 
         $etag = $initialAtom->headers['ETag'];
         $lastModified = $initialAtom->headers['Last-Modified'];
+        self::assertIsString($etag);
+        self::assertIsString($lastModified);
 
         // Exact ETag match returns 304.
         $notModifiedByEtag = $generator->atomResponse(
