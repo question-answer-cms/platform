@@ -1,0 +1,31 @@
+/*
+ * Directional icon mirroring and bidirectional text isolation for RTL locales (UI-007).
+ *
+ * Uses logical selectors only (zero physical -left/-right properties per DESIGN_SYSTEM.md).
+ */
+@layer components {
+  .qa-icon-directional {
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    vertical-align: middle;
+  }
+
+  [dir="rtl"] .qa-icon-directional {
+    transform: scaleX(-1);
+  }
+
+  .qa-icon-nondirectional {
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    vertical-align: middle;
+    transform: none;
+  }
+
+  [dir="rtl"] code,
+  [dir="rtl"] pre {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
