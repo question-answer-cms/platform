@@ -29,6 +29,8 @@ declare(strict_types=1);
  * @var list<\QuestionAnswer\Modules\Web\LanguageSwitchOption>|null $languageSwitcher
  * @var string|null $languageSwitcherLabel
  * @var array<string, mixed>|null $jsonLdGraph
+ * @var string|null $markdownAlternateUrl
+ * @var string|null $llmsTxtUrl
  */
 ?>
 <!doctype html>
@@ -48,6 +50,12 @@ declare(strict_types=1);
 <?php foreach ($hreflangLinks as $alternate) : ?>
 <link rel="alternate" hreflang="<?= $e->attr($alternate->hreflang) ?>" href="<?= $e->url($alternate->href) ?>">
 <?php endforeach; ?>
+<?php endif; ?>
+<?php if (isset($markdownAlternateUrl) && $markdownAlternateUrl !== '') : ?>
+<link rel="alternate" type="text/markdown" href="<?= $e->url($markdownAlternateUrl) ?>">
+<?php endif; ?>
+<?php if (isset($llmsTxtUrl) && $llmsTxtUrl !== '') : ?>
+<link rel="describedby" href="<?= $e->url($llmsTxtUrl) ?>">
 <?php endif; ?>
 <link rel="stylesheet" href="<?= $e->url($stylesheetUrl) ?>">
 <?php if (isset($jsonLdGraph) && $jsonLdGraph !== []) : ?>
