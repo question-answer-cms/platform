@@ -420,3 +420,89 @@
     }
   }
 }
+
+@layer components {
+  .qa-feed-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--qa-space-4);
+    margin-block: var(--qa-space-4);
+    margin-inline: var(--qa-space-0);
+    padding: var(--qa-space-0);
+    list-style: none;
+  }
+
+  .qa-card {
+    padding-block: var(--qa-space-4);
+    padding-inline: var(--qa-space-4);
+    background-color: var(--qa-color-surface);
+    border: 1px solid var(--qa-color-border);
+    border-radius: var(--qa-radius-md);
+  }
+
+  .qa-card-title {
+    margin-block-start: var(--qa-space-0);
+    margin-block-end: var(--qa-space-2);
+    font-size: var(--qa-text-xl);
+    line-height: var(--qa-leading-tight);
+  }
+
+  .qa-card-excerpt {
+    margin-block: var(--qa-space-0) var(--qa-space-3);
+    color: var(--qa-color-text);
+  }
+
+  .qa-card-meta,
+  .qa-question-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--qa-space-3);
+    margin-block: var(--qa-space-3) var(--qa-space-0);
+    color: var(--qa-color-text-muted);
+    font-size: var(--qa-text-sm);
+  }
+
+  .qa-pagination {
+    margin-block-start: var(--qa-space-5);
+  }
+
+  .qa-pagination-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 2.75rem;
+    padding-block: var(--qa-space-2);
+    padding-inline: var(--qa-space-4);
+    border: 1px solid var(--qa-color-border);
+    border-radius: var(--qa-radius-md);
+    background-color: var(--qa-color-surface);
+    color: var(--qa-color-brand);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .qa-topic-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--qa-space-2);
+    margin-block: var(--qa-space-3) var(--qa-space-0);
+    margin-inline: var(--qa-space-0);
+    padding: var(--qa-space-0);
+    list-style: none;
+  }
+
+  .qa-topic-chip {
+    padding-block: var(--qa-space-1);
+    padding-inline: var(--qa-space-3);
+    border-radius: var(--qa-radius-pill);
+    background-color: var(--qa-color-surface);
+    border: 1px solid var(--qa-color-border);
+    font-size: var(--qa-text-xs);
+  }
+
+  .qa-empty-state,
+  .qa-end-of-list {
+    color: var(--qa-color-text-muted);
+    font-size: var(--qa-text-sm);
+  }
+}
