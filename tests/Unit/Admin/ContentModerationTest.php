@@ -259,7 +259,7 @@ final class ContentModerationTest extends TestCase
                 ?string $actorUserId,
                 string $targetType,
                 string $targetId,
-                string $outcome,
+                string $outcome = 'success',
                 array $metadata = [],
             ): void {
                 ($this->recorder)($action, $actorUserId, $targetId, $outcome, $metadata);
