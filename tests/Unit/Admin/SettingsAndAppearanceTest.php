@@ -149,6 +149,7 @@ final class SettingsAndAppearanceTest extends TestCase
             }
         };
 
+        /** @param list<string> $tags */
         $recordInvalidate = function (array $tags): void {
             $this->invalidatedTags[] = $tags;
         };
@@ -310,11 +311,16 @@ final class SettingsAndAppearanceTest extends TestCase
             'smtp_password' => '',
         ]);
         self::assertTrue($afterThemeEdit->hasSmtpPassword);
-        self::assertSame($this->encryptCalls[0]['ciphertext'], $this->storeData['smtp_password_encrypted']);
+        self::assertSame($this->encryptCalls[0]['ciphertext'], $this->storedValue('smtp_password_encrypted'));
 
         $afterClear = $service->update($admin, ['clear_smtp_password' => true]);
         self::assertFalse($afterClear->hasSmtpPassword);
-        self::assertNull($this->storeData['smtp_password_encrypted']);
+        self::assertNull($this->storedValue('smtp_password_encrypted'));
+    }
+
+    private function storedValue(string $key): mixed
+    {
+        return $this->storeData[$key] ?? null;
     }
 
     /**
