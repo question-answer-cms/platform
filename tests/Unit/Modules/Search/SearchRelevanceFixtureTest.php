@@ -165,9 +165,18 @@ final class SearchRelevanceFixtureTest extends TestCase
         $before = array_column($this->scorer->rank($guest, 'WebAuthn passkeys', $corpus), 'id');
         self::assertSame('101', $before[0]);
 
-        $corpus[0]['status'] = 'moderated';
+        $updatedCorpus = array_map(
+            static function (array $doc): array {
+                if ($doc['id'] === '101') {
+                    $doc['status'] = 'moderated';
+                }
 
-        $after = array_column($this->scorer->rank($guest, 'WebAuthn passkeys', $corpus), 'id');
+                return $doc;
+            },
+            $corpus
+        );
+
+        $after = array_column($this->scorer->rank($guest, 'WebAuthn passkeys', $updatedCorpus), 'id');
         self::assertNotContains('101', $after);
         self::assertSame(['102'], $after);
     }

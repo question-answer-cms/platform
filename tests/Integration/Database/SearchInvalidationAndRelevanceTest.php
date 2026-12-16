@@ -101,16 +101,14 @@ final class SearchInvalidationAndRelevanceTest extends TestCase
         $this->sync->publish('501', 'Quantumledger indexing', 'Details about quantumledger storage.', 'en');
 
         $afterPublish = $this->search->searchFiltered($reader, new SearchQuery('quantumledger'))->results;
-        self::assertCount(1, $afterPublish);
-        self::assertSame('501', $afterPublish[0]['id']);
+        self::assertSame(['501'], array_column($afterPublish, 'id'));
 
         // Edit updates indexed terms in the same transaction.
         $this->sync->edit('501', 'Solsticecache invalidation', 'Details about solsticecache invalidation.', 'en');
 
         self::assertSame([], $this->search->searchFiltered($reader, new SearchQuery('quantumledger'))->results);
         $afterEdit = $this->search->searchFiltered($reader, new SearchQuery('solsticecache'))->results;
-        self::assertCount(1, $afterEdit);
-        self::assertSame('501', $afterEdit[0]['id']);
+        self::assertSame(['501'], array_column($afterEdit, 'id'));
 
         // Hide removes content from public search results at once.
         $this->sync->hide('501', 'en', 'moderated');
