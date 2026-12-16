@@ -15,7 +15,8 @@ declare(strict_types=1);
  * @var string $theme
  * @var string $title
  * @var string $siteName
- * @var string $canonicalUrl
+ * @var string|null $canonicalUrl
+ * @var string|null $robotsContent
  * @var string $stylesheetUrl
  * @var string $skipLabel
  * @var string $primaryNavLabel
@@ -36,7 +37,12 @@ declare(strict_types=1);
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title><?= $e->html($title) ?></title>
+<?php if (isset($robotsContent) && $robotsContent !== '') : ?>
+<meta name="robots" content="<?= $e->attr($robotsContent) ?>">
+<?php endif; ?>
+<?php if (isset($canonicalUrl) && $canonicalUrl !== '') : ?>
 <link rel="canonical" href="<?= $e->url($canonicalUrl) ?>">
+<?php endif; ?>
 <?php if (isset($hreflangLinks)) : ?>
 <?php foreach ($hreflangLinks as $alternate) : ?>
 <link rel="alternate" hreflang="<?= $e->attr($alternate->hreflang) ?>" href="<?= $e->url($alternate->href) ?>">
