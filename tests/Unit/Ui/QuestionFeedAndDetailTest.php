@@ -71,7 +71,9 @@ final class QuestionFeedAndDetailTest extends TestCase
                 slug: $slug,
                 title: $title,
                 blocks: [
-                    new ContentBlock('paragraph', 'Install PHP 8.5 with pdo_mysql, sodium, openssl, and mbstring.'),
+                    new ContentBlock('paragraph', [
+                        'text' => 'Install PHP 8.5 with pdo_mysql, sodium, openssl, and mbstring.',
+                    ]),
                 ],
                 visibility: Visibility::Public,
                 revisionHash: 'rev-' . $id,
