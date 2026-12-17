@@ -2684,7 +2684,8 @@
       "docs/API_MCP_AI.md",
       "docs/SECURITY_REQUIREMENTS.md"
     ],
-    "spec_order": 7
+    "spec_order": 7,
+    "completed": true
   },
   {
     "id": "API-002",
@@ -2712,7 +2713,8 @@
       "docs/API_MCP_AI.md",
       "docs/SECURITY_REQUIREMENTS.md"
     ],
-    "spec_order": 8
+    "spec_order": 8,
+    "completed": true
   },
   {
     "id": "API-003",
@@ -2740,7 +2742,8 @@
       "docs/API_MCP_AI.md",
       "docs/SECURITY_REQUIREMENTS.md"
     ],
-    "spec_order": 9
+    "spec_order": 9,
+    "completed": true
   },
   {
     "id": "API-004",
