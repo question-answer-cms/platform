@@ -12,11 +12,37 @@
         "summary": "List published questions",
         "tags": ["Questions"],
         "parameters": [
+          { "$ref": "#/components/parameters/CursorParam" },
+          { "$ref": "#/components/parameters/LimitParam" },
           {
             "name": "locale",
             "in": "query",
             "required": false,
             "schema": { "type": "string" }
+          },
+          {
+            "name": "topic",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["open", "closed", "answered"] }
+          },
+          {
+            "name": "answered",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "boolean" }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "format": "date" }
           }
         ],
         "responses": {
@@ -31,12 +57,14 @@
                     "data": {
                       "type": "array",
                       "items": { "$ref": "#/components/schemas/Question" }
-                    }
+                    },
+                    "meta": { "$ref": "#/components/schemas/PaginationMeta" }
                   }
                 }
               }
             }
-          }
+          },
+          "400": { "$ref": "#/components/responses/ProblemResponse" }
         }
       },
       "post": {
@@ -417,6 +445,22 @@
     }
   },
   "components": {
+    "parameters": {
+      "CursorParam": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque keyset pagination cursor returned by meta.next_cursor.",
+        "schema": { "type": "string", "maxLength": 512 }
+      },
+      "LimitParam": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "description": "Maximum number of items to return per page (1-100, default 20).",
+        "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20 }
+      }
+    },
     "responses": {
       "ProblemResponse": {
         "description": "RFC 9457 Problem Details error response",
@@ -501,6 +545,15 @@
           "title": { "type": "string" },
           "status": { "type": "integer" },
           "detail": { "type": "string" }
+        }
+      },
+      "PaginationMeta": {
+        "type": "object",
+        "required": ["limit", "has_more", "next_cursor"],
+        "properties": {
+          "limit": { "type": "integer", "minimum": 1, "maximum": 100 },
+          "has_more": { "type": "boolean" },
+          "next_cursor": { "type": ["string", "null"] }
         }
       }
     }
