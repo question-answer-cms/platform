@@ -1,0 +1,16 @@
+{
+  "id": "qa-cms/sample-badges",
+  "name": "Sample Badges",
+  "version": "1.0.0",
+  "type": "plugin",
+  "core": "^0.4.0",
+  "php": "^8.5.0",
+  "license": "Apache-2.0",
+  "entrypoint": "QuestionAnswer\\Extensions\\SampleBadges\\SampleBadgesModule",
+  "dependencies": {},
+  "capabilities": [
+    "template.slots",
+    "admin.nav",
+    "migrations.rollback_on_uninstall"
+  ]
+}
