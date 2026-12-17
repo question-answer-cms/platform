@@ -37,17 +37,17 @@
   - **Allowed paths:** `app/Modules/Extensions/`, `extensions/`, `tests/`
   - **References:** `docs/EXTENSIONS.md`, `docs/FRAMEWORK_PERFORMANCE.md`
   - **Needs:** T114, T115, T116, T117.
-- [ ] T119 [API] OpenAPI and versioned routes (`API-001`)
+- [x] T119 [API] OpenAPI and versioned routes (`API-001`)
   - **Done when:** /api/v1 routes for questions, answers, clarifications, topics and search are described by a committed OpenAPI 3.1 document; responses are JSON with stable IDs; CI validates the document and a test fails when it drifts from the routes.
   - **Allowed paths:** `app/Modules/Api/`, `docs/api/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Builds on:** 003/T062, 003/T055, 002/T021.
-- [ ] T120 [API] Scopes and error responses (`API-002`)
+- [x] T120 [API] Scopes and error responses (`API-002`)
   - **Done when:** API tokens carry scopes and an expiry and are stored hashed; every endpoint declares its required scope and still runs object-level authorisation; errors are RFC 9457 problem documents; tests cover a missing scope, an expired token, a revoked token and a broad scope on a foreign object.
   - **Allowed paths:** `app/Modules/Api/`, `docs/api/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`
   - **Needs:** T119.
-- [ ] T121 [API] Pagination and filters (`API-003`)
+- [x] T121 [API] Pagination and filters (`API-003`)
   - **Done when:** List endpoints use opaque cursor pagination with a bounded page size and documented filters; an invalid cursor returns 400; tests cover stable pages while content is added and the bounds.
   - **Allowed paths:** `app/Modules/Api/`, `docs/api/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`
