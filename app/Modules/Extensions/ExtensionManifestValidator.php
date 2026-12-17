@@ -17,7 +17,7 @@ final class ExtensionManifestValidator
     private const ID_PATTERN = '/^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/';
     private const LICENSE_PATTERN = '/^[A-Za-z0-9.+-]{1,64}$/';
     private const ENTRYPOINT_PATTERN = '/^[A-Za-z_][A-Za-z0-9_]*(?:\\\\[A-Za-z_][A-Za-z0-9_]*)*$/';
-    private const CAPABILITY_PATTERN = '/^[a-z0-9]+(?:[.:-][a-z0-9]+)*$/';
+    private const CAPABILITY_PATTERN = '/^[a-z0-9]+(?:[.:_-][a-z0-9]+)*$/';
     private const CONTROL_OR_BIDI_PATTERN = '/[\x00-\x1F\x7F\x{200E}\x{200F}\x{061C}\x{202A}-\x{202E}\x{2066}-\x{2069}]/u';
 
     /** @var list<string> */
