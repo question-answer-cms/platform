@@ -6,7 +6,7 @@
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/HARDENING.md`
   - **Builds on:** 001/T005, 002/T030, 003/T051.
-- [ ] T129 [INS] Browser setup and ownership proof (`INS-002`)
+- [x] T129 [INS] Browser setup and ownership proof (`INS-002`)
   - **Done when:** The browser installer runs only after the owner proves control of the files: it writes a one-time setup token into storage/ that must be entered, expires it after a short time and after use, and locks out other visitors once a session starts; tests cover a missing, wrong, expired and reused token and a second visitor racing the owner.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/HARDENING.md`
