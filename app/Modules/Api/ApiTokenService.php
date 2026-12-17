@@ -72,7 +72,7 @@ final class ApiTokenService
             userId: $userId,
             tokenHash: $hash,
             scopes: $cleanScopes,
-            roles: array_values($roles),
+            roles: $roles,
             expiresAt: $now + $ttlSeconds,
         );
 
