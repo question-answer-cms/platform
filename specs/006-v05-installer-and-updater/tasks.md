@@ -1,7 +1,7 @@
 <!-- specs/006-v05-installer-and-updater/tasks.md -->
 # v0.5 — Browser Installer & Signed Atomic Updater — Tasks
 
-- [ ] T128 [INS] Hosting feasibility and private paths (`INS-001`)
+- [x] T128 [INS] Hosting feasibility and private paths (`INS-001`)
   - **Done when:** A preflight page and bin/qa doctor check PHP version, required and optional extensions, memory, writable private storage, and whether storage/, config/ and .env answer over HTTP (by a request to itself); installation stops while a private path is public and says how to fix it; tests cover each failing check.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/HARDENING.md`
