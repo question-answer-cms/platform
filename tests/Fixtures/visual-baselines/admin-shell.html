@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Admin Dashboard — QuestionAnswer</title>
+<link rel="canonical" href="https://qa.example/admin">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<a class="qa-skip-link" href="#main-content">Skip to main content</a>
+<div class="qa-shell">
+<header class="qa-header">
+<a class="qa-brand" href="/">QuestionAnswer</a>
+</header>
+<div class="qa-body">
+<aside class="qa-sidebar">
+<nav aria-label="Primary navigation">
+<ul class="qa-nav-list">
+<li><a class="qa-nav-link" href="/admin" aria-current="page">Dashboard</a></li>
+<li><a class="qa-nav-link" href="/admin/moderation">Moderation</a></li>
+<li><a class="qa-nav-link" href="/admin/users">Users</a></li>
+<li><a class="qa-nav-link" href="/admin/settings">Settings</a></li>
+</ul>
+</nav>
+</aside>
+<main id="main-content" class="qa-main" tabindex="-1">
+<div class="qa-main-inner">
+<section aria-labelledby="admin-dashboard-heading">
+<h1 id="admin-dashboard-heading">Admin Dashboard</h1>
+<section aria-labelledby="admin-content-counts">
+<h2 id="admin-content-counts">Content counts</h2>
+<dl>
+<dt>Published questions</dt>
+<dd>42</dd>
+<dt>Published answers</dt>
+<dd>128</dd>
+<dt>Drafts</dt>
+<dd>5</dd>
+</dl>
+</section>
+<section aria-labelledby="admin-queue-health">
+<h2 id="admin-queue-health">Queue health</h2>
+<dl>
+<dt>Status</dt>
+<dd data-queue-health="healthy">healthy</dd>
+<dt>Pending jobs</dt>
+<dd>3</dd>
+<dt>Failed jobs</dt>
+<dd>0</dd>
+</dl>
+</section>
+<section aria-labelledby="admin-pending-moderation">
+<h2 id="admin-pending-moderation">Pending moderation</h2>
+<p>2 items awaiting review</p>
+</section>
+</section>
+</div>
+</main>
+</div>
+<footer class="qa-footer">
+<p>Powered by QuestionAnswer CMS</p>
+</footer>
+<nav class="qa-bottom-nav" aria-label="Mobile navigation">
+<ul class="qa-bottom-nav-list">
+<li><a class="qa-bottom-nav-link" href="/admin" aria-current="page">Dashboard</a></li>
+<li><a class="qa-bottom-nav-link" href="/admin/moderation">Moderation</a></li>
+<li><a class="qa-bottom-nav-link" href="/admin/users">Users</a></li>
+<li><a class="qa-bottom-nav-link" href="/admin/settings">Settings</a></li>
+</ul>
+</nav>
+</div>
+</body>
+</html>
