@@ -52,6 +52,14 @@ if ($command === 'jobs:run') {
     exit(runJobs(array_slice($argv, 2)));
 }
 
+if ($command === 'doctor') {
+    $doctor = new \QuestionAnswer\Modules\Installer\DoctorCommand();
+    $result = $doctor->run($root . '/storage', array_slice($argv, 2));
+    fwrite($result['exitCode'] === 0 ? STDOUT : STDERR, $result['output']);
+
+    exit($result['exitCode']);
+}
+
 try {
     $kernel = Kernel::fromCompiledArtifacts($root . '/storage/compiled');
 } catch (CompiledArtifactMissing $missing) {
