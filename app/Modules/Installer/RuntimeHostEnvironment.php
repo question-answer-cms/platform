@@ -21,9 +21,7 @@ final class RuntimeHostEnvironment implements HostEnvironment
 
     public function memoryLimitBytes(): int
     {
-        $raw = ini_get('memory_limit');
-
-        return is_string($raw) ? self::parseMemoryLimit($raw) : 0;
+        return self::parseMemoryLimit(ini_get('memory_limit'));
     }
 
     public function isDirectoryWritable(string $path): bool
