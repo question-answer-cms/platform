@@ -87,6 +87,7 @@ final class BrowserSetupAndOwnershipProofTest extends TestCase
         self::assertStringContainsString('HttpOnly', $setCookie);
         self::assertStringContainsString('SameSite=Strict', $setCookie);
         self::assertSame(1, preg_match('/qa_setup_session=([^;]+)/', $setCookie, $matches));
+        self::assertArrayHasKey(1, $matches);
         $sessionId = $matches[1];
 
         // Persisted state must never contain plaintext token or plaintext session ID.
