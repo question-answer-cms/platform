@@ -11,7 +11,7 @@
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/HARDENING.md`
   - **Needs:** T128.
-- [ ] T130 [INS] Database and admin creation (`INS-003`)
+- [x] T130 [INS] Database and admin creation (`INS-003`)
   - **Done when:** The installer tests the database connection, runs migrations, creates the first administrator under the password policy with an MFA prompt, generates the app key and writes configuration with 0600 permissions; a failure leaves a state the installer can resume; tests cover bad credentials and resuming.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/HARDENING.md`
