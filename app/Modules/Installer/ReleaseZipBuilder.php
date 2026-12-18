@@ -36,6 +36,7 @@ final class ReleaseZipBuilder
         int $expiresAt,
         string $minCoreVersion = '0.5.0',
         string $minPhpVersion = '8.5.0',
+        ?string $downloadUrl = null,
     ): ReleaseZipArtifact {
         if (!class_exists(ZipArchive::class)) {
             throw new RuntimeException('PHP ext-zip is required to build release ZIP archives.');
@@ -106,6 +107,7 @@ final class ReleaseZipBuilder
                 'sha256' => $sha256,
                 'sizeBytes' => $sizeBytes,
                 'expiresAt' => $expiresAt,
+                'downloadUrl' => $downloadUrl ?? ('https://releases.questionanswer.example/' . $baseName),
             ],
             JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES,
         );
