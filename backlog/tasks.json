@@ -3007,7 +3007,8 @@
       "docs/INSTALL_UPDATE.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 5
+    "spec_order": 5,
+    "completed": true
   },
   {
     "id": "UPD-001",
