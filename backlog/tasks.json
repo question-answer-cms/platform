@@ -2920,7 +2920,8 @@
       "docs/INSTALL_UPDATE.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 2
+    "spec_order": 2,
+    "completed": true
   },
   {
     "id": "INS-004",
