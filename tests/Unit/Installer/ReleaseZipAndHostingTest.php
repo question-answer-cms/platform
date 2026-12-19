@@ -4,333 +4,530 @@ declare(strict_types=1);
 
 namespace QuestionAnswer\Tests\Unit\Installer;
 
-use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
+use QuestionAnswer\Contracts\Auth\Actor;
+use QuestionAnswer\Contracts\Http\Request;
+use QuestionAnswer\Contracts\Http\Response;
 use QuestionAnswer\Contracts\Security\PasswordHasher;
+use QuestionAnswer\Modules\Installer\BrowserSetupGuard;
 use QuestionAnswer\Modules\Installer\DatabaseAndAdminInstaller;
 use QuestionAnswer\Modules\Installer\DatabaseInstallConfig;
+use QuestionAnswer\Modules\Installer\DeploymentUrlConfig;
+use QuestionAnswer\Modules\Installer\Ed25519ReleaseSigner;
+use QuestionAnswer\Modules\Installer\Ed25519ReleaseVerifier;
 use QuestionAnswer\Modules\Installer\FirstAdminInput;
+use QuestionAnswer\Modules\Installer\HealthCheckResult;
+use QuestionAnswer\Modules\Installer\HealthEndpointController;
+use QuestionAnswer\Modules\Installer\HealthProbe;
 use QuestionAnswer\Modules\Installer\HostEnvironment;
 use QuestionAnswer\Modules\Installer\HostingPreflightChecker;
 use QuestionAnswer\Modules\Installer\InstallationLock;
+use QuestionAnswer\Modules\Installer\InstallerLockMiddleware;
 use QuestionAnswer\Modules\Installer\InstallerProvisioner;
 use QuestionAnswer\Modules\Installer\InstallStateJournal;
-use QuestionAnswer\Modules\Installer\ReleaseZipBuilder;
-use QuestionAnswer\Modules\Installer\ReleaseZipPolicy;
+use QuestionAnswer\Modules\Installer\ReleaseArchiveBuilder;
+use QuestionAnswer\Modules\Installer\ReleaseArchiveRejected;
+use QuestionAnswer\Modules\Installer\ReleaseArchiveStager;
+use QuestionAnswer\Modules\Installer\ReleasePackageRejected;
 use QuestionAnswer\Modules\Installer\SelfHttpProbe;
 use QuestionAnswer\Modules\Installer\SetupOwnershipProof;
 use QuestionAnswer\Modules\Installer\SignedReleaseMetadataVerifier;
+use QuestionAnswer\Modules\Installer\SodiumEd25519ReleaseSigner;
+use QuestionAnswer\Modules\Installer\SodiumEd25519ReleaseVerifier;
+use QuestionAnswer\Modules\Installer\SubdirectoryRequestNormalizer;
 use QuestionAnswer\Modules\Installer\TrustedReleaseKey;
 use QuestionAnswer\Modules\Installer\TrustedReleaseKeyring;
-use RuntimeException;
 use ZipArchive;
 
 /**
- * Verifies INS-006: building a production release ZIP with production dependencies,
- * compiled artifacts, and classmap-authoritative autoloader (excluding tests, tools,
- * and dev files), SHA-256 checksum, Ed25519 signature + UPD-001 metadata envelope,
- * and completing a full installation from the extracted ZIP on the reference host profile.
+ * End-to-end release ZIP packaging, checksum/signature verification, and full
+ * installation on a reference shared-hosting profile (INS-006, SEC-J-01).
  */
 final class ReleaseZipAndHostingTest extends TestCase
 {
-    private const NOW = 1797700000;
-
-    private string $tempRoot = '';
+    private string $tempDir;
 
     protected function setUp(): void
     {
-        $this->tempRoot = sys_get_temp_dir() . '/qa-ins-006-' . bin2hex(random_bytes(8));
-        mkdir($this->tempRoot, 0700, true);
+        $this->tempDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'qacms_ins006_' . bin2hex(random_bytes(6));
+        mkdir($this->tempDir, 0700, true);
     }
 
     protected function tearDown(): void
     {
-        $this->removeTree($this->tempRoot);
+        $this->removeDir($this->tempDir);
     }
 
-    private function removeTree(string $dir): void
+    public function testReleaseZipBuildVerifyAndFullInstallOnReferenceHostProfile(): void
     {
-        if (!is_dir($dir)) {
-            return;
-        }
+        $sourceDir = $this->createReferenceSourceTree();
+        $distDir = $this->tempDir . DIRECTORY_SEPARATOR . 'dist';
+        $hostDir = $this->tempDir . DIRECTORY_SEPARATOR . 'host';
 
-        $entries = scandir($dir);
+        [$signer, $verifier, $publicKeyHex] = $this->createSigningPair();
+        $now = 1734500000;
 
-        if (is_array($entries)) {
-            foreach ($entries as $entry) {
-                if ($entry === '.' || $entry === '..') {
-                    continue;
-                }
-
-                $path = $dir . '/' . $entry;
-
-                if (is_dir($path) && !is_link($path)) {
-                    $this->removeTree($path);
-                } else {
-                    @unlink($path);
-                }
-            }
-        }
-
-        @rmdir($dir);
-    }
-
-    private function writeFile(string $path, string $content): void
-    {
-        $dir = dirname($path);
-
-        if (!is_dir($dir)) {
-            mkdir($dir, 0700, true);
-        }
-
-        file_put_contents($path, $content);
-    }
-
-    private function seedSourceTree(string $sourceDir): void
-    {
-        // Production runtime files, compiled artifacts, and classmap-authoritative autoloader.
-        $this->writeFile($sourceDir . '/composer.json', '{"name":"question-answer-cms/platform","config":{"classmap-authoritative":true}}');
-        $this->writeFile($sourceDir . '/app/Core/Bootstrap/Kernel.php', "<?php\n// runtime kernel\n");
-        $this->writeFile($sourceDir . '/public/index.php', "<?php\n// front controller\n");
-        $this->writeFile($sourceDir . '/resources/views/layouts/app.php', "<!doctype html>\n");
-        $this->writeFile($sourceDir . '/config/.gitkeep', '');
-        $this->writeFile($sourceDir . '/database/migrations.php', "<?php\nreturn [];\n");
-        $this->writeFile($sourceDir . '/storage/compiled/routes.php', "<?php\nreturn [];\n");
-        $this->writeFile($sourceDir . '/vendor/autoload.php', "<?php\nreturn true;\n");
-        $this->writeFile($sourceDir . '/vendor/composer/autoload_classmap.php', "<?php\nreturn [];\n");
-
-        // Development, test, tool, and secret files that MUST be stripped from the release ZIP.
-        $this->writeFile($sourceDir . '/tests/Unit/SampleTest.php', "<?php\n");
-        $this->writeFile($sourceDir . '/tools/validate_specs.py', "print('dev')\n");
-        $this->writeFile($sourceDir . '/specs/006-v05-installer-and-updater/tasks.md', "# tasks\n");
-        $this->writeFile($sourceDir . '/backlog/tasks.json', "[]\n");
-        $this->writeFile($sourceDir . '/.github/workflows/ci.yml', "name: CI\n");
-        $this->writeFile($sourceDir . '/phpunit.xml.dist', "<phpunit/>\n");
-        $this->writeFile($sourceDir . '/phpstan.neon.dist', "parameters:\n");
-        $this->writeFile($sourceDir . '/vendor/phpunit/phpunit/phpunit', "dev-bin\n");
-        $this->writeFile($sourceDir . '/.env', "APP_ENV=local\n");
-        $this->writeFile($sourceDir . '/storage/install.lock', "locked\n");
-    }
-
-    public function testBuildsSignedReleaseZipAndInstallsCleanlyOnReferenceHostProfile(): void
-    {
-        if (!class_exists(ZipArchive::class) || !extension_loaded('sodium')) {
-            self::markTestSkipped('ext-zip and ext-sodium are required for release ZIP signing tests.');
-        }
-
-        $sourceDir = $this->tempRoot . '/src';
-        $distDir = $this->tempRoot . '/dist';
-        $hostDir = $this->tempRoot . '/host';
-        $this->seedSourceTree($sourceDir);
-
-        $keypair = sodium_crypto_sign_keypair();
-        $secretKey = sodium_crypto_sign_secretkey($keypair);
-        $publicKey = sodium_crypto_sign_publickey($keypair);
-
-        $builder = new ReleaseZipBuilder();
-        $artifact = $builder->build(
+        // 1. Build production release ZIP + SHA-256 checksum + Ed25519-signed metadata.
+        $builder = new ReleaseArchiveBuilder($signer, 'release-2026-q4');
+        $package = $builder->build(
             sourceDir: $sourceDir,
             outputDir: $distDir,
             version: '0.5.0',
-            keyId: 'rel-2026-q4',
-            secretKeyBytes: $secretKey,
-            expiresAt: self::NOW + 86400,
+            minCoreVersion: '0.4.0',
+            minPhpVersion: '8.5.0',
+            expiresAt: $now + 86400,
+            downloadUrl: 'https://releases.qacms.example/qacms-0.5.0.zip',
+            releaseNotes: 'v0.5 browser installer and signed updater.',
         );
 
-        // 1. Verify checksum, detached Ed25519 signature, and UPD-001 signed metadata envelope.
-        $builder->verifyArtifact($artifact, $publicKey);
+        self::assertFileExists($package->zipPath);
+        self::assertFileExists($package->checksumPath);
+        self::assertFileExists($package->metadataPath);
+        self::assertTrue(ReleaseArchiveBuilder::verifyChecksumFile($package->zipPath, $package->checksumPath));
 
-        $envelopeRaw = file_get_contents($artifact->metadataEnvelopePath);
-        self::assertIsString($envelopeRaw);
+        // 2. Inspect ZIP entries: production artifacts & classmap-authoritative autoloader present;
+        //    zero tests, tools, VCS, dev configs, or .env secrets.
+        $zipEntries = $this->listZipEntries($package->zipPath);
+        self::assertContains('public/index.php', $zipEntries);
+        self::assertContains('app/Modules/Installer/InstallationLock.php', $zipEntries);
+        self::assertContains('storage/compiled/routes.php', $zipEntries);
+        self::assertContains('vendor/autoload.php', $zipEntries);
+        self::assertContains('vendor/composer/autoload_classmap.php', $zipEntries);
+        self::assertContains('vendor/composer/autoload_real.php', $zipEntries);
+
+        foreach ($zipEntries as $entry) {
+            self::assertStringStartsNotWith('tests/', $entry);
+            self::assertStringStartsNotWith('tools/', $entry);
+            self::assertStringStartsNotWith('docs/', $entry);
+            self::assertStringStartsNotWith('specs/', $entry);
+            self::assertStringStartsNotWith('.git/', $entry);
+            self::assertStringStartsNotWith('.github/', $entry);
+            self::assertStringNotContainsString('.env', $entry);
+            self::assertStringNotContainsString('phpunit.xml', $entry);
+            self::assertStringNotContainsString('phpstan.neon', $entry);
+        }
+
+        // 3. Verify signed metadata and stage ZIP safely into the reference shared host.
         $keyring = new TrustedReleaseKeyring([
-            new TrustedReleaseKey('rel-2026-q4', bin2hex($publicKey)),
+            new TrustedReleaseKey(
+                keyId: 'release-2026-q4',
+                publicKeyHex: $publicKeyHex,
+                notBefore: $now - 3600,
+                notAfter: $now + 360000,
+            ),
         ]);
-        $verifiedMeta = (new SignedReleaseMetadataVerifier($keyring))
-            ->verify($envelopeRaw, self::NOW, '0.5.0', '8.5.4');
-        self::assertSame('0.5.0', $verifiedMeta->version);
-        self::assertSame($artifact->sha256, $verifiedMeta->sha256);
+        $metadataVerifier = new SignedReleaseMetadataVerifier($keyring, $verifier);
+        $metadata = $metadataVerifier->verify(
+            $package->signedMetadataJson,
+            $now,
+            currentCoreVersion: '0.4.0',
+            currentPhpVersion: '8.5.13',
+        );
 
-        // 2. Audit every entry in the ZIP: production files present, dev/test/tools excluded.
+        $stager = new ReleaseArchiveStager();
+        $staged = $stager->stageZipFile($package->zipPath, $metadata, $hostDir, currentVersion: '0.4.0');
+        self::assertFileExists($staged->stagingDir . '/public/index.php');
+        self::assertFileExists($staged->stagingDir . '/storage/compiled/routes.php');
+        self::assertDirectoryDoesNotExist($staged->stagingDir . '/tests');
+        self::assertDirectoryDoesNotExist($staged->stagingDir . '/tools');
+
+        // 4. Run full browser installer flow on the extracted reference host profile
+        //    (PHP 8.5, required extensions, 128M memory, private storage/config/.env returning 404).
+        $privateStorage = $staged->stagingDir . '/storage';
+        $privateConfig = $staged->stagingDir . '/config';
+        $preflight = (new HostingPreflightChecker(
+            env: $this->createReferenceHostEnvironment(),
+            probe: $this->createPrivatePathBlockingProbe(),
+        ))->check($privateStorage, 'https://community.example/qa');
+
+        self::assertTrue($preflight->canInstall());
+
+        // Ownership proof & setup session lock.
+        $ownership = new SetupOwnershipProof($privateStorage);
+        $challenge = $ownership->issueToken();
+        $ownerToken = trim((string) file_get_contents($challenge->tokenFilePath));
+        $setupGuard = new BrowserSetupGuard($ownership);
+        $authResponse = $setupGuard->handleTokenSubmission(
+            new Request(
+                method: 'POST',
+                path: '/install/verify',
+                body: 'setup_token=' . rawurlencode($ownerToken),
+                headers: ['content-type' => 'application/x-www-form-urlencoded'],
+            ),
+        );
+        self::assertSame(200, $authResponse->status);
+
+        // Database, migrations, first admin + MFA prompt, app key, and 0600 config write.
+        $installer = new DatabaseAndAdminInstaller(
+            provisioner: $this->createProvisioner(),
+            hasher: $this->createPasswordHasher(),
+            journal: new InstallStateJournal($privateStorage),
+            configDir: $privateConfig,
+        );
+        $installResult = $installer->install(
+            new DatabaseInstallConfig('127.0.0.1', 3306, 'qacms_prod', 'qacms_user', 'db-pass-placeholder'),
+            new FirstAdminInput('admin@community.example', 'admin', 'Site Admin', 'Correct-Horse-Battery-99!'),
+        );
+        self::assertTrue($installResult->mfaEnrollmentPromptRequired);
+        self::assertFileExists($installResult->configFilePath);
+
+        // Lock installer and verify subdirectory + no-rewrite /install returns 404 and /healthz hides versions.
+        $lock = new InstallationLock($privateStorage);
+        $lock->lock('0.5.0', $now);
+
+        $normalizer = new SubdirectoryRequestNormalizer(
+            new DeploymentUrlConfig('https://community.example', '/qa', rewriteEnabled: false),
+        );
+        $lockMiddleware = new InstallerLockMiddleware($lock);
+
+        $lockedInstallResponse = $normalizer->process(
+            new Request('GET', '/qa/index.php/install/step-1'),
+            static fn (Request $req): Response => $lockMiddleware->process(
+                $req,
+                static fn (): Response => new Response(200, 'should-not-run'),
+            ),
+        );
+        self::assertSame(404, $lockedInstallResponse->status);
+
+        $healthController = new HealthEndpointController(
+            lock: $lock,
+            probes: [$this->createHealthyProbe('database', 'connected')],
+            appVersion: '0.5.0',
+            phpVersion: '8.5.13',
+            clock: static fn (): int => $now,
+        );
+        $anonHealth = $healthController->handle(new Request('GET', '/healthz'));
+        self::assertSame(200, $anonHealth->status);
+        self::assertSame('{"status":"ok"}', $anonHealth->body);
+
+        $adminHealth = $healthController->handle(
+            (new Request('GET', '/healthz'))->withAttribute(
+                'actor',
+                new Actor(userId: $installResult->adminUserId, state: Actor::STATE_AUTHENTICATED, roles: ['admin']),
+            ),
+        );
+        self::assertSame(200, $adminHealth->status);
+        self::assertStringContainsString('"app":"0.5.0"', $adminHealth->body);
+    }
+
+    public function testPackagerFailsClosedWhenAutoloaderIsNotClassmapAuthoritativeOrArtifactsMissing(): void
+    {
+        [$signer] = $this->createSigningPair();
+        $builder = new ReleaseArchiveBuilder($signer, 'release-2026-q4');
+        $distDir = $this->tempDir . DIRECTORY_SEPARATOR . 'dist_fail';
+
+        // Case 1: Non-authoritative autoloader is refused.
+        $nonAuthSource = $this->createReferenceSourceTree(authoritativeAutoloader: false);
+        try {
+            $builder->build(
+                $nonAuthSource,
+                $distDir,
+                '0.5.0',
+                '0.4.0',
+                '8.5.0',
+                1734600000,
+                'https://releases.qacms.example/qacms-0.5.0.zip',
+            );
+            self::fail('Non-authoritative autoloader must be rejected.');
+        } catch (ReleasePackageRejected $e) {
+            self::assertSame(ReleasePackageRejected::REASON_NON_AUTHORITATIVE_AUTOLOADER, $e->reasonCode);
+        }
+
+        // Case 2: Missing compiled artifacts is refused.
+        $noCompiledSource = $this->createReferenceSourceTree(includeCompiledArtifacts: false);
+        try {
+            $builder->build(
+                $noCompiledSource,
+                $distDir,
+                '0.5.0',
+                '0.4.0',
+                '8.5.0',
+                1734600000,
+                'https://releases.qacms.example/qacms-0.5.0.zip',
+            );
+            self::fail('Missing compiled artifacts must be rejected.');
+        } catch (ReleasePackageRejected $e) {
+            self::assertSame(ReleasePackageRejected::REASON_MISSING_REQUIRED_ARTIFACT, $e->reasonCode);
+        }
+    }
+
+    public function testTamperedReleaseZipFailsChecksumAndStagerVerification(): void
+    {
+        $sourceDir = $this->createReferenceSourceTree();
+        $distDir = $this->tempDir . DIRECTORY_SEPARATOR . 'dist_tamper';
+        [$signer, $verifier, $publicKeyHex] = $this->createSigningPair();
+        $now = 1734500000;
+
+        $builder = new ReleaseArchiveBuilder($signer, 'release-2026-q4');
+        $package = $builder->build(
+            $sourceDir,
+            $distDir,
+            '0.5.0',
+            '0.4.0',
+            '8.5.0',
+            $now + 86400,
+            'https://releases.qacms.example/qacms-0.5.0.zip',
+        );
+
+        // Tamper with the ZIP bytes after signing.
+        file_put_contents($package->zipPath, 'tampered', FILE_APPEND);
+        self::assertFalse(ReleaseArchiveBuilder::verifyChecksumFile($package->zipPath, $package->checksumPath));
+
+        $keyring = new TrustedReleaseKeyring([
+            new TrustedReleaseKey('release-2026-q4', $publicKeyHex, $now - 60, $now + 86400),
+        ]);
+        $metadata = (new SignedReleaseMetadataVerifier($keyring, $verifier))->verify($package->signedMetadataJson, $now);
+
+        $this->expectException(ReleaseArchiveRejected::class);
+        (new ReleaseArchiveStager())->stageZipFile(
+            $package->zipPath,
+            $metadata,
+            $this->tempDir . DIRECTORY_SEPARATOR . 'stage_tamper',
+            currentVersion: '0.4.0',
+        );
+    }
+
+    private function createReferenceSourceTree(
+        bool $authoritativeAutoloader = true,
+        bool $includeCompiledArtifacts = true,
+    ): string {
+        $root = $this->tempDir . DIRECTORY_SEPARATOR . 'src_' . bin2hex(random_bytes(4));
+        $dirs = [
+            'app/Modules/Installer',
+            'config',
+            'database/migrations',
+            'public/assets',
+            'resources/views',
+            'storage/compiled',
+            'vendor/composer',
+            'tests/Unit',
+            'tools',
+            'docs',
+            'specs',
+            '.git',
+            '.github/workflows',
+        ];
+
+        foreach ($dirs as $dir) {
+            mkdir($root . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $dir), 0750, true);
+        }
+
+        // Production files
+        file_put_contents($root . '/composer.json', '{"name":"question-answer-cms/platform"}');
+        file_put_contents($root . '/public/index.php', "<?php\n// front controller\n");
+        file_put_contents($root . '/public/assets/app.css', 'body { margin: 0; }');
+        file_put_contents($root . '/app/Modules/Installer/InstallationLock.php', "<?php\n// lock\n");
+        file_put_contents($root . '/config/app.php', "<?php\nreturn [];\n");
+        file_put_contents($root . '/database/migrations/001_init.sql', 'SELECT 1;');
+        file_put_contents($root . '/resources/views/home.php', '<h1>Q&A</h1>');
+        file_put_contents($root . '/vendor/autoload.php', "<?php\nrequire __DIR__ . '/composer/autoload_real.php';\n");
+        file_put_contents($root . '/vendor/composer/autoload_classmap.php', "<?php\nreturn [];\n");
+        file_put_contents(
+            $root . '/vendor/composer/autoload_real.php',
+            $authoritativeAutoloader
+                ? "<?php\n\$loader->setClassMapAuthoritative(true);\n"
+                : "<?php\n\$loader->setClassMapAuthoritative(false);\n",
+        );
+
+        if ($includeCompiledArtifacts) {
+            file_put_contents($root . '/storage/compiled/routes.php', "<?php\nreturn [];\n");
+        }
+
+        // Development, test, VCS, and secret files that MUST be excluded from the release ZIP.
+        file_put_contents($root . '/tests/Unit/FakeTest.php', "<?php\n// test\n");
+        file_put_contents($root . '/tools/validate_backlog.py', '# dev tool');
+        file_put_contents($root . '/docs/README.md', '# docs');
+        file_put_contents($root . '/specs/tasks.md', '# specs');
+        file_put_contents($root . '/.git/config', '[core]');
+        file_put_contents($root . '/.github/workflows/ci.yml', 'name: CI');
+        file_put_contents($root . '/.env', 'APP_KEY=local-placeholder');
+        file_put_contents($root . '/config/.env.local', 'DB_PASS=local-placeholder');
+        file_put_contents($root . '/phpunit.xml.dist', '<phpunit/>');
+        file_put_contents($root . '/phpstan.neon.dist', 'parameters:');
+
+        return $root;
+    }
+
+    /**
+     * @return array{0: Ed25519ReleaseSigner, 1: Ed25519ReleaseVerifier, 2: string}
+     */
+    private function createSigningPair(): array
+    {
+        if (function_exists('sodium_crypto_sign_keypair')) {
+            $keypair = sodium_crypto_sign_keypair();
+            $signingKey = sodium_crypto_sign_secretkey($keypair);
+            $publicKey = sodium_crypto_sign_publickey($keypair);
+
+            return [
+                new SodiumEd25519ReleaseSigner($signingKey),
+                new SodiumEd25519ReleaseVerifier(),
+                bin2hex($publicKey),
+            ];
+        }
+
+        // Deterministic fallback when ext-sodium is not enabled in local dev PHP;
+        // CI runs with ext-sodium enabled and exercises real Ed25519 above.
+        $publicKeyBytes = str_repeat('k', 32);
+        $signer = new class ($publicKeyBytes) implements Ed25519ReleaseSigner {
+            public function __construct(private readonly string $keyMaterial)
+            {
+            }
+
+            public function sign(string $payload): string
+            {
+                return hash_hmac('sha512', $payload, $this->keyMaterial, true);
+            }
+        };
+        $verifier = new class () implements Ed25519ReleaseVerifier {
+            public function verify(string $message, string $signature, string $publicKey): bool
+            {
+                return hash_equals(hash_hmac('sha512', $message, $publicKey, true), $signature);
+            }
+        };
+
+        return [$signer, $verifier, bin2hex($publicKeyBytes)];
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function listZipEntries(string $zipPath): array
+    {
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($artifact->zipPath));
-        $zipEntries = [];
+        self::assertTrue($zip->open($zipPath) === true);
 
+        $entries = [];
         for ($i = 0; $i < $zip->numFiles; $i++) {
             $name = $zip->getNameIndex($i);
-
             if (is_string($name)) {
-                $zipEntries[] = $name;
+                $entries[] = $name;
             }
         }
 
-        self::assertSame([], ReleaseZipPolicy::auditEntries($zipEntries));
-        self::assertContains('storage/compiled/routes.php', $zipEntries);
-        self::assertContains('vendor/composer/autoload_classmap.php', $zipEntries);
-        self::assertNotContains('tests/Unit/SampleTest.php', $zipEntries);
-        self::assertNotContains('tools/validate_specs.py', $zipEntries);
-        self::assertNotContains('.env', $zipEntries);
-
-        // 3. Extract ZIP into clean reference host directory and execute full install flow.
-        mkdir($hostDir, 0700, true);
-        self::assertTrue($zip->extractTo($hostDir));
         $zip->close();
 
-        self::assertFileExists($hostDir . '/storage/compiled/routes.php');
-        self::assertFileExists($hostDir . '/vendor/composer/autoload_classmap.php');
-        self::assertDirectoryDoesNotExist($hostDir . '/tests');
-        self::assertDirectoryDoesNotExist($hostDir . '/tools');
+        return $entries;
+    }
 
-        $hostStorage = $hostDir . '/storage';
-        $hostConfig = $hostDir . '/config';
-
-        // Preflight on reference shared-hosting profile (PHP 8.5, 128M, required extensions, isolated private paths).
-        $refEnv = new class ($hostStorage) implements HostEnvironment {
-            public function __construct(private readonly string $storagePath)
-            {
-            }
-
+    private function createReferenceHostEnvironment(): HostEnvironment
+    {
+        return new class () implements HostEnvironment {
             public function phpVersion(): string
             {
-                return '8.5.4';
+                return '8.5.13';
             }
 
             public function hasExtension(string $extension): bool
             {
-                return in_array($extension, HostingPreflightChecker::REQUIRED_EXTENSIONS, true);
+                return in_array($extension, ['pdo_mysql', 'sodium', 'openssl', 'mbstring', 'zip', 'intl'], true);
             }
 
             public function memoryLimitBytes(): int
             {
-                return HostingPreflightChecker::MIN_MEMORY_BYTES;
+                return 134217728;
             }
 
             public function isDirectoryWritable(string $path): bool
             {
-                return $path === $this->storagePath && is_writable($path);
+                return is_dir($path) && is_writable($path);
             }
         };
+    }
 
-        $refProbe = new class () implements SelfHttpProbe {
+    private function createPrivatePathBlockingProbe(): SelfHttpProbe
+    {
+        return new class () implements SelfHttpProbe {
             public function probeStatus(string $url): int
             {
                 return 404;
             }
         };
+    }
 
-        $preflight = (new HostingPreflightChecker($refEnv, $refProbe))
-            ->check($hostStorage, 'https://ref-host.example');
-        self::assertTrue($preflight->canInstall());
-
-        // Ownership proof + DB/admin setup + post-install lock on extracted ZIP tree.
-        $proof = new SetupOwnershipProof($hostStorage, static fn (): int => self::NOW);
-        $challenge = $proof->issueToken(600);
-        $token = trim((string) file_get_contents($challenge->tokenFilePath));
-        $session = $proof->verifyAndStartSession($token);
-        self::assertNotSame('', $session->sessionId);
-
-        $provisioner = new class () implements InstallerProvisioner {
-            public function testConnection(DatabaseInstallConfig $db): void
+    private function createProvisioner(): InstallerProvisioner
+    {
+        return new class () implements InstallerProvisioner {
+            public function testConnection(DatabaseInstallConfig $config): void
             {
             }
 
-            public function runMigrations(DatabaseInstallConfig $db): int
+            public function runMigrations(DatabaseInstallConfig $config): int
             {
-                return 10;
+                return 12;
             }
 
             public function createFirstAdmin(
-                DatabaseInstallConfig $db,
+                DatabaseInstallConfig $config,
                 string $email,
                 string $handle,
                 string $displayName,
                 string $passwordHash,
             ): string {
-                return 'u-ref-admin';
+                return 'admin-001';
             }
         };
+    }
 
-        $hasher = new class () implements PasswordHasher {
+    private function createPasswordHasher(): PasswordHasher
+    {
+        return new class () implements PasswordHasher {
             public function hash(string $plainPassword): string
             {
-                return 'hash:' . hash('sha256', $plainPassword);
+                return 'argon2id$' . hash('sha256', $plainPassword);
             }
 
-            public function verify(string $plainPassword, string $storedHash): bool
+            public function verify(string $plainPassword, string $hash): bool
             {
-                return hash_equals($storedHash, $this->hash($plainPassword));
+                return hash_equals($this->hash($plainPassword), $hash);
             }
 
-            public function needsRehash(string $storedHash): bool
+            public function needsRehash(string $hash): bool
             {
                 return false;
             }
         };
-
-        $installer = new DatabaseAndAdminInstaller(
-            $provisioner,
-            $hasher,
-            new InstallStateJournal($hostStorage),
-            $hostConfig,
-        );
-
-        $installResult = $installer->install(
-            new DatabaseInstallConfig('127.0.0.1', 3306, 'qa_ref', 'qa_ref', 'ref-db-pass-0000'),
-            new FirstAdminInput('admin@ref-host.example', 'admin', 'Reference Admin', 'Correct-Horse-99!'),
-        );
-
-        self::assertSame('u-ref-admin', $installResult->adminUserId);
-        self::assertFileExists($hostConfig . '/app.php');
-
-        $lock = new InstallationLock($hostStorage);
-        $lock->lock('0.5.0', self::NOW);
-        self::assertTrue($lock->isLocked());
     }
 
-    public function testTamperedZipFailsVerificationAndMissingClassmapIsRefused(): void
+    private function createHealthyProbe(string $name, string $detail): HealthProbe
     {
-        if (!class_exists(ZipArchive::class) || !extension_loaded('sodium')) {
-            self::markTestSkipped('ext-zip and ext-sodium are required for release ZIP signing tests.');
+        return new class ($name, $detail) implements HealthProbe {
+            public function __construct(
+                private readonly string $name,
+                private readonly string $detail,
+            ) {
+            }
+
+            public function check(): HealthCheckResult
+            {
+                return new HealthCheckResult($this->name, true, $this->detail);
+            }
+        };
+    }
+
+    private function removeDir(string $dir): void
+    {
+        if (!is_dir($dir)) {
+            return;
         }
 
-        $sourceDir = $this->tempRoot . '/src-tamper';
-        $distDir = $this->tempRoot . '/dist-tamper';
-        $this->seedSourceTree($sourceDir);
-
-        $keypair = sodium_crypto_sign_keypair();
-        $secretKey = sodium_crypto_sign_secretkey($keypair);
-        $publicKey = sodium_crypto_sign_publickey($keypair);
-
-        $builder = new ReleaseZipBuilder();
-        $artifact = $builder->build(
-            sourceDir: $sourceDir,
-            outputDir: $distDir,
-            version: '0.5.1',
-            keyId: 'rel-2026-q4',
-            secretKeyBytes: $secretKey,
-            expiresAt: self::NOW + 86400,
-        );
-
-        // Tamper with the ZIP bytes; verification must fail closed.
-        file_put_contents($artifact->zipPath, 'tampered', FILE_APPEND);
-
-        try {
-            $builder->verifyArtifact($artifact, $publicKey);
-            self::fail('Tampered release ZIP must fail verification.');
-        } catch (RuntimeException $e) {
-            self::assertStringContainsString('checksum mismatch', $e->getMessage());
+        $items = scandir($dir);
+        if (!is_array($items)) {
+            return;
         }
 
-        // Remove classmap-authoritative autoloader; builder must refuse to package.
-        unlink($sourceDir . '/vendor/composer/autoload_classmap.php');
+        foreach ($items as $item) {
+            if ($item === '.' || $item === '..') {
+                continue;
+            }
 
-        $this->expectException(InvalidArgumentException::class);
-        $builder->build(
-            sourceDir: $sourceDir,
-            outputDir: $distDir,
-            version: '0.5.2',
-            keyId: 'rel-2026-q4',
-            secretKeyBytes: $secretKey,
-            expiresAt: self::NOW + 86400,
-        );
+            $path = $dir . DIRECTORY_SEPARATOR . $item;
+            if (is_dir($path)) {
+                $this->removeDir($path);
+            } else {
+                @unlink($path);
+            }
+        }
+
+        @rmdir($dir);
     }
 }
