@@ -26,7 +26,7 @@
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/HARDENING.md`
   - **Needs:** T131.
-- [ ] T133 [INS] Release ZIP and hosting tests (`INS-006`)
+- [x] T133 [INS] Release ZIP and hosting tests (`INS-006`)
   - **Done when:** CI builds a release ZIP with production dependencies, compiled artifacts and a classmap-authoritative autoloader, without tests, tools or development files, plus a SHA-256 checksum and a signature; installing from the ZIP passes on the reference host profile in CI.
   - **Allowed paths:** `app/Modules/Installer/`, `tests/`
   - **References:** `docs/INSTALL_UPDATE.md`, `docs/HARDENING.md`
