@@ -168,7 +168,17 @@ final class StreamableHttpTransport
         }
 
         if (isset($this->handlers[$rpc->method])) {
-            $result = $this->handlers[$rpc->method]->handle($rpc, $request);
+            try {
+                $result = $this->handlers[$rpc->method]->handle($rpc, $request);
+            } catch (McpRpcException $exception) {
+                return $this->jsonRpcError(
+                    $rpc->id,
+                    $exception->rpcCode,
+                    $exception->getMessage(),
+                    $exception->httpStatus,
+                    $exception->headers,
+                );
+            }
 
             if ($rpc->isNotification()) {
                 return new Response(
@@ -259,8 +269,16 @@ final class StreamableHttpTransport
         );
     }
 
-    private function jsonRpcError(int|string|null $id, int $code, string $message, int $httpStatus): Response
-    {
+    /**
+     * @param array<string, string> $extraHeaders
+     */
+    private function jsonRpcError(
+        int|string|null $id,
+        int $code,
+        string $message,
+        int $httpStatus,
+        array $extraHeaders = [],
+    ): Response {
         $payload = [
             'jsonrpc' => McpProtocol::JSONRPC_VERSION,
             'id' => $id,
@@ -270,15 +288,20 @@ final class StreamableHttpTransport
             ],
         ];
 
-        return new Response(
-            status: $httpStatus,
-            body: json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
-            headers: [
+        $headers = array_merge(
+            [
                 'Content-Type' => 'application/json; charset=utf-8',
                 McpProtocol::HEADER_PROTOCOL_VERSION => McpProtocol::SPEC_VERSION,
                 'Cache-Control' => 'no-store, private',
                 'X-Content-Type-Options' => 'nosniff',
             ],
+            $extraHeaders,
+        );
+
+        return new Response(
+            status: $httpStatus,
+            body: json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+            headers: $headers,
         );
     }
 

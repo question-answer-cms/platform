@@ -38,7 +38,7 @@
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Builds on:** 005/T120, 003/T070.
-- [ ] T148 [MCP] Read-only registry and tools (`MCP-002`)
+- [x] T148 [MCP] Read-only registry and tools (`MCP-002`)
   - **Done when:** Read-only MCP tools and resources (search, get a question, get an answer thread, list topics) return public content with stable IDs, take a locale argument with fallback disclosure (I18N-009), and mark user-written text as untrusted; anonymous access is read-only and rate-limited; tests cover each tool and the locale fallback.
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
