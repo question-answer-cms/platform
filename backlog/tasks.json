@@ -3411,7 +3411,8 @@
       "docs/SECURITY_REQUIREMENTS.md",
       "docs/THREAT_MODEL.md"
     ],
-    "spec_order": 6
+    "spec_order": 6,
+    "completed": true
   },
   {
     "id": "MCP-002",

@@ -33,7 +33,7 @@
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T142.
   - **Builds on:** 004/T082.
-- [ ] T147 [P] [MCP] Protocol ADR and transport (`MCP-001`)
+- [x] T147 [P] [MCP] Protocol ADR and transport (`MCP-001`)
   - **Done when:** An ADR pins the MCP specification version, the transport (Streamable HTTP within the normal request lifecycle, no persistent process) and the authorisation model; the transport handles initialisation and capability negotiation, with conformance tests for that version.
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
