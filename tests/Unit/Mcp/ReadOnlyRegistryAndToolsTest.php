@@ -168,10 +168,12 @@ final class ReadOnlyRegistryAndToolsTest extends TestCase
     {
         $transport = $this->buildTransport(anonymousMaxRequests: 2);
 
-        self::assertSame(200, $transport->handle($this->rpcRequest('tools/list'))->status);
-        self::assertSame(200, $transport->handle($this->rpcRequest('tools/list'))->status);
+        $first = $transport->handle($this->rpcRequest('tools/list'));
+        self::assertSame(200, $first->status);
+        $second = $transport->handle($this->rpcRequest('resources/list'));
+        self::assertSame(200, $second->status);
 
-        $blocked = $transport->handle($this->rpcRequest('tools/list'));
+        $blocked = $transport->handle($this->rpcRequest('resources/templates/list'));
         self::assertSame(429, $blocked->status);
         self::assertSame('60', $blocked->headers['Retry-After'] ?? null);
         $decoded = json_decode($blocked->body, true, 64, JSON_THROW_ON_ERROR);
