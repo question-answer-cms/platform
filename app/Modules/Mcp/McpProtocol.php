@@ -24,6 +24,7 @@ final class McpProtocol
     public const ERROR_METHOD_NOT_FOUND = -32601;
     public const ERROR_INVALID_PARAMS = -32602;
     public const ERROR_INTERNAL = -32603;
+    public const ERROR_UNAUTHORIZED = -32001;
     public const ERROR_RESOURCE_NOT_FOUND = -32002;
     public const ERROR_FORBIDDEN = -32003;
     public const ERROR_RATE_LIMITED = -32029;

@@ -35,6 +35,7 @@ final class McpReadOnlyRegistry
         private readonly bool $allowAnonymous = true,
         private readonly int $anonymousMaxRequests = 30,
         private readonly int $anonymousWindowSeconds = 60,
+        private readonly ?McpAuthorizationGuard $authorizationGuard = null,
     ) {
     }
 
@@ -329,6 +330,16 @@ final class McpReadOnlyRegistry
         $limit = $this->boundedInt($arguments, 'limit', self::DEFAULT_SEARCH_LIMIT, 1, self::MAX_SEARCH_LIMIT);
 
         $localeInfo = $this->localeContext->resolve($explicitLocale, $request);
+
+        $this->authorizeToolCall(
+            request: $request,
+            toolName: self::TOOL_SEARCH_QUESTIONS,
+            ability: 'mcp.tool.search_questions',
+            resource: 'question',
+            targetType: 'question_search',
+            targetId: $query,
+        );
+
         $records = $this->dataSource->searchQuestions($query, $localeInfo['resolvedLocale'], $limit);
 
         $items = [];
@@ -362,6 +373,15 @@ final class McpReadOnlyRegistry
         $localeInfo = $this->localeContext->resolve($explicitLocale, $request);
         $record = $this->dataSource->findQuestion($id, $localeInfo['resolvedLocale']);
 
+        $this->authorizeToolCall(
+            request: $request,
+            toolName: self::TOOL_GET_QUESTION,
+            ability: 'mcp.tool.get_question',
+            resource: $record ?? $id,
+            targetType: 'question',
+            targetId: $record !== null ? $record->id : $id,
+        );
+
         if ($record === null || !$record->visibility->isPublic()) {
             throw new McpRpcException(
                 McpProtocol::ERROR_RESOURCE_NOT_FOUND,
@@ -392,6 +412,15 @@ final class McpReadOnlyRegistry
 
         $localeInfo = $this->localeContext->resolve($explicitLocale, $request);
         $question = $this->dataSource->findQuestion($questionId, $localeInfo['resolvedLocale']);
+
+        $this->authorizeToolCall(
+            request: $request,
+            toolName: self::TOOL_GET_ANSWER_THREAD,
+            ability: 'mcp.tool.get_answer_thread',
+            resource: $question ?? $questionId,
+            targetType: 'answer_thread',
+            targetId: $question !== null ? $question->id : $questionId,
+        );
 
         if ($question === null || !$question->visibility->isPublic()) {
             throw new McpRpcException(
@@ -461,6 +490,16 @@ final class McpReadOnlyRegistry
         $limit = $this->boundedInt($arguments, 'limit', self::DEFAULT_TOPIC_LIMIT, 1, self::MAX_TOPIC_LIMIT);
 
         $localeInfo = $this->localeContext->resolve($explicitLocale, $request);
+
+        $this->authorizeToolCall(
+            request: $request,
+            toolName: self::TOOL_LIST_TOPICS,
+            ability: 'mcp.tool.list_topics',
+            resource: 'topic',
+            targetType: 'topic',
+            targetId: '*',
+        );
+
         $records = $this->dataSource->listTopics($localeInfo['resolvedLocale'], $limit);
 
         $topics = [];
@@ -524,6 +563,30 @@ final class McpReadOnlyRegistry
             'title' => McpUntrustedContent::wrap($record->title, 'user_question'),
             'body' => McpUntrustedContent::wrap($record->body, 'user_question'),
         ];
+    }
+
+    private function authorizeToolCall(
+        Request $request,
+        string $toolName,
+        string $ability,
+        object|string $resource,
+        string $targetType,
+        string $targetId,
+    ): void {
+        if ($this->authorizationGuard === null) {
+            return;
+        }
+
+        $this->authorizationGuard->authorizeAndAudit(
+            request: $request,
+            toolName: $toolName,
+            requiredScope: McpAuthorizationGuard::SCOPE_READ,
+            ability: $ability,
+            resource: $resource,
+            targetType: $targetType,
+            targetId: $targetId,
+            requireToken: !$this->allowAnonymous,
+        );
     }
 
     private function enforceAnonymousAccessAndRateLimit(Request $request): void
