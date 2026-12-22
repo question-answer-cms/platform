@@ -39,12 +39,14 @@ final readonly class McpDraftRecord
         public ?string $title = null,
         public ?string $category = null,
     ) {
-        if (!in_array($draftType, [
+        $allowedTypes = [
             self::TYPE_ANSWER,
             self::TYPE_CLARIFICATION,
             self::TYPE_FEEDBACK,
             self::TYPE_TRANSLATION,
-        ], true)) {
+        ];
+
+        if (!in_array($draftType, $allowedTypes, true)) {
             throw new InvalidArgumentException(sprintf('Unsupported MCP draft type "%s".', $draftType));
         }
 
