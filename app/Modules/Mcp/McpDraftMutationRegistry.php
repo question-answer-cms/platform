@@ -101,7 +101,7 @@ final class McpDraftMutationRegistry
                     : [];
 
                 return [
-                    'tools' => array_values(array_merge($tools, $this->mutations->toolDefinitions())),
+                    'tools' => array_merge($tools, $this->mutations->toolDefinitions()),
                 ];
             }
         });
@@ -250,6 +250,10 @@ final class McpDraftMutationRegistry
             self::TOOL_PROPOSE_CLARIFICATION_DRAFT => $this->proposeClarificationDraft($arguments, $request, $now),
             self::TOOL_SUBMIT_FEEDBACK_DRAFT => $this->submitFeedbackDraft($arguments, $request, $now),
             self::TOOL_PROPOSE_TRANSLATION_DRAFT => $this->proposeTranslationDraft($arguments, $request, $now),
+            default => throw new McpRpcException(
+                McpProtocol::ERROR_INVALID_PARAMS,
+                sprintf('Unsupported MCP write tool "%s".', $name),
+            ),
         };
 
         $payload = [
