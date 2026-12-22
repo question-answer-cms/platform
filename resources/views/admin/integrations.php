@@ -44,8 +44,8 @@ declare(strict_types=1);
 <form method="post" action="/admin/extensions">
 <input type="hidden" name="_csrf" value="<?= $e->attr($csrfToken) ?>">
 <input type="hidden" name="extension_id" value="<?= $e->attr($ext['id']) ?>">
-<input type="hidden" name="enabled" value="<?= $ext['enabled'] ? '0' : '1' ?>">
-<button type="submit"><?= $ext['enabled'] ? 'Disable' : 'Enable' ?></button>
+<input type="hidden" name="enabled" value="<?= $e->attr($ext['enabled'] ? '0' : '1') ?>">
+<button type="submit"><?= $e->html($ext['enabled'] ? 'Disable' : 'Enable') ?></button>
 </form>
 </li>
 <?php endforeach; ?>
