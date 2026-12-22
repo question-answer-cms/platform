@@ -43,7 +43,7 @@
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T147.
-- [ ] T149 [MCP] Resource authorization and audit (`MCP-003`)
+- [x] T149 [MCP] Resource authorization and audit (`MCP-003`)
   - **Done when:** MCP tokens have scopes, an expiry and revocation; every tool call runs object-level authorisation and is audited with token ID, tool and outcome; tests cover an expired, a revoked and an out-of-scope token (SEC-E-04).
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
