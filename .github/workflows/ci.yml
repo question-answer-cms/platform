@@ -30,6 +30,10 @@ jobs:
           coverage: none
       - name: Lint PHP
         run: find . -type f -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -r -n1 php -l
+      - name: Test i18n pseudo-localization and completeness gate
+        run: php tools/validate_i18n.php --self-test
+      - name: Validate i18n completeness and 40% pseudo-localization
+        run: php tools/validate_i18n.php
       - name: Validate Composer manifest
         run: |
           set -euo pipefail

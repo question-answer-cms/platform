@@ -26,7 +26,7 @@
   - **Allowed paths:** `tests/`, `docs/`, `.github/`
   - **References:** `docs/TESTING.md`, `docs/PERFORMANCE.md`, `docs/HARDENING.md`
   - **Needs:** T156.
-- [ ] T158 [I18N] Pseudo-localization and completeness gate (`I18N-011`)
+- [x] T158 [I18N] Pseudo-localization and completeness gate (`I18N-011`)
   - **Done when:** CI renders every default message under pseudo-localization at 40% width expansion; default-locale completeness is enforced at 100%; RTL snapshots and hreflang reciprocity run automatically.
   - **Allowed paths:** `.github/`, `resources/lang/`, `tools/`, `tests/`
   - **References:** `docs/I18N.md`, `docs/adr/0001-localization.md`
