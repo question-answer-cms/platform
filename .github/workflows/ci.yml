@@ -62,6 +62,10 @@ jobs:
         run: composer install --no-interaction --no-progress --prefer-dist
       - name: Run the test suites
         run: php vendor/bin/phpunit
+      - name: Test SEO regression and structured-data gate
+        run: php tools/validate_seo.php --self-test
+      - name: Validate SEO artifacts (XSD, RFC 4287, JSON-LD, snapshots, leakage)
+        run: php tools/validate_seo.php
       - name: Static analysis
         run: php vendor/bin/phpstan analyse --no-progress
       - name: Coding standard
