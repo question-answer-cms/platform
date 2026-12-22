@@ -39,6 +39,7 @@ Two rules make the register usable:
 | REST/OpenAPI contracts | contract tests | v0.4 | API workstream lead |
 | MCP tool and resource contracts | contract tests | v0.6 | API workstream lead |
 | Installer, updater and recovery | PHPUnit plus fixture hosts | v0.5 | Installer workstream lead |
+| Cross-database & shared-host integration (`REL-001`) | PHPUnit full suite on MySQL 8.4 and MariaDB 10.11 (`integration` matrix in `ci.yml`) | v1.0 | Maintainer (release) |
 | Load tests | load-test harness (`PERF-006`) | v1.0 | Performance workstream lead |
 | OWASP ZAP baseline | ZAP, authorized test environment only | v1.0 | Security workstream lead |
 | SBOM and signed artifact | release tooling | v1.0 | Founder (release policy) |
@@ -78,3 +79,17 @@ Contract tests cover `Translator`, `LocaleResolver` and `CatalogueLoader`; per-l
 ## Release gate
 
 A release requires every gate required at its milestone to pass, no unresolved high or critical security finding, documented performance evidence from a named environment, accessibility validation, a signed artifact, an SBOM, tested backups and maintainer approval. A release with a waived control records the reason, owner and expiry in the release checklist. Release policy belongs to the founder ([GOVERNANCE.md](../GOVERNANCE.md)).
+
+## Cross-database and shared-host integration (`REL-001`)
+
+`Foundation checks` runs the `Integration (mysql-8.4)` and `Integration (mariadb-10.11)` matrix jobs on every push to `main` and every pull request (`fail-fast: false`, never skipped). Each job boots PHP 8.5 with the reference shared-host baseline (`opcache.enable=1`, `opcache.memory_consumption=128`, `opcache.max_accelerated_files=10000`, `opcache.interned_strings_buffer=8`, `opcache.validate_timestamps=1`, `opcache.jit=off`, `memory_limit=128M`, required extensions `pdo_mysql`, `sodium`, `openssl`, `mbstring`, `dom`, `zip`, and no APCu or Redis), asserts the profile, and runs the full PHPUnit suite including `tests/Integration/ReleaseProfileTest.php` and `tests/Integration/Database/InstallPublishUpdateEndToEndTest.php` (installation → publishing → backup → signed atomic update). Any failure on either engine blocks the release.
+
+To reproduce locally against MySQL 8.4 or MariaDB 10.11:
+
+```bash
+docker run --rm -e MYSQL_ROOT_PASSWORD=qa -e MYSQL_DATABASE=qa -p 3307:3306 mysql:8.4
+# or: docker run --rm -e MYSQL_ROOT_PASSWORD=qa -e MYSQL_DATABASE=qa -p 3307:3306 mariadb:10.11
+QA_DB_DSN='mysql:host=127.0.0.1;port=3307;dbname=qa;charset=utf8mb4' \
+  QA_DB_USER=root QA_DB_PASSWORD=qa QA_HOST_PROFILE=shared-reference \
+  php vendor/bin/phpunit
+```
