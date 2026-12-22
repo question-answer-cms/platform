@@ -232,6 +232,10 @@ final class ResourceAuthorizationAndAuditTest extends TestCase
 
             public function findQuestion(string $idOrSlug, string $locale): ?McpQuestionRecord
             {
+                if ($idOrSlug === '') {
+                    return null;
+                }
+
                 return new McpQuestionRecord(
                     id: $idOrSlug,
                     slug: $idOrSlug,
