@@ -64,7 +64,7 @@
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T150, T151.
-- [ ] T099 [ADMIN] Extension API AI MCP settings integration (`ADMIN-007`)
+- [x] T099 [ADMIN] Extension API AI MCP settings integration (`ADMIN-007`)
   - **Done when:** The admin area gains settings pages for extensions, API tokens, AI providers and MCP access that reuse the existing authorisation, step-up and SecretBox rules; tokens are shown once and stored hashed; tests cover permissions, one-time display and revocation.
   - **Allowed paths:** `app/Modules/Admin/`, `resources/`, `tests/`
   - **References:** `docs/DESIGN_SYSTEM.md`, `docs/HARDENING.md`

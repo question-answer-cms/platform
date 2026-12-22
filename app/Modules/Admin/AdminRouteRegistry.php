@@ -74,6 +74,30 @@ final class AdminRouteRegistry
                 'roles' => ['admin'],
                 'label' => 'Maintenance',
             ],
+            [
+                'path' => '/admin/extensions',
+                'ability' => 'admin.extensions.manage',
+                'roles' => ['admin'],
+                'label' => 'Extensions',
+            ],
+            [
+                'path' => '/admin/api-tokens',
+                'ability' => 'admin.tokens.manage',
+                'roles' => ['admin'],
+                'label' => 'API Tokens',
+            ],
+            [
+                'path' => '/admin/ai',
+                'ability' => 'admin.ai.manage',
+                'roles' => ['admin'],
+                'label' => 'AI Providers',
+            ],
+            [
+                'path' => '/admin/mcp',
+                'ability' => 'admin.mcp.manage',
+                'roles' => ['admin'],
+                'label' => 'MCP Access',
+            ],
         ];
     }
 
