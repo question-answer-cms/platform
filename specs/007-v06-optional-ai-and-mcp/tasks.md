@@ -48,7 +48,7 @@
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T148.
-- [ ] T150 [MCP] Scoped draft and feedback mutations (`MCP-004`)
+- [x] T150 [MCP] Scoped draft and feedback mutations (`MCP-004`)
   - **Done when:** Scoped write tools propose answers, clarifications, feedback and translation drafts as drafts only, and nothing publishes without a person; each write needs a write scope and passes the same authorisation as the web form; tests cover an unauthorised write and that drafts stay unpublished (SEC-E-02).
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`

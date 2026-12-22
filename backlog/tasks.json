@@ -3493,6 +3493,7 @@
       "security reviewer"
     ],
     "spec_id": "T150",
+    "completed": true,
     "labels": [
       "MCP"
     ],
