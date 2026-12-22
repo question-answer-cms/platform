@@ -41,6 +41,7 @@ Two rules make the register usable:
 | Installer, updater and recovery | PHPUnit plus fixture hosts | v0.5 | Installer workstream lead |
 | Cross-database & shared-host integration (`REL-001`) | PHPUnit full suite on MySQL 8.4 and MariaDB 10.11 (`integration` matrix in `ci.yml`) | v1.0 | Maintainer (release) |
 | Security & WCAG 2.2 AA accessibility audit (`REL-002`) | `tests/Security/SecurityAndAccessibilityAuditTest.php` + `tests/E2E/accessibility-audit.spec.mjs` + `docs/SECURITY_AND_ACCESSIBILITY_AUDIT.md` | v1.0 | Security & UI leads |
+| Shared hosting & Lighthouse benchmarks (`REL-003`) | `tests/Integration/BenchmarksAndLighthouseTest.php` + `tests/E2E/lighthouse-budgets.spec.mjs` + `docs/BENCHMARKS_AND_LIGHTHOUSE.md` | v1.0 | Performance & UI leads |
 | Load tests | load-test harness (`PERF-006`) | v1.0 | Performance workstream lead |
 | OWASP ZAP baseline | ZAP, authorized test environment only | v1.0 | Security workstream lead |
 | SBOM and signed artifact | release tooling | v1.0 | Founder (release policy) |
@@ -98,3 +99,7 @@ QA_DB_DSN='mysql:host=127.0.0.1;port=3307;dbname=qa;charset=utf8mb4' \
 ## Security and accessibility audit (`REL-002`)
 
 The v1.0 security review (mapping every `SEC-*` ID in [security requirements](SECURITY_REQUIREMENTS.md) to a named fail-closed negative test) and WCAG 2.2 AA audit (automated axe-core + DOM/XPath checks plus manual keyboard and screen-reader checklists) are recorded in [SECURITY_AND_ACCESSIBILITY_AUDIT.md](SECURITY_AND_ACCESSIBILITY_AUDIT.md) and enforced on every pull request by `tests/Security/SecurityAndAccessibilityAuditTest.php` (PHPUnit `Security` suite) and `tests/E2E/accessibility-audit.spec.mjs`.
+
+## Shared hosting and Lighthouse benchmarks (`REL-003`)
+
+Reference-environment and shared-host baseline benchmark results, compressed asset measurements, Lighthouse reports for the feed, question, search and topic pages, and documented misses/caveats are recorded in [BENCHMARKS_AND_LIGHTHOUSE.md](BENCHMARKS_AND_LIGHTHOUSE.md) and verified automatically by `tests/Integration/BenchmarksAndLighthouseTest.php` and `tests/E2E/lighthouse-budgets.spec.mjs`.
