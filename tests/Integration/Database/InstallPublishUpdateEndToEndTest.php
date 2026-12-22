@@ -716,11 +716,11 @@ final class InstallPublishUpdateEndToEndTest extends TestCase
     {
         if (extension_loaded('sodium')) {
             $kp = sodium_crypto_sign_keypair();
-            $secretHex = bin2hex(sodium_crypto_sign_secretkey($kp));
+            $secretKey = sodium_crypto_sign_secretkey($kp);
             $publicHex = bin2hex(sodium_crypto_sign_publickey($kp));
 
             return [
-                new SodiumEd25519ReleaseSigner($secretHex),
+                new SodiumEd25519ReleaseSigner($secretKey),
                 new SodiumEd25519ReleaseVerifier(),
                 $publicHex,
             ];
