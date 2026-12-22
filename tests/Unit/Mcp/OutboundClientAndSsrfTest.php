@@ -71,7 +71,7 @@ final class OutboundClientAndSsrfTest extends TestCase
         self::assertTrue($result->untrusted);
         self::assertTrue($result->requiresExplicitApprovalForLocalWrites);
         self::assertSame(RemoteMcpToolResult::TRUST_LEVEL, $result->trustLevel);
-        self::assertTrue($result->wrappedOutput['untrusted']);
+        self::assertSame('remote_mcp:docs-partner', $result->wrappedOutput['source']);
         self::assertSame('External documentation snippet.', $result->wrappedOutput['text']);
     }
 
