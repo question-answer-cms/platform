@@ -255,12 +255,15 @@ final class InstallPublishUpdateEndToEndTest extends TestCase
             // Expected fail-closed rejection (authorizer or question service).
         }
 
-        $question = $questions->create($adminActor, new QuestionInput(
+        $draftQuestion = $questions->create($adminActor, new QuestionInput(
             title: 'How do we verify a v1.0 release?',
             blocks: [new ContentBlock('paragraph', ['text' => 'Run the full integration suite on MySQL 8.4 and MariaDB 10.11.'])],
             locale: 'en',
             slug: 'how-do-we-verify-a-v10-release',
         ));
+        self::assertSame('draft', $draftQuestion->status);
+
+        $question = $questions->publish($adminActor, $draftQuestion->id);
         self::assertSame('published', $question->status);
 
         $answer = $answers->create($adminActor, $question->id, new AnswerInput(
@@ -437,7 +440,7 @@ final class InstallPublishUpdateEndToEndTest extends TestCase
                         $connection->execute(
                             "INSERT INTO settings (`key`, `value`, updated_at) VALUES (?, ?, NOW(6)) "
                             . "ON DUPLICATE KEY UPDATE `value` = VALUES(`value`), updated_at = VALUES(updated_at)",
-                            ['release.version', '1.0.0'],
+                            ['release.version', json_encode('1.0.0', JSON_THROW_ON_ERROR)],
                         );
                         $this->ran = true;
                     }
@@ -483,7 +486,7 @@ final class InstallPublishUpdateEndToEndTest extends TestCase
 
         $verStmt = $pdo->query("SELECT `value` FROM settings WHERE `key` = 'release.version'");
         self::assertNotFalse($verStmt);
-        $storedVersion = (string) $verStmt->fetchColumn();
+        $storedVersion = json_decode((string) $verStmt->fetchColumn(), true, 512, JSON_THROW_ON_ERROR);
         self::assertSame('1.0.0', $storedVersion, 'Release migration must persist in settings; engine: ' . $engine);
 
         $postUpdateQuestion = $nodeStore->find($question->id);
