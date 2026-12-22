@@ -40,6 +40,7 @@ Two rules make the register usable:
 | MCP tool and resource contracts | contract tests | v0.6 | API workstream lead |
 | Installer, updater and recovery | PHPUnit plus fixture hosts | v0.5 | Installer workstream lead |
 | Cross-database & shared-host integration (`REL-001`) | PHPUnit full suite on MySQL 8.4 and MariaDB 10.11 (`integration` matrix in `ci.yml`) | v1.0 | Maintainer (release) |
+| Security & WCAG 2.2 AA accessibility audit (`REL-002`) | `tests/Security/SecurityAndAccessibilityAuditTest.php` + `tests/E2E/accessibility-audit.spec.mjs` + `docs/SECURITY_AND_ACCESSIBILITY_AUDIT.md` | v1.0 | Security & UI leads |
 | Load tests | load-test harness (`PERF-006`) | v1.0 | Performance workstream lead |
 | OWASP ZAP baseline | ZAP, authorized test environment only | v1.0 | Security workstream lead |
 | SBOM and signed artifact | release tooling | v1.0 | Founder (release policy) |
@@ -93,3 +94,7 @@ QA_DB_DSN='mysql:host=127.0.0.1;port=3307;dbname=qa;charset=utf8mb4' \
   QA_DB_USER=root QA_DB_PASSWORD=qa QA_HOST_PROFILE=shared-reference \
   php vendor/bin/phpunit
 ```
+
+## Security and accessibility audit (`REL-002`)
+
+The v1.0 security review (mapping every `SEC-*` ID in [security requirements](SECURITY_REQUIREMENTS.md) to a named fail-closed negative test) and WCAG 2.2 AA audit (automated axe-core + DOM/XPath checks plus manual keyboard and screen-reader checklists) are recorded in [SECURITY_AND_ACCESSIBILITY_AUDIT.md](SECURITY_AND_ACCESSIBILITY_AUDIT.md) and enforced on every pull request by `tests/Security/SecurityAndAccessibilityAuditTest.php` (PHPUnit `Security` suite) and `tests/E2E/accessibility-audit.spec.mjs`.
