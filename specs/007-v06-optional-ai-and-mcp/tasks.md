@@ -53,7 +53,7 @@
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T149.
-- [ ] T151 [MCP] Optional outbound client and SSRF protections (`MCP-005`)
+- [x] T151 [MCP] Optional outbound client and SSRF protections (`MCP-005`)
   - **Done when:** An optional outbound MCP client connects only to administrator-configured servers through OutboundHttpClient; remote tool output is untrusted and cannot cause a local write without an actor's explicit approval; tests cover a private-address refusal and an injection fixture (SEC-E-05).
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
