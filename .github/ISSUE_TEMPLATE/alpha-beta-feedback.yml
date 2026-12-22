@@ -1,0 +1,48 @@
+name: Alpha / Beta Release Feedback
+description: Report a bug, regression, or hosting issue found in a v1.0 alpha or beta build.
+title: "[v1.0-beta] "
+labels: ["triage", "release-feedback"]
+body:
+  - type: dropdown
+    id: build
+    attributes:
+      label: Build tested
+      options:
+        - v1.0.0-alpha.1
+        - v1.0.0-beta.1
+        - v1.0.0-rc.1
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Critical (data loss, security, or install/update failure)
+        - High (broken core workflow)
+        - Medium (degraded UX or workaround available)
+        - Low (cosmetic or minor polish)
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Hosting environment
+      description: PHP version, database engine & version (MySQL 8.4 / MariaDB 10.11), web server, shared host or VPS.
+      placeholder: "PHP 8.5.14, MariaDB 10.11, Apache mod_php, 128M memory_limit"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps, expected outcome, and observed outcome.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Verification
+      options:
+        - label: I removed all passwords, tokens, and personal data from logs/screenshots before submitting.
+          required: true
