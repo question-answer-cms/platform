@@ -3239,7 +3239,8 @@
       "docs/SECURITY_REQUIREMENTS.md",
       "docs/THREAT_MODEL.md"
     ],
-    "spec_order": 0
+    "spec_order": 0,
+    "completed": true
   },
   {
     "id": "AI-002",
@@ -3267,7 +3268,8 @@
       "docs/SECURITY_REQUIREMENTS.md",
       "docs/THREAT_MODEL.md"
     ],
-    "spec_order": 1
+    "spec_order": 1,
+    "completed": true
   },
   {
     "id": "AI-003",
@@ -3295,7 +3297,8 @@
       "docs/SECURITY_REQUIREMENTS.md",
       "docs/THREAT_MODEL.md"
     ],
-    "spec_order": 2
+    "spec_order": 2,
+    "completed": true
   },
   {
     "id": "AI-004",
@@ -3323,7 +3326,8 @@
       "docs/SECURITY_REQUIREMENTS.md",
       "docs/THREAT_MODEL.md"
     ],
-    "spec_order": 3
+    "spec_order": 3,
+    "completed": true
   },
   {
     "id": "AI-005",
@@ -3352,7 +3356,8 @@
       "docs/SECURITY_REQUIREMENTS.md",
       "docs/THREAT_MODEL.md"
     ],
-    "spec_order": 4
+    "spec_order": 4,
+    "completed": true
   },
   {
     "id": "AI-006",
@@ -3381,7 +3386,8 @@
       "docs/SECURITY_REQUIREMENTS.md",
       "docs/THREAT_MODEL.md"
     ],
-    "spec_order": 5
+    "spec_order": 5,
+    "completed": true
   },
   {
     "id": "MCP-001",
@@ -3564,7 +3570,8 @@
       "docs/SECURITY_REQUIREMENTS.md",
       "docs/THREAT_MODEL.md"
     ],
-    "spec_order": 11
+    "spec_order": 11,
+    "completed": true
   },
   {
     "id": "REL-001",

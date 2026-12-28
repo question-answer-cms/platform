@@ -1,33 +1,33 @@
 <!-- specs/007-v06-optional-ai-and-mcp/tasks.md -->
 # v0.6 — Optional AI Gateway & MCP Server — Tasks
 
-- [ ] T141 [P] [AI] Provider interface and settings (`AI-001`)
+- [x] T141 [P] [AI] Provider interface and settings (`AI-001`)
   - **Done when:** An AI provider contract and one OpenAI-compatible HTTP adapter are off by default; provider keys are stored through SecretBox and every call goes through OutboundHttpClient; with no provider configured no AI code path runs and no outbound request is made (asserted).
   - **Allowed paths:** `app/Modules/Ai/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Builds on:** 005/T120, 003/T070, 003/T160.
-- [ ] T142 [AI] Cost limits and privacy (`AI-002`)
+- [x] T142 [AI] Cost limits and privacy (`AI-002`)
   - **Done when:** Administrators set monthly and per-request token or cost caps, timeouts and a data policy; personal data and secrets are redacted from prompts; a request over a cap is refused before it is sent; tests cover the caps, redaction and timeouts.
   - **Allowed paths:** `app/Modules/Ai/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T141.
-- [ ] T143 [AI] Draft answers and clarifications (`AI-003`)
+- [x] T143 [AI] Draft answers and clarifications (`AI-003`)
   - **Done when:** Permitted users request an AI draft answer or clarification, saved as a labelled draft that a person must approve and never published automatically; retrieved content reaches the model as quoted data; tests cover the label, approval and a prompt-injection fixture that tries to publish (SEC-E-01).
   - **Allowed paths:** `app/Modules/Ai/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T142.
-- [ ] T144 [AI] Grounded citations and provenance (`AI-004`)
+- [x] T144 [AI] Grounded citations and provenance (`AI-004`)
   - **Done when:** AI drafts cite only content retrieved from this site, with each cited ID checked to exist and be public; unverifiable citations are removed and flagged; provenance (provider, model, time) is stored; tests cover a fabricated and a private citation.
   - **Allowed paths:** `app/Modules/Ai/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T143.
-- [ ] T145 [AI] Duplicate and gap detection (`AI-005`)
+- [x] T145 [AI] Duplicate and gap detection (`AI-005`)
   - **Done when:** An optional job suggests likely duplicates and unanswered topic gaps to moderators from search plus the provider; suggestions are advisory and never change content; tests cover the opt-in and that hidden content never enters a prompt.
   - **Allowed paths:** `app/Modules/Ai/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T142.
   - **Builds on:** 004/T082.
-- [ ] T146 [AI] Optional semantic retrieval and evaluation (`AI-006`)
+- [x] T146 [AI] Optional semantic retrieval and evaluation (`AI-006`)
   - **Done when:** Optional semantic retrieval keeps embeddings in the database (no vector service needed), is rebuilt by a bounded job, is evaluated against the SEARCH-003 relevance set and is off by default; tests cover the rebuild bound and the default.
   - **Allowed paths:** `app/Modules/Ai/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
@@ -59,7 +59,7 @@
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
   - **Needs:** T150.
   - **Builds on:** 003/T160.
-- [ ] T152 [MCP] Conformance and compatibility tests (`MCP-006`)
+- [x] T152 [MCP] Conformance and compatibility tests (`MCP-006`)
   - **Done when:** A conformance suite for the pinned MCP version and a compatibility test with at least one public MCP client run in CI.
   - **Allowed paths:** `app/Modules/Mcp/`, `tests/`
   - **References:** `docs/API_MCP_AI.md`, `docs/SECURITY_REQUIREMENTS.md`, `docs/THREAT_MODEL.md`
