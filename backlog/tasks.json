@@ -2477,7 +2477,8 @@
       "docs/EXTENSIONS.md",
       "docs/FRAMEWORK_PERFORMANCE.md"
     ],
-    "spec_order": 0
+    "spec_order": 0,
+    "completed": true
   },
   {
     "id": "EXT-002",
@@ -2506,7 +2507,8 @@
       "docs/EXTENSIONS.md",
       "docs/FRAMEWORK_PERFORMANCE.md"
     ],
-    "spec_order": 1
+    "spec_order": 1,
+    "completed": true
   },
   {
     "id": "EXT-003",
@@ -2535,7 +2537,8 @@
       "docs/EXTENSIONS.md",
       "docs/FRAMEWORK_PERFORMANCE.md"
     ],
-    "spec_order": 2
+    "spec_order": 2,
+    "completed": true
   },
   {
     "id": "EXT-004",
@@ -2565,7 +2568,8 @@
       "docs/EXTENSIONS.md",
       "docs/FRAMEWORK_PERFORMANCE.md"
     ],
-    "spec_order": 3
+    "spec_order": 3,
+    "completed": true
   },
   {
     "id": "EXT-005",
@@ -2594,7 +2598,8 @@
       "docs/EXTENSIONS.md",
       "docs/FRAMEWORK_PERFORMANCE.md"
     ],
-    "spec_order": 4
+    "spec_order": 4,
+    "completed": true
   },
   {
     "id": "EXT-006",
@@ -2623,7 +2628,8 @@
       "docs/EXTENSIONS.md",
       "docs/FRAMEWORK_PERFORMANCE.md"
     ],
-    "spec_order": 5
+    "spec_order": 5,
+    "completed": true
   },
   {
     "id": "EXT-007",
@@ -2655,7 +2661,8 @@
       "docs/EXTENSIONS.md",
       "docs/FRAMEWORK_PERFORMANCE.md"
     ],
-    "spec_order": 6
+    "spec_order": 6,
+    "completed": true
   },
   {
     "id": "API-001",
@@ -2772,7 +2779,8 @@
       "docs/API_MCP_AI.md",
       "docs/SECURITY_REQUIREMENTS.md"
     ],
-    "spec_order": 10
+    "spec_order": 10,
+    "completed": true
   },
   {
     "id": "API-005",
@@ -2803,7 +2811,8 @@
       "docs/API_MCP_AI.md",
       "docs/SECURITY_REQUIREMENTS.md"
     ],
-    "spec_order": 11
+    "spec_order": 11,
+    "completed": true
   },
   {
     "id": "API-006",
@@ -2833,7 +2842,8 @@
       "docs/API_MCP_AI.md",
       "docs/SECURITY_REQUIREMENTS.md"
     ],
-    "spec_order": 12
+    "spec_order": 12,
+    "completed": true
   },
   {
     "id": "INS-001",
@@ -4034,7 +4044,8 @@
       "docs/I18N.md",
       "docs/adr/0001-localization.md"
     ],
-    "spec_order": 13
+    "spec_order": 13,
+    "completed": true
   },
   {
     "id": "I18N-010",
@@ -4064,7 +4075,8 @@
       "docs/I18N.md",
       "docs/adr/0001-localization.md"
     ],
-    "spec_order": 14
+    "spec_order": 14,
+    "completed": true
   },
   {
     "id": "I18N-011",
@@ -4609,7 +4621,8 @@
       "docs/PERFORMANCE.md",
       "docs/adr/0003-performance-architecture.md"
     ],
-    "spec_order": 15
+    "spec_order": 15,
+    "completed": true
   },
   {
     "id": "PERF-009",
