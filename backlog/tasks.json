@@ -2950,7 +2950,8 @@
       "docs/INSTALL_UPDATE.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 3
+    "spec_order": 3,
+    "completed": true
   },
   {
     "id": "INS-005",
@@ -2978,7 +2979,8 @@
       "docs/INSTALL_UPDATE.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 4
+    "spec_order": 4,
+    "completed": true
   },
   {
     "id": "INS-006",
@@ -3038,7 +3040,8 @@
       "docs/INSTALL_UPDATE.md",
       "docs/SECURITY_REQUIREMENTS.md"
     ],
-    "spec_order": 6
+    "spec_order": 6,
+    "completed": true
   },
   {
     "id": "UPD-002",
@@ -3066,7 +3069,8 @@
       "docs/INSTALL_UPDATE.md",
       "docs/SECURITY_REQUIREMENTS.md"
     ],
-    "spec_order": 7
+    "spec_order": 7,
+    "completed": true
   },
   {
     "id": "UPD-003",
@@ -3094,7 +3098,8 @@
       "docs/INSTALL_UPDATE.md",
       "docs/SECURITY_REQUIREMENTS.md"
     ],
-    "spec_order": 8
+    "spec_order": 8,
+    "completed": true
   },
   {
     "id": "UPD-004",
@@ -3122,7 +3127,8 @@
       "docs/INSTALL_UPDATE.md",
       "docs/SECURITY_REQUIREMENTS.md"
     ],
-    "spec_order": 9
+    "spec_order": 9,
+    "completed": true
   },
   {
     "id": "UPD-005",
@@ -3151,7 +3157,8 @@
       "docs/INSTALL_UPDATE.md",
       "docs/SECURITY_REQUIREMENTS.md"
     ],
-    "spec_order": 10
+    "spec_order": 10,
+    "completed": true
   },
   {
     "id": "UPD-006",
@@ -3180,7 +3187,8 @@
       "docs/INSTALL_UPDATE.md",
       "docs/SECURITY_REQUIREMENTS.md"
     ],
-    "spec_order": 11
+    "spec_order": 11,
+    "completed": true
   },
   {
     "id": "UPD-007",
@@ -3208,7 +3216,8 @@
       "docs/INSTALL_UPDATE.md",
       "docs/SECURITY_REQUIREMENTS.md"
     ],
-    "spec_order": 12
+    "spec_order": 12,
+    "completed": true
   },
   {
     "id": "AI-001",
