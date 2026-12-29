@@ -1072,7 +1072,8 @@
       "docs/SECURITY_REQUIREMENTS.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 16
+    "spec_order": 16,
+    "completed": true
   },
   {
     "id": "CACHE-001",
@@ -1947,7 +1948,8 @@
       "docs/ARCHITECTURE.md",
       "docs/I18N.md"
     ],
-    "spec_order": 0
+    "spec_order": 0,
+    "completed": true
   },
   {
     "id": "SEARCH-002",
@@ -1974,7 +1976,8 @@
       "docs/ARCHITECTURE.md",
       "docs/I18N.md"
     ],
-    "spec_order": 1
+    "spec_order": 1,
+    "completed": true
   },
   {
     "id": "SEARCH-003",
@@ -2001,7 +2004,8 @@
       "docs/ARCHITECTURE.md",
       "docs/I18N.md"
     ],
-    "spec_order": 2
+    "spec_order": 2,
+    "completed": true
   },
   {
     "id": "UI-001",
@@ -2031,7 +2035,8 @@
       "docs/DESIGN_SYSTEM.md",
       "docs/PERFORMANCE.md"
     ],
-    "spec_order": 3
+    "spec_order": 3,
+    "completed": true
   },
   {
     "id": "UI-002",
@@ -2062,7 +2067,8 @@
       "docs/DESIGN_SYSTEM.md",
       "docs/PERFORMANCE.md"
     ],
-    "spec_order": 4
+    "spec_order": 4,
+    "completed": true
   },
   {
     "id": "UI-003",
@@ -2092,7 +2098,8 @@
       "docs/DESIGN_SYSTEM.md",
       "docs/PERFORMANCE.md"
     ],
-    "spec_order": 5
+    "spec_order": 5,
+    "completed": true
   },
   {
     "id": "UI-004",
@@ -2122,7 +2129,8 @@
       "docs/DESIGN_SYSTEM.md",
       "docs/PERFORMANCE.md"
     ],
-    "spec_order": 6
+    "spec_order": 6,
+    "completed": true
   },
   {
     "id": "UI-005",
@@ -2151,7 +2159,8 @@
       "docs/DESIGN_SYSTEM.md",
       "docs/PERFORMANCE.md"
     ],
-    "spec_order": 7
+    "spec_order": 7,
+    "completed": true
   },
   {
     "id": "UI-006",
@@ -2180,7 +2189,8 @@
       "docs/DESIGN_SYSTEM.md",
       "docs/PERFORMANCE.md"
     ],
-    "spec_order": 8
+    "spec_order": 8,
+    "completed": true
   },
   {
     "id": "UI-007",
@@ -2210,7 +2220,8 @@
       "docs/DESIGN_SYSTEM.md",
       "docs/PERFORMANCE.md"
     ],
-    "spec_order": 9
+    "spec_order": 9,
+    "completed": true
   },
   {
     "id": "UI-008",
@@ -2240,7 +2251,8 @@
       "docs/DESIGN_SYSTEM.md",
       "docs/PERFORMANCE.md"
     ],
-    "spec_order": 10
+    "spec_order": 10,
+    "completed": true
   },
   {
     "id": "ADMIN-001",
@@ -2270,7 +2282,8 @@
       "docs/DESIGN_SYSTEM.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 11
+    "spec_order": 11,
+    "completed": true
   },
   {
     "id": "ADMIN-002",
@@ -2299,7 +2312,8 @@
       "docs/DESIGN_SYSTEM.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 12
+    "spec_order": 12,
+    "completed": true
   },
   {
     "id": "ADMIN-003",
@@ -2327,7 +2341,8 @@
       "docs/DESIGN_SYSTEM.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 13
+    "spec_order": 13,
+    "completed": true
   },
   {
     "id": "ADMIN-004",
@@ -2355,7 +2370,8 @@
       "docs/DESIGN_SYSTEM.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 14
+    "spec_order": 14,
+    "completed": true
   },
   {
     "id": "ADMIN-005",
@@ -2384,7 +2400,8 @@
       "docs/DESIGN_SYSTEM.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 15
+    "spec_order": 15,
+    "completed": true
   },
   {
     "id": "ADMIN-006",
@@ -2413,7 +2430,8 @@
       "docs/DESIGN_SYSTEM.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 17
+    "spec_order": 17,
+    "completed": true
   },
   {
     "id": "ADMIN-007",
@@ -3958,7 +3976,8 @@
       "docs/I18N.md",
       "docs/adr/0001-localization.md"
     ],
-    "spec_order": 18
+    "spec_order": 18,
+    "completed": true
   },
   {
     "id": "I18N-007",
@@ -3987,7 +4006,8 @@
       "docs/I18N.md",
       "docs/adr/0001-localization.md"
     ],
-    "spec_order": 19
+    "spec_order": 19,
+    "completed": true
   },
   {
     "id": "I18N-008",
@@ -4015,7 +4035,8 @@
       "docs/I18N.md",
       "docs/adr/0001-localization.md"
     ],
-    "spec_order": 20
+    "spec_order": 20,
+    "completed": true
   },
   {
     "id": "I18N-009",
@@ -4166,7 +4187,8 @@
       "docs/SEO.md",
       "docs/adr/0002-seo-and-agent-representations.md"
     ],
-    "spec_order": 21
+    "spec_order": 21,
+    "completed": true
   },
   {
     "id": "SEO-003",
@@ -4196,7 +4218,8 @@
       "docs/SEO.md",
       "docs/adr/0002-seo-and-agent-representations.md"
     ],
-    "spec_order": 22
+    "spec_order": 22,
+    "completed": true
   },
   {
     "id": "SEO-004",
@@ -4225,7 +4248,8 @@
       "docs/SEO.md",
       "docs/adr/0002-seo-and-agent-representations.md"
     ],
-    "spec_order": 23
+    "spec_order": 23,
+    "completed": true
   },
   {
     "id": "SEO-005",
@@ -4253,7 +4277,8 @@
       "docs/SEO.md",
       "docs/adr/0002-seo-and-agent-representations.md"
     ],
-    "spec_order": 24
+    "spec_order": 24,
+    "completed": true
   },
   {
     "id": "SEO-006",
@@ -4282,7 +4307,8 @@
       "docs/SEO.md",
       "docs/adr/0002-seo-and-agent-representations.md"
     ],
-    "spec_order": 25
+    "spec_order": 25,
+    "completed": true
   },
   {
     "id": "SEO-007",
@@ -4313,7 +4339,8 @@
       "docs/SEO.md",
       "docs/adr/0002-seo-and-agent-representations.md"
     ],
-    "spec_order": 26
+    "spec_order": 26,
+    "completed": true
   },
   {
     "id": "SEO-008",
@@ -4342,7 +4369,8 @@
       "docs/SEO.md",
       "docs/adr/0002-seo-and-agent-representations.md"
     ],
-    "spec_order": 27
+    "spec_order": 27,
+    "completed": true
   },
   {
     "id": "SEO-009",
@@ -4529,7 +4557,8 @@
       "docs/PERFORMANCE.md",
       "docs/adr/0003-performance-architecture.md"
     ],
-    "spec_order": 28
+    "spec_order": 28,
+    "completed": true
   },
   {
     "id": "PERF-006",
@@ -4652,7 +4681,8 @@
       "docs/PERFORMANCE.md",
       "docs/adr/0003-performance-architecture.md"
     ],
-    "spec_order": 29
+    "spec_order": 29,
+    "completed": true
   },
   {
     "id": "SEC-010",
