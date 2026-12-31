@@ -26,7 +26,8 @@
       "docs/ARCHITECTURE.md",
       "docs/FRAMEWORK_ARCHITECTURE.md"
     ],
-    "spec_order": 0
+    "spec_order": 0,
+    "completed": true
   },
   {
     "id": "GOV-002",
@@ -58,7 +59,8 @@
       "docs/ARCHITECTURE.md",
       "docs/FRAMEWORK_ARCHITECTURE.md"
     ],
-    "spec_order": 1
+    "spec_order": 1,
+    "completed": true
   },
   {
     "id": "GOV-003",
@@ -90,7 +92,8 @@
       "docs/ARCHITECTURE.md",
       "docs/FRAMEWORK_ARCHITECTURE.md"
     ],
-    "spec_order": 2
+    "spec_order": 2,
+    "completed": true
   },
   {
     "id": "GOV-004",
@@ -122,7 +125,8 @@
       "docs/ARCHITECTURE.md",
       "docs/FRAMEWORK_ARCHITECTURE.md"
     ],
-    "spec_order": 3
+    "spec_order": 3,
+    "completed": true
   },
   {
     "id": "GOV-005",
@@ -154,7 +158,8 @@
       "docs/ARCHITECTURE.md",
       "docs/FRAMEWORK_ARCHITECTURE.md"
     ],
-    "spec_order": 4
+    "spec_order": 4,
+    "completed": true
   },
   {
     "id": "GOV-006",
@@ -186,7 +191,8 @@
       "docs/ARCHITECTURE.md",
       "docs/FRAMEWORK_ARCHITECTURE.md"
     ],
-    "spec_order": 5
+    "spec_order": 5,
+    "completed": true
   },
   {
     "id": "GOV-007",
@@ -218,7 +224,8 @@
       "docs/ARCHITECTURE.md",
       "docs/FRAMEWORK_ARCHITECTURE.md"
     ],
-    "spec_order": 6
+    "spec_order": 6,
+    "completed": true
   },
   {
     "id": "GOV-008",
@@ -250,7 +257,8 @@
       "docs/ARCHITECTURE.md",
       "docs/FRAMEWORK_ARCHITECTURE.md"
     ],
-    "spec_order": 7
+    "spec_order": 7,
+    "completed": true
   },
   {
     "id": "GOV-009",
@@ -282,7 +290,8 @@
       "docs/ARCHITECTURE.md",
       "docs/FRAMEWORK_ARCHITECTURE.md"
     ],
-    "spec_order": 8
+    "spec_order": 8,
+    "completed": true
   },
   {
     "id": "GOV-010",
@@ -314,7 +323,8 @@
       "docs/ARCHITECTURE.md",
       "docs/FRAMEWORK_ARCHITECTURE.md"
     ],
-    "spec_order": 9
+    "spec_order": 9,
+    "completed": true
   },
   {
     "id": "GOV-011",
@@ -346,7 +356,8 @@
       "docs/ARCHITECTURE.md",
       "docs/FRAMEWORK_ARCHITECTURE.md"
     ],
-    "spec_order": 10
+    "spec_order": 10,
+    "completed": true
   },
   {
     "id": "GOV-012",
@@ -377,7 +388,8 @@
       "tools/validate_specs.py"
     ],
     "good_first_task": "standard-library Python with no runtime dependencies; the current export is the test fixture.",
-    "spec_order": 15
+    "spec_order": 15,
+    "completed": true
   },
   {
     "id": "TEST-001",
@@ -3820,7 +3832,8 @@
       "docs/INSTALL_UPDATE.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 11
+    "spec_order": 11,
+    "completed": true
   },
   {
     "id": "I18N-001",
@@ -3850,7 +3863,8 @@
       "docs/I18N.md",
       "docs/adr/0001-localization.md"
     ],
-    "spec_order": 12
+    "spec_order": 12,
+    "completed": true
   },
   {
     "id": "I18N-002",
@@ -4186,7 +4200,8 @@
       "docs/SEO.md",
       "docs/adr/0002-seo-and-agent-representations.md"
     ],
-    "spec_order": 13
+    "spec_order": 13,
+    "completed": true
   },
   {
     "id": "SEO-002",
@@ -4461,7 +4476,8 @@
       "docs/PERFORMANCE.md",
       "docs/adr/0003-performance-architecture.md"
     ],
-    "spec_order": 14
+    "spec_order": 14,
+    "completed": true
   },
   {
     "id": "PERF-002",
