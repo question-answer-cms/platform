@@ -3670,7 +3670,8 @@
       "docs/PERFORMANCE.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 0
+    "spec_order": 0,
+    "completed": true
   },
   {
     "id": "REL-002",
@@ -3699,7 +3700,8 @@
       "docs/PERFORMANCE.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 1
+    "spec_order": 1,
+    "completed": true
   },
   {
     "id": "REL-003",
@@ -3728,7 +3730,8 @@
       "docs/PERFORMANCE.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 2
+    "spec_order": 2,
+    "completed": true
   },
   {
     "id": "REL-004",
@@ -3758,7 +3761,8 @@
       "docs/PERFORMANCE.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 3
+    "spec_order": 3,
+    "completed": true
   },
   {
     "id": "REL-005",
@@ -3787,7 +3791,8 @@
       "docs/PERFORMANCE.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 4
+    "spec_order": 4,
+    "completed": true
   },
   {
     "id": "HOST-001",
@@ -4425,7 +4430,8 @@
       "docs/SEO.md",
       "docs/adr/0002-seo-and-agent-representations.md"
     ],
-    "spec_order": 6
+    "spec_order": 6,
+    "completed": true
   },
   {
     "id": "PERF-001",
