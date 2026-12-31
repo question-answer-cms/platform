@@ -425,7 +425,8 @@
       ".github/workflows/ci.yml"
     ],
     "good_first_task": "tooling only; no framework code is needed, and the result is visible as a new CI job.",
-    "spec_order": 0
+    "spec_order": 0,
+    "completed": true
   },
   {
     "id": "CORE-001",
@@ -457,7 +458,8 @@
       "docs/FRAMEWORK_ARCHITECTURE.md",
       "docs/adr/0004-framework-architecture.md"
     ],
-    "spec_order": 1
+    "spec_order": 1,
+    "completed": true
   },
   {
     "id": "CORE-002",
@@ -485,7 +487,8 @@
       "docs/FRAMEWORK_ARCHITECTURE.md",
       "docs/adr/0004-framework-architecture.md"
     ],
-    "spec_order": 2
+    "spec_order": 2,
+    "completed": true
   },
   {
     "id": "CORE-003",
@@ -513,7 +516,8 @@
       "docs/FRAMEWORK_ARCHITECTURE.md",
       "docs/adr/0004-framework-architecture.md"
     ],
-    "spec_order": 3
+    "spec_order": 3,
+    "completed": true
   },
   {
     "id": "CORE-004",
@@ -541,7 +545,8 @@
       "docs/FRAMEWORK_ARCHITECTURE.md",
       "docs/adr/0004-framework-architecture.md"
     ],
-    "spec_order": 4
+    "spec_order": 4,
+    "completed": true
   },
   {
     "id": "CORE-005",
@@ -569,7 +574,8 @@
       "docs/FRAMEWORK_ARCHITECTURE.md",
       "docs/adr/0004-framework-architecture.md"
     ],
-    "spec_order": 5
+    "spec_order": 5,
+    "completed": true
   },
   {
     "id": "CORE-006",
@@ -599,7 +605,8 @@
       "docs/FRAMEWORK_ARCHITECTURE.md",
       "docs/adr/0004-framework-architecture.md"
     ],
-    "spec_order": 6
+    "spec_order": 6,
+    "completed": true
   },
   {
     "id": "CORE-007",
@@ -628,7 +635,8 @@
       "docs/adr/0004-framework-architecture.md"
     ],
     "good_first_task": "a self-contained rule set with plain unit tests; no database or HTTP needed.",
-    "spec_order": 7
+    "spec_order": 7,
+    "completed": true
   },
   {
     "id": "CORE-008",
@@ -656,7 +664,8 @@
       "docs/FRAMEWORK_ARCHITECTURE.md",
       "docs/adr/0004-framework-architecture.md"
     ],
-    "spec_order": 8
+    "spec_order": 8,
+    "completed": true
   },
   {
     "id": "CORE-009",
@@ -685,7 +694,8 @@
       "docs/FRAMEWORK_ARCHITECTURE.md",
       "docs/adr/0004-framework-architecture.md"
     ],
-    "spec_order": 9
+    "spec_order": 9,
+    "completed": true
   },
   {
     "id": "CORE-010",
@@ -713,7 +723,8 @@
       "docs/FRAMEWORK_ARCHITECTURE.md",
       "docs/adr/0004-framework-architecture.md"
     ],
-    "spec_order": 10
+    "spec_order": 10,
+    "completed": true
   },
   {
     "id": "CORE-011",
@@ -743,7 +754,8 @@
       "docs/FRAMEWORK_ARCHITECTURE.md",
       "docs/adr/0004-framework-architecture.md"
     ],
-    "spec_order": 11
+    "spec_order": 11,
+    "completed": true
   },
   {
     "id": "CORE-012",
@@ -773,7 +785,8 @@
       "docs/FRAMEWORK_ARCHITECTURE.md",
       "docs/adr/0004-framework-architecture.md"
     ],
-    "spec_order": 12
+    "spec_order": 12,
+    "completed": true
   },
   {
     "id": "CORE-013",
@@ -802,7 +815,8 @@
       "docs/FRAMEWORK_ARCHITECTURE.md",
       "docs/adr/0004-framework-architecture.md"
     ],
-    "spec_order": 13
+    "spec_order": 13,
+    "completed": true
   },
   {
     "id": "DB-001",
@@ -831,7 +845,8 @@
       "docs/ARCHITECTURE.md",
       "docs/FRAMEWORK_PERFORMANCE.md"
     ],
-    "spec_order": 14
+    "spec_order": 14,
+    "completed": true
   },
   {
     "id": "DB-002",
@@ -859,7 +874,8 @@
       "docs/ARCHITECTURE.md",
       "docs/FRAMEWORK_PERFORMANCE.md"
     ],
-    "spec_order": 15
+    "spec_order": 15,
+    "completed": true
   },
   {
     "id": "DB-003",
@@ -887,7 +903,8 @@
       "docs/ARCHITECTURE.md",
       "docs/FRAMEWORK_PERFORMANCE.md"
     ],
-    "spec_order": 16
+    "spec_order": 16,
+    "completed": true
   },
   {
     "id": "DB-004",
@@ -915,7 +932,8 @@
       "docs/ARCHITECTURE.md",
       "docs/FRAMEWORK_PERFORMANCE.md"
     ],
-    "spec_order": 17
+    "spec_order": 17,
+    "completed": true
   },
   {
     "id": "DB-005",
@@ -944,7 +962,8 @@
       "docs/FRAMEWORK_PERFORMANCE.md"
     ],
     "good_first_task": "a small decorator around the Connection contract, testable with an in-memory fake.",
-    "spec_order": 18
+    "spec_order": 18,
+    "completed": true
   },
   {
     "id": "LOG-001",
@@ -972,7 +991,8 @@
       "docs/SECURITY_REQUIREMENTS.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 19
+    "spec_order": 19,
+    "completed": true
   },
   {
     "id": "LOG-002",
@@ -999,7 +1019,8 @@
       "docs/SECURITY_REQUIREMENTS.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 20
+    "spec_order": 20,
+    "completed": true
   },
   {
     "id": "LOG-003",
@@ -1026,7 +1047,8 @@
       "docs/SECURITY_REQUIREMENTS.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 21
+    "spec_order": 21,
+    "completed": true
   },
   {
     "id": "LOG-004",
@@ -1055,7 +1077,8 @@
       "docs/SECURITY_REQUIREMENTS.md",
       "docs/HARDENING.md"
     ],
-    "spec_order": 22
+    "spec_order": 22,
+    "completed": true
   },
   {
     "id": "LOG-005",
@@ -1115,7 +1138,8 @@
       "docs/PERFORMANCE.md",
       "docs/adr/0003-performance-architecture.md"
     ],
-    "spec_order": 23
+    "spec_order": 23,
+    "completed": true
   },
   {
     "id": "CACHE-002",
@@ -1143,7 +1167,8 @@
       "docs/PERFORMANCE.md",
       "docs/adr/0003-performance-architecture.md"
     ],
-    "spec_order": 24
+    "spec_order": 24,
+    "completed": true
   },
   {
     "id": "CACHE-003",
@@ -1171,7 +1196,8 @@
       "docs/PERFORMANCE.md",
       "docs/adr/0003-performance-architecture.md"
     ],
-    "spec_order": 25
+    "spec_order": 25,
+    "completed": true
   },
   {
     "id": "CACHE-004",
@@ -1199,7 +1225,8 @@
       "docs/PERFORMANCE.md",
       "docs/adr/0003-performance-architecture.md"
     ],
-    "spec_order": 26
+    "spec_order": 26,
+    "completed": true
   },
   {
     "id": "CACHE-005",
@@ -1227,7 +1254,8 @@
       "docs/PERFORMANCE.md",
       "docs/adr/0003-performance-architecture.md"
     ],
-    "spec_order": 27
+    "spec_order": 27,
+    "completed": true
   },
   {
     "id": "CACHE-006",
@@ -1257,7 +1285,8 @@
       "docs/PERFORMANCE.md",
       "docs/adr/0003-performance-architecture.md"
     ],
-    "spec_order": 28
+    "spec_order": 28,
+    "completed": true
   },
   {
     "id": "CACHE-007",
@@ -1285,7 +1314,8 @@
       "docs/PERFORMANCE.md",
       "docs/adr/0003-performance-architecture.md"
     ],
-    "spec_order": 29
+    "spec_order": 29,
+    "completed": true
   },
   {
     "id": "SEC-001",
@@ -3896,7 +3926,8 @@
       "docs/adr/0001-localization.md"
     ],
     "good_first_task": "a pure function over the locale allow-list and a header string; the negative cases are listed for you.",
-    "spec_order": 30
+    "spec_order": 30,
+    "completed": true
   },
   {
     "id": "I18N-003",
@@ -3925,7 +3956,8 @@
       "docs/I18N.md",
       "docs/adr/0001-localization.md"
     ],
-    "spec_order": 31
+    "spec_order": 31,
+    "completed": true
   },
   {
     "id": "I18N-004",
@@ -4510,7 +4542,8 @@
       "docs/PERFORMANCE.md",
       "docs/adr/0003-performance-architecture.md"
     ],
-    "spec_order": 32
+    "spec_order": 32,
+    "completed": true
   },
   {
     "id": "PERF-003",
@@ -4540,7 +4573,8 @@
       "docs/PERFORMANCE.md",
       "docs/adr/0003-performance-architecture.md"
     ],
-    "spec_order": 33
+    "spec_order": 33,
+    "completed": true
   },
   {
     "id": "PERF-004",
@@ -4635,7 +4669,8 @@
       "docs/PERFORMANCE.md",
       "docs/adr/0003-performance-architecture.md"
     ],
-    "spec_order": 34
+    "spec_order": 34,
+    "completed": true
   },
   {
     "id": "PERF-007",
